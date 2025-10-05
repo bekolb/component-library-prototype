@@ -347,3 +347,135 @@
     inset: -1px;
   }
 }
+
+/* Prism.js Syntax Highlighting - Light Mode */
+:root {
+  --prism-background: hsl(var(--card));
+  --prism-foreground: hsl(var(--card-foreground));
+  --prism-comment: hsl(var(--muted-foreground));
+  --prism-keyword: #0066cc;
+  --prism-string: #008000;
+  --prism-function: #795da3;
+  --prism-number: #c18401;
+  --prism-operator: hsl(var(--foreground));
+  --prism-punctuation: hsl(var(--muted-foreground));
+  --prism-property: #0066cc;
+  --prism-tag: #0066cc;
+  --prism-attr-name: #008000;
+  --prism-attr-value: #008000;
+}
+
+/* Prism.js Syntax Highlighting - Dark Mode */
+.dark {
+  --prism-background: hsl(var(--card));
+  --prism-foreground: hsl(var(--card-foreground));
+  --prism-comment: hsl(var(--muted-foreground));
+  --prism-keyword: #569cd6;
+  --prism-string: #ce9178;
+  --prism-function: #dcdcaa;
+  --prism-number: #b5cea8;
+  --prism-operator: #d4d4d4;
+  --prism-punctuation: #808080;
+  --prism-property: #9cdcfe;
+  --prism-tag: #569cd6;
+  --prism-attr-name: #9cdcfe;
+  --prism-attr-value: #ce9178;
+}
+
+/* Apply Prism colors */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--prism-foreground) !important;
+  background: var(--prism-background) !important;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: var(--prism-comment) !important;
+}
+
+.token.punctuation {
+  color: var(--prism-punctuation) !important;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: var(--prism-property) !important;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: var(--prism-string) !important;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: var(--prism-operator) !important;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: var(--prism-keyword) !important;
+}
+
+.token.function,
+.token.class-name {
+  color: var(--prism-function) !important;
+}
+
+.token.number {
+  color: var(--prism-number) !important;
+}
+
+/* Documentation prose styling */
+.prose {
+  color: hsl(var(--foreground));
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+
+.prose p {
+  color: hsl(var(--foreground));
+}
+
+.prose code {
+  color: hsl(var(--accent-foreground));
+  background: hsl(var(--muted));
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.prose pre {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.375rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
