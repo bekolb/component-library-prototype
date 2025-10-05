@@ -18,3 +18,4 @@ A flexible list view component for rendering collections of items. Supports vari
 - Customizable spacing
 - Empty state handling
 - Automatic list indexing
+- Ghost template with loading message while data sources are evaluated

@@ -17,9 +17,4 @@ A teaser card component that displays an image, title, description, and link. Pe
 - Responsive image loading
 - Accessible markup with proper ARIA labels
 - Hover interactions
-- Ghost template support for loading states
 - Lazy loading support
-
-## Ghost Template
-
-The component includes a ghost template that displays skeleton placeholders while content is loading, improving perceived performance.

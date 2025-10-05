@@ -78,6 +78,20 @@
     color: hsl(220, 9%, 45%);
     font-size: 0.875rem;
   }
+
+  &--loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+  }
+
+  &__loading-message {
+    padding: 1rem 2rem;
+    color: hsl(220, 9%, 45%);
+    font-size: 0.875rem;
+    font-style: italic;
+  }
 }
 
 [data-columns] {
@@ -106,6 +120,10 @@
   }
 
   &__empty {
+    color: hsl(220, 9%, 60%);
+  }
+
+  &__loading-message {
     color: hsl(220, 9%, 60%);
   }
 }
