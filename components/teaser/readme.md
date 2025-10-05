@@ -12,19 +12,6 @@ A teaser card component that displays an image, title, description, and link. Pe
 - `linkText` (string, optional): Text for the link button (default: "Read More")
 - `className` (string, optional): Additional CSS classes
 
-## Usage
-
-```handlebars
-{{> teaser 
-  image="/images/article.jpg" 
-  imageAlt="Article preview"
-  title="Getting Started" 
-  description="Learn the basics in this comprehensive guide"
-  link="/articles/getting-started"
-  linkText="Learn More"
-}}
-```
-
 ## Features
 
 - Responsive image loading

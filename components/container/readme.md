@@ -10,16 +10,6 @@ A flexible container component that can render as various HTML container element
 - `id` (string, optional): ID attribute for the element
 - `children` (array, optional): Child components to render within the container
 
-## Usage
-
-```handlebars
-{{> container 
-  element="section"
-  className="hero-section"
-  id="hero"
-}}
-```
-
 ## Features
 
 - Semantic HTML elements
@@ -27,23 +17,6 @@ A flexible container component that can render as various HTML container element
 - Supports nested components
 - Customizable styling
 - Accessible markup
-
-## Examples
-
-### Section Container
-```handlebars
-{{> container element="section" className="features"}}
-```
-
-### Article Container
-```handlebars
-{{> container element="article" className="blog-post" id="post-123"}}
-```
-
-### Navigation Container
-```handlebars
-{{> container element="nav" className="main-navigation"}}
-```
 
 ## Use Cases
 

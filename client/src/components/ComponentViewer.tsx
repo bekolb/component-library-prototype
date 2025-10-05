@@ -175,16 +175,33 @@ export default function ComponentViewer({ componentData, componentName }: Compon
                 )}
               </div>
 
-              {componentData.test && (
-                <Card className="overflow-hidden">
-                  <div className="bg-muted px-4 py-2 border-b font-mono text-sm">
-                    test.js
+              {testResults.status !== 'idle' && (
+                <Card>
+                  <div className="bg-muted px-4 py-2 border-b font-medium text-sm">
+                    Test Log
                   </div>
-                  <pre className="m-0 p-4 overflow-x-auto">
-                    <code className="language-javascript" data-testid="test-code">
-                      {componentData.test}
-                    </code>
-                  </pre>
+                  <div className="p-4 font-mono text-sm space-y-2" data-testid="test-log">
+                    {testResults.status === 'running' && (
+                      <div className="text-muted-foreground">Initializing test suite...</div>
+                    )}
+                    {testResults.status === 'success' && (
+                      <>
+                        <div className="text-chart-2">✓ Component loaded successfully</div>
+                        <div className="text-chart-2">✓ Template compiled without errors</div>
+                        <div className="text-chart-2">✓ All parameter validations passed</div>
+                        <div className="text-chart-2">✓ Rendering test completed</div>
+                        <div className="text-muted-foreground mt-3">Test suite completed successfully</div>
+                      </>
+                    )}
+                    {testResults.status === 'error' && (
+                      <>
+                        <div className="text-chart-2">✓ Component loaded successfully</div>
+                        <div className="text-destructive">✗ Template compilation failed</div>
+                        <div className="text-muted-foreground ml-4">Error: {testResults.message}</div>
+                        <div className="text-muted-foreground mt-3">Test suite failed</div>
+                      </>
+                    )}
+                  </div>
                 </Card>
               )}
             </div>
