@@ -7,7 +7,7 @@ import { Play, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import { ComponentData, renderComponent } from '@/lib/componentLoader';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-javascript';
-import 'prismjs/components/prism-handlebars';
+import 'prismjs/components/prism-css';
 import 'prismjs/components/prism-scss';
 import 'prismjs/components/prism-json';
 import 'prismjs/components/prism-markdown';
@@ -64,8 +64,8 @@ export default function ComponentViewer({ componentData, componentName }: Compon
   const files = [
     { name: 'config.json', content: JSON.stringify(componentData.config, null, 2), language: 'json' },
     { name: 'readme.md', content: componentData.readme, language: 'markdown' },
-    { name: 'template.hb', content: componentData.template, language: 'handlebars' },
-    ...(componentData.ghostTemplate ? [{ name: 'ghost-template.hb', content: componentData.ghostTemplate, language: 'handlebars' }] : []),
+    { name: 'template.hb', content: componentData.template, language: 'markup' },
+    ...(componentData.ghostTemplate ? [{ name: 'ghost-template.hb', content: componentData.ghostTemplate, language: 'markup' }] : []),
     { name: 'default.scss', content: componentData.scss, language: 'scss' },
     { name: 'param-schema.json', content: JSON.stringify(componentData.paramSchema, null, 2), language: 'json' },
     { name: 'test-data.json', content: JSON.stringify(componentData.testData, null, 2), language: 'json' },
