@@ -47,8 +47,12 @@ export default function ComponentViewer({ componentData, componentName }: Compon
   }, [selectedTestData, componentData]);
 
   useEffect(() => {
-    Prism.highlightAll();
-  }, [activeTab]);
+    if (activeTab === 'source') {
+      setTimeout(() => {
+        Prism.highlightAll();
+      }, 100);
+    }
+  }, [activeTab, componentData]);
 
   const runTests = () => {
     setTestResults({ status: 'running' });
@@ -123,12 +127,13 @@ export default function ComponentViewer({ componentData, componentName }: Compon
           <TabsContent value="source" className="p-6 m-0 space-y-4">
             {files.map((file) => (
               <Card key={file.name} className="overflow-hidden">
-                <div className="bg-muted px-4 py-2 border-b font-mono text-sm" data-testid={`file-header-${file.name}`}>
-                  {file.name}
+                <div className="bg-muted px-4 py-2 border-b font-mono text-sm flex items-center justify-between" data-testid={`file-header-${file.name}`}>
+                  <span>{file.name}</span>
+                  <span className="text-xs text-muted-foreground">{file.content?.length || 0} chars</span>
                 </div>
-                <pre className="m-0 p-4 overflow-x-auto">
-                  <code className={`language-${file.language}`} data-testid={`file-content-${file.name}`}>
-                    {file.content}
+                <pre className="m-0 p-4 overflow-x-auto" style={{ background: 'hsl(var(--card))' }}>
+                  <code className={`language-${file.language}`} data-testid={`file-content-${file.name}`} style={{ whiteSpace: 'pre' }}>
+                    {file.content || '// No content'}
                   </code>
                 </pre>
               </Card>
