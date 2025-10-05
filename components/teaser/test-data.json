@@ -1,0 +1,25 @@
+{
+  "article": {
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+    "imageAlt": "Laptop on desk with code",
+    "title": "Getting Started with Component Libraries",
+    "description": "Learn how to build reusable, maintainable component systems that scale with your application.",
+    "link": "/articles/component-libraries",
+    "linkText": "Read Article"
+  },
+  "product": {
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
+    "imageAlt": "Headphones",
+    "title": "Premium Wireless Headphones",
+    "description": "Experience crystal-clear audio with our latest noise-canceling technology.",
+    "link": "/products/headphones",
+    "linkText": "View Product"
+  },
+  "tutorial": {
+    "image": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=800",
+    "imageAlt": "Code editor",
+    "title": "Handlebars Templates Guide",
+    "description": "Master the art of building dynamic templates with Handlebars.js in this comprehensive tutorial.",
+    "link": "/tutorials/handlebars"
+  }
+}

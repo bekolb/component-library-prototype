@@ -1,0 +1,38 @@
+{
+  "verticalList": {
+    "items": [
+      { "id": 1, "title": "First Item", "description": "This is the first item in the list" },
+      { "id": 2, "title": "Second Item", "description": "This is the second item in the list" },
+      { "id": 3, "title": "Third Item", "description": "This is the third item in the list" }
+    ],
+    "layout": "vertical",
+    "gap": "medium"
+  },
+  "gridList": {
+    "items": [
+      { "name": "Component A", "type": "UI", "status": "Active" },
+      { "name": "Component B", "type": "Layout", "status": "Active" },
+      { "name": "Component C", "type": "Form", "status": "Deprecated" },
+      { "name": "Component D", "type": "UI", "status": "Active" },
+      { "name": "Component E", "type": "Navigation", "status": "Beta" },
+      { "name": "Component F", "type": "UI", "status": "Active" }
+    ],
+    "layout": "grid",
+    "columns": 3,
+    "gap": "large"
+  },
+  "horizontalList": {
+    "items": [
+      { "product": "Laptop", "price": "$999" },
+      { "product": "Mouse", "price": "$29" },
+      { "product": "Keyboard", "price": "$79" },
+      { "product": "Monitor", "price": "$299" }
+    ],
+    "layout": "horizontal",
+    "gap": "medium"
+  },
+  "emptyList": {
+    "items": [],
+    "emptyMessage": "No components available at this time"
+  }
+}

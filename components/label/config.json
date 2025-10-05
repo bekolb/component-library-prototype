@@ -1,0 +1,7 @@
+{
+  "name": "Label",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

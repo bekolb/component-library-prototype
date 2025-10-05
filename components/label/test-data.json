@@ -1,0 +1,18 @@
+{
+  "basic": {
+    "text": "Basic Label"
+  },
+  "formLabel": {
+    "text": "Username",
+    "htmlFor": "username-input",
+    "className": "required"
+  },
+  "mutedLabel": {
+    "text": "Optional field",
+    "className": "muted"
+  },
+  "boldLabel": {
+    "text": "Important",
+    "className": "bold"
+  }
+}

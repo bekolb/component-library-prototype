@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "Array of items to render",
+      "items": {
+        "type": "object"
+      }
+    },
+    "layout": {
+      "type": "string",
+      "enum": ["vertical", "horizontal", "grid"],
+      "description": "Layout mode"
+    },
+    "columns": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Number of columns for grid layout"
+    },
+    "gap": {
+      "type": "string",
+      "enum": ["small", "medium", "large"],
+      "description": "Gap between items"
+    },
+    "className": {
+      "type": "string",
+      "description": "Additional CSS classes"
+    },
+    "emptyMessage": {
+      "type": "string",
+      "description": "Message to display when items array is empty"
+    }
+  },
+  "required": ["items"]
+}
