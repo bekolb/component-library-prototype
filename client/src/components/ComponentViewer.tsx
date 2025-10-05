@@ -80,8 +80,8 @@ export default function ComponentViewer({ componentData, componentName }: Compon
 
   return (
     <div className="flex flex-col h-full">
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
-        <div className="border-b px-6 py-3">
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col overflow-hidden">
+        <div className="border-b px-6 py-3 flex-shrink-0">
           <TabsList data-testid="tabs-component-viewer">
             <TabsTrigger value="preview" data-testid="tab-preview">Preview</TabsTrigger>
             <TabsTrigger value="documentation" data-testid="tab-documentation">Documentation</TabsTrigger>
@@ -90,8 +90,7 @@ export default function ComponentViewer({ componentData, componentName }: Compon
           </TabsList>
         </div>
 
-        <div className="flex-1 overflow-auto">
-          <TabsContent value="preview" className="p-6 m-0">
+        <TabsContent value="preview" className="p-6 m-0 flex-1 overflow-auto">
             <div className="flex items-center gap-3 mb-4">
               <span className="text-sm font-medium text-muted-foreground">Test Data:</span>
               <Select value={selectedTestData} onValueChange={setSelectedTestData}>
@@ -114,17 +113,17 @@ export default function ComponentViewer({ componentData, componentName }: Compon
                 dangerouslySetInnerHTML={{ __html: renderedHtml }}
               />
             </Card>
-          </TabsContent>
+        </TabsContent>
 
-          <TabsContent value="documentation" className="p-6 m-0">
+        <TabsContent value="documentation" className="p-6 m-0 flex-1 overflow-auto">
             <div 
               className="prose prose-sm dark:prose-invert max-w-none"
               data-testid="component-documentation"
               dangerouslySetInnerHTML={{ __html: componentData.readme.replace(/^# (.+)$/gm, '<h1>$1</h1>').replace(/^## (.+)$/gm, '<h2>$1</h2>').replace(/^### (.+)$/gm, '<h3>$1</h3>').replace(/```(\w+)?\n([\s\S]+?)```/g, '<pre><code class="language-$1">$2</code></pre>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\n\n/g, '</p><p>').replace(/^(?!<[h|p|pre])/gm, '<p>').replace(/<\/p>$/gm, '') }}
             />
-          </TabsContent>
+        </TabsContent>
 
-          <TabsContent value="source" className="p-6 m-0 space-y-4">
+        <TabsContent value="source" className="p-6 m-0 space-y-4 flex-1 overflow-auto">
             {files.map((file) => (
               <Card key={file.name} className="overflow-hidden">
                 <div className="bg-muted px-4 py-2 border-b font-mono text-sm flex items-center justify-between" data-testid={`file-header-${file.name}`}>
@@ -138,9 +137,9 @@ export default function ComponentViewer({ componentData, componentName }: Compon
                 </pre>
               </Card>
             ))}
-          </TabsContent>
+        </TabsContent>
 
-          <TabsContent value="tests" className="p-6 m-0">
+        <TabsContent value="tests" className="p-6 m-0 flex-1 overflow-auto">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Button 
@@ -189,8 +188,7 @@ export default function ComponentViewer({ componentData, componentName }: Compon
                 </Card>
               )}
             </div>
-          </TabsContent>
-        </div>
+        </TabsContent>
       </Tabs>
     </div>
   );
