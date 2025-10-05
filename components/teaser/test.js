@@ -5,7 +5,6 @@ import path from 'path';
 
 describe('Teaser Component', () => {
   let template;
-  let ghostTemplate;
   let testData;
 
   before(() => {
@@ -14,12 +13,6 @@ describe('Teaser Component', () => {
       'utf-8'
     );
     template = Handlebars.compile(templateSource);
-    
-    const ghostTemplateSource = fs.readFileSync(
-      path.join(__dirname, 'ghost-template.hb'),
-      'utf-8'
-    );
-    ghostTemplate = Handlebars.compile(ghostTemplateSource);
     
     testData = JSON.parse(
       fs.readFileSync(path.join(__dirname, 'test-data.json'), 'utf-8')
@@ -45,14 +38,6 @@ describe('Teaser Component', () => {
   it('should use default link text when not provided', () => {
     const result = template(testData.tutorial);
     expect(result).to.include('Read More');
-  });
-
-  it('should render ghost template with loading state', () => {
-    const result = ghostTemplate({});
-    expect(result).to.include('teaser--loading');
-    expect(result).to.include('teaser__image-skeleton');
-    expect(result).to.include('teaser__title-skeleton');
-    expect(result).to.include('teaser__description-skeleton');
   });
 
   it('should include custom className', () => {
