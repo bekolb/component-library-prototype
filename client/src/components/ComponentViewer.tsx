@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Play, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
-import { ComponentData, renderComponent } from '@/lib/componentLoader';
+import { ComponentData, renderComponent, createLitComponent } from '@/lib/componentLoader';
 import Prism from 'prismjs';
 import 'prismjs/components/prism-javascript';
 import 'prismjs/components/prism-css';
@@ -22,6 +22,7 @@ export default function ComponentViewer({ componentData, componentName }: Compon
   const [renderedHtml, setRenderedHtml] = useState<string>('');
   const [testResults, setTestResults] = useState<{ status: 'idle' | 'running' | 'success' | 'error', message?: string }>({ status: 'idle' });
   const [activeTab, setActiveTab] = useState('preview');
+  const previewContainerRef = useRef<HTMLDivElement>(null);
 
   const testDataKeys = Object.keys(componentData.testData);
 
@@ -32,7 +33,23 @@ export default function ComponentViewer({ componentData, componentName }: Compon
   }, [testDataKeys]);
 
   useEffect(() => {
-    if (selectedTestData && componentData.template) {
+    if (!selectedTestData) return;
+
+    if (componentData.config.useLit && componentData.componentModule) {
+      const container = previewContainerRef.current;
+      if (!container) return;
+
+      container.innerHTML = '';
+      
+      const element = createLitComponent(componentData, componentData.testData[selectedTestData]);
+      if (element) {
+        container.appendChild(element);
+      }
+
+      return () => {
+        container.innerHTML = '';
+      };
+    } else if (componentData.template) {
       const html = renderComponent(componentData.template, componentData.testData[selectedTestData]);
       setRenderedHtml(html);
       
@@ -108,10 +125,17 @@ export default function ComponentViewer({ componentData, componentName }: Compon
             </div>
 
             <Card className="p-6">
-              <div 
-                data-testid="component-preview"
-                dangerouslySetInnerHTML={{ __html: renderedHtml }}
-              />
+              {componentData.config.useLit ? (
+                <div 
+                  ref={previewContainerRef}
+                  data-testid="component-preview"
+                />
+              ) : (
+                <div 
+                  data-testid="component-preview"
+                  dangerouslySetInnerHTML={{ __html: renderedHtml }}
+                />
+              )}
             </Card>
         </TabsContent>
 
