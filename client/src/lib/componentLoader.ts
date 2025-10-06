@@ -9,6 +9,7 @@ export interface ComponentManifest {
   name: string;
   path: string;
   description: string;
+  useLit?: boolean;
 }
 
 export interface ComponentConfig {
@@ -17,6 +18,7 @@ export interface ComponentConfig {
   lazyLoad: boolean;
   contextRequirements: string[];
   dependencies: string[];
+  useLit?: boolean;
 }
 
 export interface ComponentData {
@@ -30,6 +32,7 @@ export interface ComponentData {
   onload?: string;
   ondestroy?: string;
   test?: string;
+  componentModule?: any;
 }
 
 export async function loadManifest() {
@@ -69,6 +72,15 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     test = await fetch(`${basePath}/test.js`).then(r => r.text());
   } catch (e) {}
 
+  let componentModule;
+  if (config.useLit) {
+    try {
+      componentModule = await import(`../../${componentPath}/component.ts`);
+    } catch (e) {
+      console.error(`Failed to load Lit component module for ${componentPath}:`, e);
+    }
+  }
+
   return {
     config,
     readme,
@@ -80,6 +92,7 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     onload,
     ondestroy,
     test,
+    componentModule,
   };
 }
 
@@ -91,6 +104,26 @@ export function renderComponent(template: string, data: any): string {
     console.error('Error rendering component:', error);
     return `<div class="error">Error rendering component: ${error instanceof Error ? error.message : 'Unknown error'}</div>`;
   }
+}
+
+export function createLitComponent(componentData: ComponentData, params: any): HTMLElement | null {
+  if (!componentData.componentModule) {
+    console.error('No component module available');
+    return null;
+  }
+
+  if (typeof componentData.componentModule.createLabelComponent === 'function') {
+    return componentData.componentModule.createLabelComponent(params);
+  } else if (typeof componentData.componentModule.createTeaserComponent === 'function') {
+    return componentData.componentModule.createTeaserComponent(params);
+  } else if (typeof componentData.componentModule.createContainerComponent === 'function') {
+    return componentData.componentModule.createContainerComponent(params);
+  } else if (typeof componentData.componentModule.createListViewComponent === 'function') {
+    return componentData.componentModule.createListViewComponent(params);
+  }
+
+  console.error('No factory function found in component module');
+  return null;
 }
 
 export function compileScss(scss: string): string {
