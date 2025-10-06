@@ -2,11 +2,21 @@
 
 ## Overview
 
-This is a modular component library system that combines Handlebars templating with a React-based development interface. The project serves as both a component repository and an interactive documentation/testing platform for reusable UI components. Components are built using Handlebars templates with SCSS styling, and the platform provides a developer-focused interface for previewing, testing, and managing these components.
+This is a modular component library system that combines Lit HTML templating with a React-based development interface. The project serves as both a component repository and an interactive documentation/testing platform for reusable UI components. Components are built using Lit HTML templates with SCSS styling, and the platform provides a developer-focused interface for previewing, testing, and managing these components.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Recent Changes
+
+**October 2025 - Migrated from Handlebars to Lit HTML**
+- Replaced all Handlebar templates (.hb files) with Lit HTML templates (.js files)
+- Updated componentLoader to use import.meta.glob for static template imports
+- Converted all component tests to work with Lit HTML's render function with jsdom support
+- Implemented conditional attribute rendering using lit-html's ifDefined directive
+- All components (label, teaser, container, list-view) now use Lit HTML for templating
+- Templates are now plain JavaScript modules (not TypeScript) for Node/Vite compatibility
 
 ## System Architecture
 
@@ -26,7 +36,7 @@ Preferred communication style: Simple, everyday language.
 - Developer-focused design inspired by VS Code, GitHub UI, and Linear
 
 **Component Viewer Interface**
-- Live preview of Handlebars components with test data
+- Live preview of Lit HTML components with test data
 - Tabbed interface showing preview, source code, documentation
 - Syntax highlighting with Prism.js
 - Component selection sidebar with categorization
@@ -41,8 +51,8 @@ Preferred communication style: Simple, everyday language.
 
 **Component Structure**
 Each component follows a standardized directory structure:
-- `template.hb` - Handlebars template
-- `ghost-template.hb` - Optional loading state template
+- `template.js` - Lit HTML template function
+- `ghost-template.js` - Optional loading state template (for applicable components)
 - `default.scss` - Component styles
 - `config.json` - Component metadata and settings
 - `param-schema.json` - JSON Schema for component parameters
@@ -51,7 +61,7 @@ Each component follows a standardized directory structure:
 - `onload.js` / `ondestroy.js` - Lifecycle hooks
 - `test.js` - Mocha/Chai unit tests
 
-**Design Rationale**: This structure separates concerns between templates (presentation), schemas (validation), test data (examples), and documentation, making components self-contained and portable.
+**Design Rationale**: This structure separates concerns between templates (presentation using Lit HTML), schemas (validation), test data (examples), and documentation, making components self-contained and portable. Templates are JavaScript functions that return Lit HTML template results.
 
 ### Data Storage
 
@@ -76,10 +86,11 @@ Each component follows a standardized directory structure:
 - Dynamic loading of component files from filesystem
 - Component metadata includes ID, name, path, and description
 
-**Handlebars Integration**
-- Custom helper registration (e.g., `eq` for equality checks)
-- Template compilation and rendering on the client
-- Support for nested components and partials
+**Lit HTML Integration**
+- Template functions return Lit HTML TemplateResult objects
+- Static template imports using import.meta.glob for Vite compatibility
+- Conditional attribute rendering with ifDefined directive
+- Support for dynamic elements using unsafeStatic from lit-html/static.js
 
 **Testing Infrastructure**
 - Mocha test framework with Chai assertions
@@ -109,7 +120,7 @@ Currently minimal authentication implementation:
 - **Prism.js** - Syntax highlighting for code blocks
 
 ### Templating & Validation
-- **Handlebars** - Template engine for component rendering
+- **Lit HTML** - Template engine for component rendering using tagged template literals
 - **JSON Schema / AJV** - Schema validation
 - **Zod** - TypeScript-first schema validation
 

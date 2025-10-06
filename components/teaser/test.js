@@ -1,5 +1,6 @@
+import 'jsdom-global/register';
 import { expect } from 'chai';
-import Handlebars from 'handlebars';
+import { render } from 'lit-html';
 import fs from 'fs';
 import path from 'path';
 
@@ -7,12 +8,15 @@ describe('Teaser Component', () => {
   let template;
   let testData;
 
-  before(() => {
-    const templateSource = fs.readFileSync(
-      path.join(__dirname, 'template.hb'),
-      'utf-8'
-    );
-    template = Handlebars.compile(templateSource);
+  const renderToString = (templateResult) => {
+    const container = document.createElement('div');
+    render(templateResult, container);
+    return container.innerHTML;
+  };
+
+  before(async () => {
+    const templateModule = await import('./template.js');
+    template = templateModule.teaserTemplate;
     
     testData = JSON.parse(
       fs.readFileSync(path.join(__dirname, 'test-data.json'), 'utf-8')
@@ -20,7 +24,7 @@ describe('Teaser Component', () => {
   });
 
   it('should render article teaser with all elements', () => {
-    const result = template(testData.article);
+    const result = renderToString(template(testData.article));
     expect(result).to.include('Getting Started with Component Libraries');
     expect(result).to.include('teaser__title');
     expect(result).to.include('teaser__description');
@@ -29,20 +33,20 @@ describe('Teaser Component', () => {
   });
 
   it('should render image with correct src and alt', () => {
-    const result = template(testData.article);
+    const result = renderToString(template(testData.article));
     expect(result).to.include('src="https://images.unsplash.com');
     expect(result).to.include('alt="Laptop on desk with code"');
     expect(result).to.include('loading="lazy"');
   });
 
   it('should use default link text when not provided', () => {
-    const result = template(testData.tutorial);
+    const result = renderToString(template(testData.tutorial));
     expect(result).to.include('Read More');
   });
 
   it('should include custom className', () => {
     const customData = { ...testData.article, className: 'featured' };
-    const result = template(customData);
+    const result = renderToString(template(customData));
     expect(result).to.include('featured');
   });
 });

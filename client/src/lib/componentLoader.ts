@@ -1,8 +1,7 @@
-import Handlebars from 'handlebars';
+import { render } from 'lit-html';
 
-Handlebars.registerHelper('eq', function(a: any, b: any) {
-  return a === b;
-});
+const templateModules = import.meta.glob('/components/**/template.js', { eager: true });
+const ghostTemplateModules = import.meta.glob('/components/**/ghost-template.js', { eager: true });
 
 export interface ComponentManifest {
   id: string;
@@ -22,8 +21,8 @@ export interface ComponentConfig {
 export interface ComponentData {
   config: ComponentConfig;
   readme: string;
-  template: string;
-  ghostTemplate?: string;
+  template: Function;
+  ghostTemplate?: Function;
   scss: string;
   paramSchema: any;
   testData: Record<string, any>;
@@ -40,20 +39,32 @@ export async function loadManifest() {
 export async function loadComponent(componentPath: string): Promise<ComponentData> {
   const basePath = `/${componentPath}`;
   
-  const [config, readme, template, scss, paramSchema, testData] = await Promise.all([
+  const [config, readme, scss, paramSchema, testData] = await Promise.all([
     fetch(`${basePath}/config.json`).then(r => r.json()),
     fetch(`${basePath}/readme.md`).then(r => r.text()),
-    fetch(`${basePath}/template.hb`).then(r => r.text()),
     fetch(`${basePath}/default.scss`).then(r => r.text()),
     fetch(`${basePath}/param-schema.json`).then(r => r.json()),
     fetch(`${basePath}/test-data.json`).then(r => r.json()),
   ]);
 
-  let ghostTemplate;
-  try {
-    ghostTemplate = await fetch(`${basePath}/ghost-template.hb`).then(r => r.text());
-  } catch (e) {
-    // Ghost template is optional
+  let template, ghostTemplate;
+  
+  const templateKey = `/${componentPath}/template.js`;
+  const templateModule = templateModules[templateKey] as any;
+  if (templateModule) {
+    const componentName = componentPath.split('/').pop() || '';
+    const camelCaseName = componentName.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+    const templateFunctionName = `${camelCaseName}Template`;
+    template = templateModule[templateFunctionName] || templateModule.default || Object.values(templateModule)[0];
+  }
+
+  const ghostTemplateKey = `/${componentPath}/ghost-template.js`;
+  const ghostTemplateModule = ghostTemplateModules[ghostTemplateKey] as any;
+  if (ghostTemplateModule) {
+    const componentName = componentPath.split('/').pop() || '';
+    const camelCaseName = componentName.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+    const ghostTemplateFunctionName = `${camelCaseName}GhostTemplate`;
+    ghostTemplate = ghostTemplateModule[ghostTemplateFunctionName] || ghostTemplateModule.default || Object.values(ghostTemplateModule)[0];
   }
 
   let onload, ondestroy, test;
@@ -83,10 +94,12 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
   };
 }
 
-export function renderComponent(template: string, data: any): string {
+export function renderComponent(template: Function, data: any): string {
   try {
-    const compiled = Handlebars.compile(template);
-    return compiled(data);
+    const result = template(data);
+    const container = document.createElement('div');
+    render(result, container);
+    return container.innerHTML;
   } catch (error) {
     console.error('Error rendering component:', error);
     return `<div class="error">Error rendering component: ${error instanceof Error ? error.message : 'Unknown error'}</div>`;
