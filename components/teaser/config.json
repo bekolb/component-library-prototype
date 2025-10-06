@@ -3,5 +3,6 @@
   "skipSSR": false,
   "lazyLoad": true,
   "contextRequirements": [],
-  "dependencies": []
+  "dependencies": [],
+  "useLit": true
 }
