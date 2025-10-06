@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a modular component library system that combines Lit web components with a React-based development interface. The project serves as both a component repository and an interactive documentation/testing platform for reusable UI components. Components are built using Lit (a lightweight library for web components) with TypeScript and SCSS styling, and the platform provides a developer-focused interface for previewing, testing, and managing these components.
+This is a modular component library system that combines Handlebars templating with a React-based development interface. The project serves as both a component repository and an interactive documentation/testing platform for reusable UI components. Components are built using Handlebars templates with SCSS styling, and the platform provides a developer-focused interface for previewing, testing, and managing these components.
 
 ## User Preferences
 
@@ -26,7 +26,7 @@ Preferred communication style: Simple, everyday language.
 - Developer-focused design inspired by VS Code, GitHub UI, and Linear
 
 **Component Viewer Interface**
-- Live preview of Lit web components with test data
+- Live preview of Handlebars components with test data
 - Tabbed interface showing preview, source code, documentation
 - Syntax highlighting with Prism.js
 - Component selection sidebar with categorization
@@ -41,17 +41,17 @@ Preferred communication style: Simple, everyday language.
 
 **Component Structure**
 Each component follows a standardized directory structure:
-- `component.ts` - Lit web component implementation (TypeScript)
-- `template.hb` - Legacy Handlebars template (maintained for backward compatibility)
-- `default.scss` - Component styles (converted to CSS and embedded in Lit component)
-- `config.json` - Component metadata and settings (includes `useLit: true` flag)
+- `template.hb` - Handlebars template
+- `ghost-template.hb` - Optional loading state template
+- `default.scss` - Component styles
+- `config.json` - Component metadata and settings
 - `param-schema.json` - JSON Schema for component parameters
 - `test-data.json` - Test fixtures for preview
 - `readme.md` - Component documentation
-- `onload.js` / `ondestroy.js` - Lifecycle hooks (mapped to Lit lifecycle methods)
+- `onload.js` / `ondestroy.js` - Lifecycle hooks
 - `test.js` - Mocha/Chai unit tests
 
-**Design Rationale**: The Lit architecture provides standards-based web components with reactive properties, scoped styling, and TypeScript support. Components are self-contained custom elements that can be used in any framework or vanilla JavaScript context.
+**Design Rationale**: This structure separates concerns between templates (presentation), schemas (validation), test data (examples), and documentation, making components self-contained and portable.
 
 ### Data Storage
 
@@ -73,21 +73,13 @@ Each component follows a standardized directory structure:
 
 **Manifest-Based Discovery**
 - `manifest.json` defines all available components and libraries
-- Dynamic loading of component modules from filesystem
-- Component metadata includes ID, name, path, description, and `useLit` flag
+- Dynamic loading of component files from filesystem
+- Component metadata includes ID, name, path, and description
 
-**Lit Web Components Integration**
-- Custom element registration with TypeScript decorators
-- Reactive properties with `@property` decorator
-- Dynamic import of component modules at runtime
-- Factory functions for creating component instances programmatically
-- Lifecycle hooks mapped to Lit's `connectedCallback` and `disconnectedCallback`
-- Scoped styles using Lit's `static styles` with CSS
-
-**Legacy Handlebars Support**
-- Handlebars templates maintained for backward compatibility
+**Handlebars Integration**
 - Custom helper registration (e.g., `eq` for equality checks)
-- Components automatically use Lit if `useLit` flag is set in config
+- Template compilation and rendering on the client
+- Support for nested components and partials
 
 **Testing Infrastructure**
 - Mocha test framework with Chai assertions
@@ -117,8 +109,7 @@ Currently minimal authentication implementation:
 - **Prism.js** - Syntax highlighting for code blocks
 
 ### Templating & Validation
-- **Lit** - Lightweight library for web components with reactive templating
-- **Handlebars** - Legacy template engine (maintained for backward compatibility)
+- **Handlebars** - Template engine for component rendering
 - **JSON Schema / AJV** - Schema validation
 - **Zod** - TypeScript-first schema validation
 
