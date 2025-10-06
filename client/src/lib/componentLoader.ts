@@ -1,12 +1,7 @@
 import { render } from "lit-html";
+import { html } from "lit-html";
 
-const templateModules = import.meta.glob("/components/**/template.js", {
-  eager: true,
-});
-const ghostTemplateModules = import.meta.glob(
-  "/components/**/ghost-template.js",
-  { eager: true },
-);
+console.log("Component loader module loaded - import.meta.glob fix applied");
 
 export interface ComponentManifest {
   id: string;
@@ -59,46 +54,53 @@ export async function loadComponent(
 
   let template, ghostTemplate, templateSource, ghostTemplateSource;
 
-  const templateKey = `/${componentPath}/template.js`;
-  console.log("Template for ${templateKey}: ", templateModules);
-  const templateModule = templateModules[templateKey] as any;
-  if (templateModule) {
+  try {
+    templateSource = await fetch(`${basePath}/template.js`).then((r) =>
+      r.text(),
+    );
+    
     const componentName = componentPath.split("/").pop() || "";
     const camelCaseName = componentName.replace(/-([a-z])/g, (g) =>
       g[1].toUpperCase(),
     );
     const templateFunctionName = `${camelCaseName}Template`;
-    template =
-      templateModule[templateFunctionName] ||
-      templateModule.default ||
-      Object.values(templateModule)[0];
-  }
-
-  try {
-    templateSource = await fetch(`${basePath}/template.js`).then((r) =>
-      r.text(),
-    );
-  } catch (e) {}
-
-  const ghostTemplateKey = `/${componentPath}/ghost-template.js`;
-  const ghostTemplateModule = ghostTemplateModules[ghostTemplateKey] as any;
-  if (ghostTemplateModule) {
-    const componentName = componentPath.split("/").pop() || "";
-    const camelCaseName = componentName.replace(/-([a-z])/g, (g) =>
-      g[1].toUpperCase(),
-    );
-    const ghostTemplateFunctionName = `${camelCaseName}GhostTemplate`;
-    ghostTemplate =
-      ghostTemplateModule[ghostTemplateFunctionName] ||
-      ghostTemplateModule.default ||
-      Object.values(ghostTemplateModule)[0];
+    
+    const transformedSource = templateSource
+      .replace(/import\s+{[^}]*}\s+from\s+['"]lit-html['"]\s*;?\s*/g, '')
+      .replace(/export\s+function/g, 'return function');
+    
+    const wrappedSource = `(function() { ${transformedSource} })()`;
+    const evalFunction = new Function('html', wrappedSource);
+    template = evalFunction(html);
+    
+    console.log("Loaded template function:", templateFunctionName, template);
+  } catch (e) {
+    console.error("Could not load template module:", e);
   }
 
   try {
     ghostTemplateSource = await fetch(`${basePath}/ghost-template.js`).then(
       (r) => r.text(),
     );
-  } catch (e) {}
+    
+    const componentName = componentPath.split("/").pop() || "";
+    const camelCaseName = componentName.replace(/-([a-z])/g, (g) =>
+      g[1].toUpperCase(),
+    );
+    const ghostTemplateFunctionName = `${camelCaseName}GhostTemplate`;
+    
+    const transformedSource = ghostTemplateSource
+      .replace(/import\s+{[^}]*}\s+from\s+['"]lit-html['"]\s*;?\s*/g, '')
+      .replace(/export\s+function/g, 'return function');
+    
+    const wrappedSource = `(function() { ${transformedSource} })()`;
+    const evalFunction = new Function('html', wrappedSource);
+    ghostTemplate = evalFunction(html);
+    
+    console.log("Loaded ghost template function:", ghostTemplateFunctionName, ghostTemplate);
+  } catch (e) {
+    console.error("Could not load ghost template module:", e);
+  }
 
   let onload, ondestroy, test;
   try {
