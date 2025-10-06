@@ -22,7 +22,9 @@ export interface ComponentData {
   config: ComponentConfig;
   readme: string;
   template: Function;
+  templateSource?: string;
   ghostTemplate?: Function;
+  ghostTemplateSource?: string;
   scss: string;
   paramSchema: any;
   testData: Record<string, any>;
@@ -47,7 +49,7 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     fetch(`${basePath}/test-data.json`).then(r => r.json()),
   ]);
 
-  let template, ghostTemplate;
+  let template, ghostTemplate, templateSource, ghostTemplateSource;
   
   const templateKey = `/${componentPath}/template.js`;
   const templateModule = templateModules[templateKey] as any;
@@ -58,6 +60,10 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     template = templateModule[templateFunctionName] || templateModule.default || Object.values(templateModule)[0];
   }
 
+  try {
+    templateSource = await fetch(`${basePath}/template.js`).then(r => r.text());
+  } catch (e) {}
+
   const ghostTemplateKey = `/${componentPath}/ghost-template.js`;
   const ghostTemplateModule = ghostTemplateModules[ghostTemplateKey] as any;
   if (ghostTemplateModule) {
@@ -66,6 +72,10 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     const ghostTemplateFunctionName = `${camelCaseName}GhostTemplate`;
     ghostTemplate = ghostTemplateModule[ghostTemplateFunctionName] || ghostTemplateModule.default || Object.values(ghostTemplateModule)[0];
   }
+
+  try {
+    ghostTemplateSource = await fetch(`${basePath}/ghost-template.js`).then(r => r.text());
+  } catch (e) {}
 
   let onload, ondestroy, test;
   try {
@@ -84,7 +94,9 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
     config,
     readme,
     template,
+    templateSource,
     ghostTemplate,
+    ghostTemplateSource,
     scss,
     paramSchema,
     testData,

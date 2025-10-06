@@ -68,8 +68,8 @@ export default function ComponentViewer({ componentData, componentName }: Compon
   const files = [
     { name: 'config.json', content: JSON.stringify(componentData.config, null, 2), language: 'json' },
     { name: 'readme.md', content: componentData.readme, language: 'markdown' },
-    { name: 'template.hb', content: componentData.template, language: 'markup' },
-    ...(componentData.ghostTemplate ? [{ name: 'ghost-template.hb', content: componentData.ghostTemplate, language: 'markup' }] : []),
+    ...(componentData.templateSource ? [{ name: 'template.js', content: componentData.templateSource, language: 'javascript' }] : []),
+    ...(componentData.ghostTemplateSource ? [{ name: 'ghost-template.js', content: componentData.ghostTemplateSource, language: 'javascript' }] : []),
     { name: 'default.scss', content: componentData.scss, language: 'scss' },
     { name: 'param-schema.json', content: JSON.stringify(componentData.paramSchema, null, 2), language: 'json' },
     { name: 'test-data.json', content: JSON.stringify(componentData.testData, null, 2), language: 'json' },
