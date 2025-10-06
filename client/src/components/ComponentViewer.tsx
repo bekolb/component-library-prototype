@@ -65,6 +65,7 @@ export default function ComponentViewer({ componentData, componentName }: Compon
     }, 1500);
   };
 
+  console.log('Component Data:', componentData);
   const files = [
     { name: 'config.json', content: JSON.stringify(componentData.config, null, 2), language: 'json' },
     { name: 'readme.md', content: componentData.readme, language: 'markdown' },

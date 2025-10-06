@@ -40,33 +40,53 @@ export async function loadManifest() {
 export async function loadComponent(componentPath: string): Promise<ComponentData> {
   const basePath = `/${componentPath}`;
   
+  const fetchJson = async (url: string) => {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch ${url}: ${response.status}`);
+    }
+    return response.json();
+  };
+
+  const fetchText = async (url: string) => {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch ${url}: ${response.status}`);
+    }
+    const contentType = response.headers.get('content-type');
+    if (contentType?.includes('text/html')) {
+      throw new Error(`Failed to fetch ${url}: received HTML instead of expected content`);
+    }
+    return response.text();
+  };
+
   const [config, readme, template, scss, paramSchema, testData] = await Promise.all([
-    fetch(`${basePath}/config.json`).then(r => r.json()),
-    fetch(`${basePath}/readme.md`).then(r => r.text()),
-    fetch(`${basePath}/template.hb`).then(r => r.text()),
-    fetch(`${basePath}/default.scss`).then(r => r.text()),
-    fetch(`${basePath}/param-schema.json`).then(r => r.json()),
-    fetch(`${basePath}/test-data.json`).then(r => r.json()),
+    fetchJson(`${basePath}/config.json`),
+    fetchText(`${basePath}/readme.md`),
+    fetchText(`${basePath}/template.hb`),
+    fetchText(`${basePath}/default.scss`),
+    fetchJson(`${basePath}/param-schema.json`),
+    fetchJson(`${basePath}/test-data.json`),
   ]);
 
   let ghostTemplate;
   try {
-    ghostTemplate = await fetch(`${basePath}/ghost-template.hb`).then(r => r.text());
+    ghostTemplate = await fetchText(`${basePath}/ghost-template.hb`);
   } catch (e) {
-    // Ghost template is optional
+    // Ghost template is optional - file doesn't exist or is invalid
   }
 
   let onload, ondestroy, test;
   try {
-    onload = await fetch(`${basePath}/onload.js`).then(r => r.text());
+    onload = await fetchText(`${basePath}/onload.js`);
   } catch (e) {}
   
   try {
-    ondestroy = await fetch(`${basePath}/ondestroy.js`).then(r => r.text());
+    ondestroy = await fetchText(`${basePath}/ondestroy.js`);
   } catch (e) {}
   
   try {
-    test = await fetch(`${basePath}/test.js`).then(r => r.text());
+    test = await fetchText(`${basePath}/test.js`);
   } catch (e) {}
 
   return {
