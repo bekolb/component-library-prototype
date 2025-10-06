@@ -4,17 +4,6 @@ Handlebars.registerHelper('eq', function(a: any, b: any) {
   return a === b;
 });
 
-const litComponentModules = import.meta.glob<any>('../../../components/*/component.ts', { eager: false });
-
-const normalizedModules: Record<string, () => Promise<any>> = {};
-for (const [path, loader] of Object.entries(litComponentModules)) {
-  const match = path.match(/components\/([^\/]+)\/component\.ts$/);
-  if (match) {
-    const componentId = match[1];
-    normalizedModules[`components/${componentId}`] = loader as () => Promise<any>;
-  }
-}
-
 export interface ComponentManifest {
   id: string;
   name: string;
@@ -86,13 +75,7 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
   let componentModule;
   if (config.useLit) {
     try {
-      const moduleLoader = normalizedModules[componentPath];
-      if (moduleLoader) {
-        componentModule = await moduleLoader();
-        console.log('Successfully loaded Lit component module for', componentPath);
-      } else {
-        console.error(`No module loader found for ${componentPath}. Available:`, Object.keys(normalizedModules));
-      }
+      componentModule = await import(`../../../${componentPath}/component.ts`);
     } catch (e) {
       console.error(`Failed to load Lit component module for ${componentPath}:`, e);
     }
