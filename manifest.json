@@ -1,31 +1,35 @@
 {
   "name": "Component Library Repository",
   "version": "1.0.0",
-  "description": "A modular component library with Handlebars templates and test infrastructure",
+  "description": "A modular component library with Lit web components and test infrastructure",
   "components": [
     {
       "id": "label",
       "name": "Label",
       "path": "components/label",
-      "description": "A simple text label component"
+      "description": "A simple text label component",
+      "useLit": true
     },
     {
       "id": "teaser",
       "name": "Teaser",
       "path": "components/teaser",
-      "description": "A teaser card with image, label, description and link"
+      "description": "A teaser card with image, label, description and link",
+      "useLit": true
     },
     {
       "id": "list-view",
       "name": "ListView",
       "path": "components/list-view",
-      "description": "A flexible list view component for rendering collections"
+      "description": "A flexible list view component for rendering collections",
+      "useLit": true
     },
     {
       "id": "container",
       "name": "Container",
       "path": "components/container",
-      "description": "A flexible container component that can render as various HTML elements"
+      "description": "A flexible container component that can render as various HTML elements",
+      "useLit": true
     }
   ],
   "libraries": []

@@ -75,7 +75,7 @@ export async function loadComponent(componentPath: string): Promise<ComponentDat
   let componentModule;
   if (config.useLit) {
     try {
-      componentModule = await import(`../../${componentPath}/component.ts`);
+      componentModule = await import(`../../../${componentPath}/component.ts`);
     } catch (e) {
       console.error(`Failed to load Lit component module for ${componentPath}:`, e);
     }
