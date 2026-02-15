@@ -1,0 +1,18 @@
+{
+  "default": {
+    "template": "Sample template",
+    "animationDuration": "300",
+    "actions": {},
+    "openSubMenu": {},
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "template": "alternative",
+    "animationDuration": "300",
+    "actions": {},
+    "openSubMenu": {},
+    "id": "Sample id",
+    "class": "menu--variant"
+  }
+}

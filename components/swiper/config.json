@@ -1,0 +1,11 @@
+{
+  "name": "SwiperComponent",
+  "skipSSR": true,
+  "lazyLoad": true,
+  "contextRequirements": [
+    "dataSource"
+  ],
+  "dependencies": [
+    "element"
+  ]
+}

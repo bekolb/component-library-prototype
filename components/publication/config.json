@@ -1,0 +1,11 @@
+{
+  "name": "PublicationComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "issue",
+    "image",
+    "content"
+  ]
+}

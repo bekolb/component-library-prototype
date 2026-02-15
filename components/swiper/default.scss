@@ -1,0 +1,171 @@
+@use 'swiper/dist/css/swiper.min.css';
+
+storefront-swiper,
+.pxp-swiper {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+
+    & .swiper-container {
+        width: 100%;
+
+        & .swiper-wrapper {
+            opacity: 0;
+        }
+
+        &.swiper-container-ghost {
+            position: absolute;
+            top: 0;
+
+            & .swiper-wrapper {
+                opacity: 1;
+            }
+        }
+    }
+
+    &.initialized {
+        & .swiper-container {
+            & .swiper-wrapper {
+                opacity: 1;
+            }
+        }
+
+        & .swiper-container-ghost {
+            display: none;
+        }
+    }
+
+    &[effect='float'],
+    &[data-pxp-effect='float'] {
+        & .swiper-container-ghost {
+            & .swiper-wrapper {
+                justify-content: center;
+            }
+        }
+    }
+
+    &.ghost {
+        & .swiper-container {
+            position: absolute;
+
+            & .swiper-wrapper {
+                opacity: 0;
+            }
+
+            &.swiper-container-ghost {
+                position: relative;
+                display: block;
+
+                & .swiper-wrapper {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    & .swiper-pagination {
+        position: relative;
+        margin: var(--gutter) 0;
+        color: var(--swiperPaginationColor);
+
+        & .swiper-pagination-bullet {
+            margin: 0 4px;
+
+            &.swiper-pagination-bullet-active {
+                background-color: var(--swiperPaginationColor);
+            }
+        }
+    }
+
+    & .swiper-button {
+        position: absolute;
+        top: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: transparent;
+
+        & .swiper-button-prev {
+            right: auto;
+            left: 0;
+        }
+
+        & .swiper-button-next {
+            right: 0;
+            left: auto;
+        }
+    }
+
+    &[height-strategy='FILL_VIEWPORT'],
+    &[data-pxp-height-strategy='FILL_VIEWPORT'] {
+        height: calc(100vh - var(--navigationHeight) - var(--appBarHeight));
+
+        & > .swiper-container {
+            height: 100%;
+
+            & > .swiper-wrapper > .swiper-slide > * {
+                max-height: 100%;
+                padding-top: var(--swiperPaginationTabHeight);
+            }
+        }
+    }
+
+    &[pagination-type='tabs'],
+    &[data-pxp-pagination-type='tabs'] {
+        .swiper-pagination-wrapper {
+            position: fixed;
+            top: var(--appBarHeight);
+            bottom: auto !important;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: var(--swiperPaginationTabHeight);
+            margin: 0;
+            background-color: var(--swiperPaginationBackgroundColor);
+        }
+
+        & .pagination-position-indicator {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 100%;
+            overflow: hidden;
+            background: transparent;
+            border-bottom: var(--swiperPaginationBorderWidth) solid var(--swiperPaginationColor);
+            transition: transform 150ms ease;
+        }
+
+        & .swiper-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 640px;
+            height: 100%;
+            margin: 0;
+
+            & .swiper-pagination-tab {
+                position: relative;
+                display: flex;
+                flex: 1 1 0;
+                align-items: center;
+                justify-content: center;
+                width: auto;
+                height: 100%;
+                padding: 10px;
+                overflow: hidden;
+                background: transparent !important;
+                border-radius: 0;
+
+                &-active {
+                    color: var(--swiperPaginationColor);
+                }
+            }
+        }
+    }
+}

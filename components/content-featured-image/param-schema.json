@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "thumbnailReference": {
+      "type": "string",
+      "description": "thumbnailReference configuration property"
+    },
+    "propertyReference": {
+      "type": "string",
+      "description": "propertyReference configuration property"
+    },
+    "fallbackToDefault": {
+      "type": "boolean",
+      "description": "fallbackToDefault configuration property"
+    },
+    "hideCaption": {
+      "type": "boolean",
+      "description": "hideCaption configuration property"
+    },
+    "coverHeight": {
+      "type": "string",
+      "description": "coverHeight configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "WidgetComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

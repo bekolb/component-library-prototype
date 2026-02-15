@@ -1,0 +1,7 @@
+{
+  "name": "WebPresenterComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

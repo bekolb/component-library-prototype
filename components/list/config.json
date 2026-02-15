@@ -1,0 +1,9 @@
+{
+  "name": "ListComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [
+    "dataSource"
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,16 @@
+{
+  "default": {
+    "name": "Sample name",
+    "embeddedParams": false,
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "name": "Sample name",
+    "embeddedParams": false,
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "embeddable-view--variant"
+  }
+}

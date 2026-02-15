@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "enableTTS": {
+      "type": "boolean",
+      "description": "enableTTS configuration property"
+    },
+    "navto": {
+      "type": "object",
+      "description": "navto configuration property"
+    },
+    "customBlocks": {
+      "type": "array",
+      "description": "customBlocks configuration property"
+    },
+    "embeddedAd": {
+      "type": "string",
+      "description": "embeddedAd configuration property"
+    },
+    "maxImageWidth": {
+      "type": "number",
+      "description": "maxImageWidth configuration property"
+    },
+    "paywall": {
+      "type": "string",
+      "description": "paywall configuration property"
+    },
+    "adConfig": {
+      "type": "string",
+      "description": "adConfig configuration property"
+    },
+    "counter": {
+      "type": "number",
+      "description": "counter configuration property"
+    },
+    "indexed": {
+      "type": "boolean",
+      "description": "indexed configuration property"
+    },
+    "startIndex": {
+      "type": "number",
+      "description": "startIndex configuration property"
+    },
+    "maxCount": {
+      "type": "number",
+      "description": "maxCount configuration property"
+    },
+    "component": {
+      "type": "string",
+      "description": "component configuration property"
+    },
+    "blockType": {
+      "type": "string",
+      "description": "blockType configuration property"
+    },
+    "ads": {
+      "type": "array",
+      "description": "ads configuration property"
+    },
+    "adOffsetUnit": {
+      "type": "string",
+      "description": "adOffsetUnit configuration property"
+    },
+    "type": {
+      "type": "string",
+      "description": "type configuration property"
+    },
+    "data": {
+      "type": "string",
+      "description": "data configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

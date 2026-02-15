@@ -1,0 +1,9 @@
+storefront-content-title {
+    & > h1 {
+        padding-top: var(--contentHeaderPaddingVert);
+        padding-bottom: var(--contentHeaderPaddingVert);
+        margin-top: var(--contentHeaderMarginTop);
+        margin-bottom: var(--contentHeaderMarginBottom);
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "TabNavigationComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

@@ -1,0 +1,3 @@
+{{#if shouldDisplayAnchorTag}} <a #button> </a>
+{{else}} <button #button> </button>
+} {{#if processingAction}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } {{#if iconLeft}} {{#if anchorFeatureEnabled && !domHelper.leanDom}} <a class="button-icon button-icon-left"> <img alt="" /> </a> {{else}} <div class="button-icon button-icon-left"> <img alt="" /> </div> } } <span></span> {{#if iconRight}} {{#if anchorFeatureEnabled && !domHelper.leanDom}} <a class="button-icon button-icon-right"> <img alt="" /> </a> {{else}} <div class="button-icon button-icon-right"> <img alt="" /> </div> } }

@@ -1,0 +1,58 @@
+storefront-app-bar,
+.pxp-app-bar {
+    position: fixed;
+    top: 0;
+    z-index: var(--zIndexAppBar);
+    display: var(--appBarDisplay);
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: var(--appBarHeight);
+    padding: var(--appBarPaddingVert) var(--appBarPaddingHoriz);
+    color: var(--appBarTextColor);
+    background-color: var(--appBarColor);
+    transition: all 150ms ease;
+
+    // --textColor is overwritten for this class to ensure that the menu button remains in the color of the appBarText
+    --textColor: var(--appBarTextColor);
+
+    & .logo {
+        width: 80%;
+        max-width: 300px;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-position: top center;
+        background-size: contain;
+    }
+
+    & .app-bar-content {
+        position: relative;
+        display: flex;
+        flex-grow: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: 100%;
+        font-size: var(--appBarFontSize);
+        transition: all 150ms ease;
+    }
+
+    & button,
+    & storefront-button,
+    & .pxp-button {
+        width: var(--appBarButtonWidth);
+        height: 100%;
+        background-color: transparent;
+
+        &.has-text {
+            width: auto;
+        }
+    }
+
+    body.scrolled &.scroll- {
+        &hide {
+            transform: translateY(-100%);
+        }
+    }
+}

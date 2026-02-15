@@ -1,0 +1,10 @@
+{
+  "name": "BookmarkComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "image",
+    "issue"
+  ]
+}

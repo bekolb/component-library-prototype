@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "registerButton": {
+      "type": "boolean",
+      "description": "registerButton configuration property"
+    },
+    "logoutButton": {
+      "type": "string",
+      "description": "logoutButton configuration property"
+    },
+    "onSuccess": {
+      "type": "string",
+      "description": "onSuccess configuration property"
+    },
+    "onLogout": {
+      "type": "string",
+      "description": "onLogout configuration property"
+    },
+    "password": {
+      "type": "boolean",
+      "description": "password configuration property"
+    },
+    "userInputType": {
+      "type": "number",
+      "description": "userInputType configuration property"
+    },
+    "accountLogin": {
+      "type": "object",
+      "description": "accountLogin configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

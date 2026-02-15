@@ -1,0 +1,9 @@
+{
+  "name": "ContentTitleComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "base-content.component"
+  ]
+}

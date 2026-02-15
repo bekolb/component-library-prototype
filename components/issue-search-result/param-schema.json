@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "catalogContent": {
+      "type": "string",
+      "description": "catalogContent configuration property"
+    },
+    "id": {
+      "type": "object",
+      "description": "id configuration property"
+    },
+    "pageTitle": {
+      "type": "string",
+      "description": "pageTitle configuration property"
+    },
+    "pageLabel": {
+      "type": "string",
+      "description": "pageLabel configuration property"
+    },
+    "pageNumber": {
+      "type": "number",
+      "description": "pageNumber configuration property"
+    },
+    "pageIndex": {
+      "type": "number",
+      "description": "pageIndex configuration property"
+    },
+    "pageElementAlias": {
+      "type": "string",
+      "description": "pageElementAlias configuration property"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "excerpt configuration property"
+    },
+    "replacedExcerpt": {
+      "type": "string",
+      "description": "replacedExcerpt configuration property"
+    },
+    "selector": {
+      "type": "object",
+      "description": "selector configuration property"
+    },
+    "defaultConfig": {
+      "type": "object",
+      "description": "defaultConfig configuration property"
+    },
+    "searchResult": {
+      "type": "string",
+      "description": "searchResult configuration property"
+    },
+    "publication": {
+      "type": "string",
+      "description": "publication configuration property"
+    },
+    "loaded": {
+      "type": "boolean",
+      "description": "loaded configuration property"
+    },
+    "showExcerpts": {
+      "type": "boolean",
+      "description": "showExcerpts configuration property"
+    },
+    "pageHitsAnchorMap": {
+      "type": "object",
+      "description": "pageHitsAnchorMap configuration property"
+    },
+    "locked": {
+      "type": "boolean",
+      "description": "locked configuration property"
+    },
+    "installState": {
+      "type": "string",
+      "description": "installState configuration property"
+    },
+    "pageHitLimit": {
+      "type": "number",
+      "description": "pageHitLimit configuration property"
+    },
+    "bundleId": {
+      "type": "string",
+      "description": "bundleId configuration property"
+    },
+    "default": {
+      "type": "string",
+      "description": "default configuration property"
+    },
+    "key": {
+      "type": "string",
+      "description": "key configuration property"
+    },
+    "skipWait": {
+      "type": "object",
+      "description": "skipWait configuration property"
+    },
+    "url": {
+      "type": "object",
+      "description": "url configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

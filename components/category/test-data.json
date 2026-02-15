@@ -1,0 +1,16 @@
+{
+  "default": {
+    "template": {},
+    "currentIssue": "Sample currentIssue",
+    "tapIssue": "Sample tapIssue",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "template": "alternative",
+    "currentIssue": "Sample currentIssue",
+    "tapIssue": "Sample tapIssue",
+    "id": "Sample id",
+    "class": "category--variant"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "tag": {
+      "type": "string",
+      "description": "tag configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "template configuration property"
+    },
+    "selection": {
+      "type": "object",
+      "description": "selection configuration property"
+    },
+    "paramScope": {
+      "type": "string",
+      "description": "paramScope configuration property"
+    },
+    "init": {
+      "type": "boolean",
+      "description": "init configuration property"
+    },
+    "multi": {
+      "type": "boolean",
+      "description": "multi configuration property"
+    },
+    "confirm": {
+      "type": "object",
+      "description": "confirm configuration property"
+    },
+    "action": {
+      "type": "string",
+      "description": "action configuration property"
+    },
+    "reset": {
+      "type": "boolean",
+      "description": "reset configuration property"
+    },
+    "selectAll": {
+      "type": "boolean",
+      "description": "selectAll configuration property"
+    },
+    "unSelectAll": {
+      "type": "boolean",
+      "description": "unSelectAll configuration property"
+    },
+    "ripple": {
+      "type": "boolean",
+      "description": "ripple configuration property"
+    },
+    "tapEntry": {
+      "type": "string",
+      "description": "tapEntry configuration property"
+    },
+    "tap": {
+      "type": "string",
+      "description": "tap configuration property"
+    },
+    "emptyMessage": {
+      "type": "object",
+      "description": "emptyMessage configuration property"
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "errorMessage configuration property"
+    },
+    "errorButtonLabel": {
+      "type": "string",
+      "description": "errorButtonLabel configuration property"
+    },
+    "centered": {
+      "type": "boolean",
+      "description": "centered configuration property"
+    },
+    "groupHeader": {
+      "type": "string",
+      "description": "groupHeader configuration property"
+    },
+    "groupTemplate": {
+      "type": "string",
+      "description": "groupTemplate configuration property"
+    },
+    "lengthLimit": {
+      "type": "number",
+      "description": "lengthLimit configuration property"
+    },
+    "groupedEntries": {
+      "type": "number",
+      "description": "groupedEntries configuration property"
+    },
+    "entriesExpandMessage": {
+      "type": "object",
+      "description": "entriesExpandMessage configuration property"
+    },
+    "plural": {
+      "type": "string",
+      "description": "plural configuration property"
+    },
+    "entriesCollapseMessage": {
+      "type": "object",
+      "description": "entriesCollapseMessage configuration property"
+    },
+    "groupedEntriesExpandMessage": {
+      "type": "object",
+      "description": "groupedEntriesExpandMessage configuration property"
+    },
+    "groupedEntriesCollapseMessage": {
+      "type": "object",
+      "description": "groupedEntriesCollapseMessage configuration property"
+    },
+    "maxLoadMoreRetries": {
+      "type": "number",
+      "description": "maxLoadMoreRetries configuration property"
+    },
+    "groupAttributes": {
+      "type": "object",
+      "description": "groupAttributes configuration property"
+    },
+    "pagination": {
+      "type": "object",
+      "description": "pagination configuration property"
+    },
+    "text": {
+      "type": "object",
+      "description": "text configuration property"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "limit": {
+      "type": "object",
+      "description": "limit configuration property"
+    },
+    "weights": {
+      "type": "string",
+      "description": "weights configuration property"
+    },
+    "origin": {
+      "type": "string",
+      "description": "origin configuration property"
+    },
+    "resourceBaseUrl": {
+      "type": "string",
+      "description": "resourceBaseUrl configuration property"
+    },
+    "item_id": {
+      "type": "string",
+      "description": "item_id configuration property"
+    },
+    "apiToken": {
+      "type": "string",
+      "description": "apiToken configuration property"
+    },
+    "tapEntry": {
+      "type": "string",
+      "description": "tapEntry configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

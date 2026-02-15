@@ -1,0 +1,22 @@
+{
+  "default": {
+    "url": "Sample url",
+    "cssClasses": [],
+    "iconLeft": "Sample iconLeft",
+    "iconRight": "Sample iconRight",
+    "tap": "null",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "url": "Sample url",
+    "cssClasses": [],
+    "iconLeft": "Sample iconLeft",
+    "iconRight": "Sample iconRight",
+    "tap": "null",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "button--variant"
+  }
+}

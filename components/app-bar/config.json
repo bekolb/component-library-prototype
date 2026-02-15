@@ -1,0 +1,9 @@
+{
+  "name": "AppBarComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "button"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "template": {
+      "type": "object",
+      "description": "template configuration property"
+    },
+    "currentContent": {
+      "type": "string",
+      "description": "currentContent configuration property"
+    },
+    "currentIssue": {
+      "type": "string",
+      "description": "currentIssue configuration property"
+    },
+    "tapIssue": {
+      "type": "string",
+      "description": "tapIssue configuration property"
+    },
+    "tapContent": {
+      "type": "string",
+      "description": "tapContent configuration property"
+    },
+    "titleMessage": {
+      "type": "string",
+      "description": "titleMessage configuration property"
+    },
+    "descriptionMessage": {
+      "type": "string",
+      "description": "descriptionMessage configuration property"
+    },
+    "contentsPerYearMessage": {
+      "type": "string",
+      "description": "contentsPerYearMessage configuration property"
+    },
+    "issuesPerYearMessage": {
+      "type": "string",
+      "description": "issuesPerYearMessage configuration property"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

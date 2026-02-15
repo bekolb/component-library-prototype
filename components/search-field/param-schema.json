@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "param": {
+      "type": "string",
+      "description": "param configuration property"
+    },
+    "path": {
+      "type": "string",
+      "description": "path configuration property"
+    },
+    "label": {
+      "type": "string",
+      "description": "label configuration property"
+    },
+    "params": {
+      "type": "string",
+      "description": "params configuration property"
+    },
+    "publicationType": {
+      "type": "string",
+      "description": "publicationType configuration property"
+    },
+    "suggestions": {
+      "type": "object",
+      "description": "suggestions configuration property"
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "placeholder configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

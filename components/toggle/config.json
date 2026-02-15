@@ -1,0 +1,7 @@
+{
+  "name": "ToggleComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

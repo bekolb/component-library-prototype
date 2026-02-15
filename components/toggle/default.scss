@@ -1,0 +1,15 @@
+storefront-toggle,
+.pxp-toggle {
+    display: flex;
+
+    & .toggle-entry {
+        flex: 1 1 0;
+        padding: calc(var(--gutter) / 4) var(--gutter);
+        text-align: center;
+        white-space: nowrap;
+
+        &.selected {
+            background-color: var(--primaryColor);
+        }
+    }
+}

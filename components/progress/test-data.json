@@ -1,0 +1,14 @@
+{
+  "default": {
+    "selector": {},
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "selector": {},
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "progress--variant"
+  }
+}

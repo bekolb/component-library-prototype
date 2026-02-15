@@ -1,0 +1,7 @@
+{
+  "name": "OauthCallbackComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

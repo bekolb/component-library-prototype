@@ -1,7 +1,0 @@
-{
-  "name": "Teaser",
-  "skipSSR": false,
-  "lazyLoad": true,
-  "contextRequirements": [],
-  "dependencies": []
-}

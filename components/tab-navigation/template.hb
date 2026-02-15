@@ -1,0 +1,2 @@
+<div> @for (entry of mutableConfig().entries; track entry) { <div tabindex="0" (keydown.enter)="$event.preventDefault(); onClickEntry(entry)" (keydown.space)="$event.preventDefault(); onClickEntry(entry)" [class.active]="isActive(entry)" class="tab-navigation-entry"> <span></span> </div> }
+</div>

@@ -1,0 +1,41 @@
+.app-menu-xml-dynamic-entries {
+    & .app-menu-entry {
+        position: relative;
+        display: grid;
+        grid-template-columns: 40px auto;
+        gap: var(--gutter);
+        align-items: center;
+        margin: calc(var(--gutter) / 2) 0;
+        cursor: pointer;
+        background-color: var(--appMenuXmlItemNormalBg);
+
+        // active or hover
+        &:hover,
+        .app-menu-entry-active {
+            background-color: var(--appMenuXmlItemHoverBg);
+
+            & > .app-menu-entry-icon {
+                background-color: var(--appMenuXmlIconActive);
+            }
+
+            & > .app-menu-entry-title {
+                color: var(--appMenuXmlItemHoverText);
+            }
+        }
+
+        & > .app-menu-entry-icon {
+            z-index: 2;
+            width: 40px;
+            height: 40px;
+            background-color: var(--appMenuXmlIconNormal);
+            mask-repeat: no-repeat;
+            mask-position: center;
+            mask-size: contain;
+        }
+
+        & > .app-menu-entry-title {
+            z-index: 2;
+            color: var(--appMenuXmlItemNormalText);
+        }
+    }
+}

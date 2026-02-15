@@ -1,0 +1,76 @@
+@use '../../../style/mixins';
+
+storefront-search-field,
+.pxp-search-field {
+    position: relative;
+    box-sizing: border-box;
+    display: block;
+    font-size: var(--searchFieldFontSize);
+
+    & * {
+        font-size: inherit;
+    }
+
+    & .search-field-container {
+        position: relative;
+
+        & input {
+            width: 100%;
+            padding: var(--gutter);
+        }
+
+        & .search-field-buttons {
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            height: 100%;
+
+            & button {
+                padding: var(--gutter);
+                cursor: pointer;
+
+                &.search-btn {
+                    display: block;
+                }
+
+                &.reset-btn {
+                    display: none;
+                    font-size: 10px;
+                }
+            }
+        }
+
+        & .search-field-suggestions {
+            position: absolute;
+            display: none;
+            width: 100%;
+
+            & .search-field-suggestion {
+                padding: var(--gutter);
+            }
+        }
+    }
+
+    &.searched {
+        & .search-field-buttons {
+            & button {
+                &.search-btn {
+                    display: none;
+                }
+
+                &.reset-btn {
+                    display: block;
+                }
+            }
+        }
+    }
+
+    &.focus {
+        & .search-field-suggestions {
+            display: block;
+        }
+    }
+}

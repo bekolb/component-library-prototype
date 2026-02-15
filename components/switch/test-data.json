@@ -1,0 +1,20 @@
+{
+  "default": {
+    "param": "Sample param",
+    "paramScope": "Sample paramScope",
+    "initialValue": false,
+    "label": "Sample label",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "param": "Sample param",
+    "paramScope": "Sample paramScope",
+    "initialValue": false,
+    "label": "Sample label",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "switch--variant"
+  }
+}

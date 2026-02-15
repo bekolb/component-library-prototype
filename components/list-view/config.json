@@ -1,7 +1,0 @@
-{
-  "name": "ListView",
-  "skipSSR": false,
-  "lazyLoad": false,
-  "contextRequirements": [],
-  "dependencies": []
-}

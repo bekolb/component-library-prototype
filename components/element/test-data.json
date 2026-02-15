@@ -1,0 +1,24 @@
+{
+  "default": {
+    "selector": {},
+    "viewTemplate": "Sample viewTemplate",
+    "component": "Sample component",
+    "rootMargin": "Sample rootMargin",
+    "options": {},
+    "width": "Sample width",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "selector": {},
+    "viewTemplate": "Sample viewTemplate",
+    "component": "Sample component",
+    "rootMargin": "Sample rootMargin",
+    "options": {},
+    "width": "Sample width",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "element--variant"
+  }
+}

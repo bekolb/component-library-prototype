@@ -1,0 +1,26 @@
+{
+  "default": {
+    "param": "phrase",
+    "path": "Sample path",
+    "label": "Sample label",
+    "params": "Sample params",
+    "publicationType": "Sample publicationType",
+    "suggestions": {},
+    "placeholder": "Sample placeholder",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "param": "phrase",
+    "path": "Sample path",
+    "label": "Sample label",
+    "params": "Sample params",
+    "publicationType": "Sample publicationType",
+    "suggestions": {},
+    "placeholder": "Sample placeholder",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "search-field--variant"
+  }
+}

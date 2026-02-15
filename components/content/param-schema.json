@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "template": {
+      "type": "array",
+      "description": "template configuration property"
+    },
+    "purchaseOptions": {
+      "type": "string",
+      "description": "purchaseOptions configuration property"
+    },
+    "downloadOptions": {
+      "type": "string",
+      "description": "downloadOptions configuration property"
+    },
+    "bookmark": {
+      "type": "boolean",
+      "description": "bookmark configuration property"
+    },
+    "deleteConfirm": {
+      "type": "boolean",
+      "description": "deleteConfirm configuration property"
+    },
+    "displayCategories": {
+      "type": "object",
+      "description": "displayCategories configuration property"
+    },
+    "lcpPrioritized": {
+      "type": "boolean",
+      "description": "lcpPrioritized configuration property"
+    },
+    "hideComponents": {
+      "type": "boolean",
+      "description": "hideComponents configuration property"
+    },
+    "allData": {
+      "type": "boolean",
+      "description": "allData configuration property"
+    },
+    "publication": {
+      "type": "boolean",
+      "description": "publication configuration property"
+    },
+    "title": {
+      "type": "boolean",
+      "description": "title configuration property"
+    },
+    "publicationDate": {
+      "type": "boolean",
+      "description": "publicationDate configuration property"
+    },
+    "description": {
+      "type": "boolean",
+      "description": "description configuration property"
+    },
+    "categories": {
+      "type": "boolean",
+      "description": "categories configuration property"
+    },
+    "tags": {
+      "type": "boolean",
+      "description": "tags configuration property"
+    },
+    "properties": {
+      "type": "boolean",
+      "description": "properties configuration property"
+    },
+    "sharing": {
+      "type": "boolean",
+      "description": "sharing configuration property"
+    },
+    "contentContextKey": {
+      "type": "string",
+      "description": "contentContextKey configuration property"
+    },
+    "tapCover": {
+      "type": "string",
+      "description": "tapCover configuration property"
+    },
+    "tapContent": {
+      "type": "string",
+      "description": "tapContent configuration property"
+    },
+    "coverHeight": {
+      "type": "string",
+      "description": "coverHeight configuration property"
+    },
+    "openContent": {
+      "type": "object",
+      "description": "openContent configuration property"
+    },
+    "titleMessage": {
+      "type": "string",
+      "description": "titleMessage configuration property"
+    },
+    "descriptionMessage": {
+      "type": "string",
+      "description": "descriptionMessage configuration property"
+    },
+    "publicationTitleMessage": {
+      "type": "string",
+      "description": "publicationTitleMessage configuration property"
+    },
+    "customButtons": {
+      "type": "array",
+      "description": "customButtons configuration property"
+    },
+    "customMessages": {
+      "type": "object",
+      "description": "customMessages configuration property"
+    },
+    "renderProperties": {
+      "type": "array",
+      "description": "renderProperties configuration property"
+    },
+    "trackVisible": {
+      "type": "boolean",
+      "description": "trackVisible configuration property"
+    },
+    "trackDelay": {
+      "type": "number",
+      "description": "trackDelay configuration property"
+    },
+    "purchase": {
+      "type": "boolean",
+      "description": "purchase configuration property"
+    },
+    "login": {
+      "type": "boolean",
+      "description": "login configuration property"
+    },
+    "coupon": {
+      "type": "boolean",
+      "description": "coupon configuration property"
+    },
+    "subscribe": {
+      "type": "boolean",
+      "description": "subscribe configuration property"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

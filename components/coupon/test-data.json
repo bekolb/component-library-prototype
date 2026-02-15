@@ -1,0 +1,14 @@
+{
+  "default": {
+    "couponValidAction": "purple://app/home/open",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "couponValidAction": "purple://app/home/open",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "coupon--variant"
+  }
+}

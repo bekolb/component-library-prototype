@@ -1,0 +1,26 @@
+{
+  "default": {
+    "imageResolutionStrategy": "Sample imageResolutionStrategy",
+    "coverHeight": "Sample coverHeight",
+    "aspectRatio": "Sample aspectRatio",
+    "mode": "Sample mode",
+    "type": "Sample type",
+    "width": "Sample width",
+    "height": "Sample height",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "imageResolutionStrategy": "Sample imageResolutionStrategy",
+    "coverHeight": "Sample coverHeight",
+    "aspectRatio": "Sample aspectRatio",
+    "mode": "Sample mode",
+    "type": "Sample type",
+    "width": "Sample width",
+    "height": "Sample height",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "image--variant"
+  }
+}

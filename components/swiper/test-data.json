@@ -1,0 +1,40 @@
+{
+  "default": {
+    "type": "Sample type",
+    "delay": 0,
+    "effect": "float",
+    "loop": "true",
+    "pagination": "true",
+    "navButtons": "true",
+    "tapEntry": "Sample tapEntry",
+    "param": "Sample param",
+    "paramScope": "Sample paramScope",
+    "height": "Sample height",
+    "autoplay": "false",
+    "lazyloadDelay": "50",
+    "lazyload": "false",
+    "centeredSlides": false,
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "type": "Sample type",
+    "delay": 0,
+    "effect": "float",
+    "loop": "true",
+    "pagination": "true",
+    "navButtons": "true",
+    "tapEntry": "Sample tapEntry",
+    "param": "Sample param",
+    "paramScope": "Sample paramScope",
+    "height": "Sample height",
+    "autoplay": "false",
+    "lazyloadDelay": "50",
+    "lazyload": "false",
+    "centeredSlides": false,
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "swiper--variant"
+  }
+}

@@ -1,0 +1,231 @@
+@use 'sass:color';
+@use '../../../style/variables';
+@use '../../../style/mixins';
+
+storefront-menu,
+.pxp-menu {
+    // overwrite default variables of button component
+    --textColor: var(--colorTextInverted, #000);
+
+    & .menu-content {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    &[template='STATIC'],
+    &[data-pxp-template='STATIC'] {
+        & .menu-content > ul {
+            display: flex;
+        }
+
+        .menu-item {
+            position: relative;
+            list-style: none;
+
+            &[depth='0'] {
+                & > ul {
+                    & storefront-button,
+                    & .pxp-button {
+                        display: block;
+                        width: 100%;
+
+                        & > button {
+                            width: 100%;
+
+                            & a {
+                                justify-content: flex-start;
+                            }
+                        }
+                    }
+                }
+
+                &.menu-item-open > .menu-item-children {
+                    position: fixed;
+                    z-index: 100;
+                    background-color: var(--backgroundColor);
+                    border-radius: 4px;
+                    box-shadow: 0 5px 15px 0 rgb(0 0 0 / 50%);
+
+                    & storefront-button,
+                    & .pxp-button {
+                        & > button {
+                            background-color: transparent;
+
+                            &:hover {
+                                background-color: var(--primaryColor);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // for both SLIDE_IN_* templates
+    &[template='SLIDE_IN_RIGHT'],
+    &[template='SLIDE_IN_LEFT'],
+    &[data-pxp-template='SLIDE_IN_RIGHT'],
+    &[data-pxp-template='SLIDE_IN_LEFT'] {
+        @keyframes menu-slide-in-opacity {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes menu-slide-out-opacity {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        & .side-menu-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 6;
+            width: 100%;
+            height: 100%;
+            background-color: color.adjust(black, $alpha: -0.4);
+            animation: menu-slide-in-opacity 0.3s forwards;
+        }
+
+        & .menu {
+            position: fixed;
+            top: 0;
+            z-index: 8;
+            width: 100%;
+            max-width: 300px;
+            height: 100vh;
+            padding: 0 20px 20px;
+            overflow-y: auto;
+            font-family: var(--contentFont);
+            background-color: white;
+
+            & .items {
+                & .menu-actions {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: flex-end;
+                    justify-content: end;
+                    padding-bottom: 10%;
+                    background-color: white;
+                    border-bottom: 0.5px var(--toolbarIconColor) solid;
+
+                    & storefront-element,
+                    & div {
+                        margin-right: 0.3em;
+                        font-size: 1.5em;
+                        color: var(--toolbarIconColor);
+                    }
+                }
+
+                & .menu-content {
+                    display: flex;
+                    flex-direction: column;
+                    margin-bottom: 15px;
+                    overflow: hidden;
+                    background-color: var(--appMenuColor);
+
+                    & > storefront-button,
+                    & > .pxp-button {
+                        font-family: var(--contentFont);
+                        font-size: 20px;
+                        line-height: 56px;
+                        letter-spacing: 0.38px;
+
+                        & > button {
+                            width: 100%;
+                            text-align: left;
+                        }
+                    }
+                }
+            }
+        }
+
+        &.menu-fade-out {
+            & .side-menu-backdrop {
+                animation: menu-slide-out-opacity 0.3s forwards;
+            }
+        }
+    }
+
+    &[template='SLIDE_IN_RIGHT'],
+    &[data-pxp-template='SLIDE_IN_RIGHT'] {
+        @keyframes menu-slide-in-right {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0%);
+            }
+        }
+
+        @keyframes menu-slide-out-right {
+            from {
+                transform: translateX(0%);
+            }
+
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        & .menu {
+            right: 0;
+            left: auto;
+            animation: menu-slide-in-right 0.3s forwards;
+        }
+
+        &.menu-fade-out {
+            & .menu {
+                animation: menu-slide-out-right 0.3s forwards;
+            }
+        }
+    }
+
+    &[template='SLIDE_IN_LEFT'],
+    &[data-pxp-template='SLIDE_IN_LEFT'] {
+        @keyframes menu-slide-in-left {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(0%);
+            }
+        }
+
+        @keyframes menu-slide-out-left {
+            from {
+                transform: translateX(0%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        & .menu {
+            right: auto;
+            left: 0;
+            animation: menu-slide-in-left 0.3s forwards;
+        }
+
+        &.menu-fade-out {
+            & .menu {
+                animation: menu-slide-out-left 0.3s forwards;
+            }
+        }
+    }
+}

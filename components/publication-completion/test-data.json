@@ -1,0 +1,38 @@
+{
+  "default": {
+    "publicationId": "null",
+    "productFilter": "Sample productFilter",
+    "maxUnlockableIssues": "1000",
+    "maxUnlockableContents": 0,
+    "unlockableIssuesFilter": "Sample unlockableIssuesFilter",
+    "unlockableContentsFilter": "Sample unlockableContentsFilter",
+    "publicationFilter": "Sample publicationFilter",
+    "titleMessage": "PUBLICATION_COMPLETION_TITLE",
+    "promotionTextMessage": "PUBLICATION_COMPLETION_PROMOTION_TEXT",
+    "purchaseButtonMessage": "PUBLICATION_COMPLETION_ACTION_PURCHASE",
+    "fallback": "null",
+    "maxDisplayIssues": "5",
+    "purchase": "Sample purchase",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "publicationId": "null",
+    "productFilter": "Sample productFilter",
+    "maxUnlockableIssues": "1000",
+    "maxUnlockableContents": 0,
+    "unlockableIssuesFilter": "Sample unlockableIssuesFilter",
+    "unlockableContentsFilter": "Sample unlockableContentsFilter",
+    "publicationFilter": "Sample publicationFilter",
+    "titleMessage": "PUBLICATION_COMPLETION_TITLE",
+    "promotionTextMessage": "PUBLICATION_COMPLETION_PROMOTION_TEXT",
+    "purchaseButtonMessage": "PUBLICATION_COMPLETION_ACTION_PURCHASE",
+    "fallback": "null",
+    "maxDisplayIssues": "5",
+    "purchase": "Sample purchase",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "publication-completion--variant"
+  }
+}

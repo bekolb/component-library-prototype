@@ -1,0 +1,22 @@
+{
+  "default": {
+    "adId": "null",
+    "imageHeight": "Sample imageHeight",
+    "condition": "Sample condition",
+    "autoResize": false,
+    "targeting": [],
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "adId": "null",
+    "imageHeight": "Sample imageHeight",
+    "condition": "Sample condition",
+    "autoResize": false,
+    "targeting": [],
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "ad--variant"
+  }
+}

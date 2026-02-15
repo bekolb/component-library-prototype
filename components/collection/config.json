@@ -1,0 +1,9 @@
+{
+  "name": "CollectionComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [
+    "dataSource"
+  ],
+  "dependencies": []
+}

@@ -1,0 +1,481 @@
+@use '../../../../style/mixins';
+
+.ghost .purple-inner-container {
+    & h1.entry-title {
+        height: 1em;
+        @include mixins.animate-ghost-pulse;
+
+        background-color: var(--ghostColor);
+    }
+
+    & figure {
+        & > img {
+            width: 100%;
+            aspect-ratio: 2/1;
+            background-color: var(--ghostColor);
+        }
+
+        & > figcaption {
+            height: 2em;
+            @include mixins.animate-ghost-pulse;
+
+            background-color: var(--ghostColor);
+        }
+    }
+
+    & .entry-content > div {
+        height: 3em;
+        @include mixins.animate-ghost-pulse;
+
+        background-color: var(--ghostColor);
+    }
+}
+
+article {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: var(--contentBgColor);
+
+    &.open-linking-article {
+        pointer-events: none;
+
+        &::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            content: '';
+            background-color: rgb(0 0 0 / 20%);
+            background-image: var(--contentSpinner);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 50%;
+        }
+    }
+
+    & .entry-content {
+        padding: var(--contentPaddingVert) var(--contentPaddingHoriz);
+        overflow: hidden auto; // is necessary so that the issuePager can be swiped when the whole line of the current word is highlighted (tts)
+        color: var(--contentTextColor);
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* Internet Explorer 10+ */
+
+        & .purple-inner-container {
+            & * {
+                font-family: var(--contentFont);
+                font-size: 1em;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 1.4em;
+
+                &:not(input) {
+                    -webkit-touch-callout: none;
+                    -webkit-tap-highlight-color: transparent;
+                    user-select: none;
+                    -webkit-overflow-scrolling: touch;
+                    -webkit-user-drag: none;
+                }
+            }
+
+            & > * {
+                padding: 0;
+                margin: var(--contentElementMarginTop) 0 var(--contentElementMarginBottom) !important; // override theme.css
+
+                &:first-child:not(header) {
+                    margin-top: 0 !important; // override theme.css
+                }
+
+                &:last-child {
+                    margin-bottom: 0 !important; // override theme.css
+                }
+            }
+
+            & header {
+                padding: var(--contentHeaderPaddingVert) 0 !important; // override uagb section inline styling
+                margin: var(--contentHeaderMarginTop) 0 var(--contentHeaderMarginBottom) !important; // override theme.css
+                overflow: hidden;
+                color: var(--contentTextColor);
+                border-top: 1px solid var(--contentTextColor);
+                border-bottom: 1px solid var(--contentTextColor);
+
+                &.article-section {
+                    font-weight: 600;
+                    text-transform: uppercase;
+
+                    & * {
+                        font-weight: inherit;
+                    }
+                }
+
+                & div > * {
+                    margin: var(--contentHeaderElementMarginTop) 0 var(--contentHeaderElementMarginBottom) !important; // override theme.css
+
+                    &:first-child {
+                        margin-top: 0 !important;
+                    }
+
+                    &:last-child {
+                        margin-bottom: 0 !important;
+                    }
+                }
+            }
+
+            & section {
+                &.article-boxout {
+                    padding: var(--contentSectionPaddingVert) var(--contentSectionPaddingHoriz);
+                    border: 1px solid var(--contentTextColor);
+
+                    & div > *:first-child {
+                        margin-top: 0 !important;
+                    }
+
+                    & div > *:last-child {
+                        margin-bottom: 0 !important;
+                    }
+                }
+            }
+
+            & h1,
+            & h2,
+            & h3,
+            & h4,
+            & h5,
+            & h6 {
+                margin: var(--margin) !important; // override theme.css;
+                font-family: var(--contentHeadlineFont); // overridden from hello-elementor.css
+
+                & * {
+                    font-family: inherit;
+                    font-size: inherit;
+                    font-weight: inherit;
+                    line-height: inherit;
+                }
+            }
+
+            & h1 {
+                --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom);
+
+                font-size: 1.4em;
+                font-weight: 900;
+                line-height: 1.6em;
+            }
+
+            & h2 {
+                --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom);
+
+                font-size: 1.2em;
+                font-weight: 700;
+                line-height: 1.4em;
+            }
+
+            & h3 {
+                --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom);
+
+                font-size: 1em;
+                font-weight: 700;
+                line-height: 1.4em;
+            }
+
+            & h4 {
+                --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom);
+
+                font-size: 1em;
+                font-weight: 700;
+                line-height: 1.4em;
+            }
+
+            & h5 {
+                --margin: var(--contentHeadlineSmallMarginTop) 0 var(--contentHeadlineSmallMarginBottom);
+
+                font-size: 1em;
+                font-weight: 600;
+                line-height: 1.4em;
+            }
+
+            & h6 {
+                --margin: var(--contentHeadlineSmallMarginTop) 0 var(--contentHeadlineSmallMarginBottom);
+
+                font-size: 1em;
+                font-weight: 600;
+                line-height: 1.4em;
+            }
+
+            & p {
+                &.has-drop-cap::first-letter {
+                    font-size: 4.8em;
+                    font-weight: 300;
+                    line-height: 0.8em;
+                }
+            }
+
+            & blockquote {
+                padding: var(--contentElementPaddingVert) var(--contentElementPaddingHoriz);
+                border: none;
+
+                & p {
+                    margin: 0;
+                    font-family: var(--contentFont); // overridden from hello-elementor.css
+                    font-style: italic;
+                }
+
+                &.is-style-large {
+                    // overridden from core.css
+                    & p {
+                        font-size: 1.2em;
+                        line-height: 1.4em;
+                    }
+                }
+
+                &.wp-block-pullquote {
+                    border-color: var(--contentTextColor);
+                }
+            }
+
+            & a {
+                color: var(--primaryColor);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+
+            & ul {
+                padding-left: 1em;
+                margin: 0;
+            }
+
+            & figure {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+
+                & img {
+                    max-width: 100%;
+                    height: auto;
+                    margin: 0 auto;
+                }
+
+                & figcaption {
+                    margin: var(--contentElementMarginTop) 0 var(--contentElementMarginBottom);
+                    font-size: 0.8em;
+                    font-style: italic;
+                    color: var(--contentTextColor);
+                }
+            }
+
+            & strong {
+                font-weight: 700;
+
+                & * {
+                    font-weight: inherit;
+                }
+            }
+
+            & em {
+                font-style: italic;
+
+                & * {
+                    font-style: inherit;
+                }
+            }
+
+            /* TODO (https://purplepublish.atlassian.net/browse/APPWEB-3314): hub theme css */
+            & .wp-block-blockgallery-carousel {
+                height: fit-content;
+                padding: {
+                    right: 25px;
+                    left: 25px;
+                }
+            }
+
+            & .bod-block-popup {
+                --width: calc(100% - 50px);
+
+                width: var(--width) !important;
+            }
+
+            & .wp-block-bod-modal-block {
+                margin-right: auto;
+                margin-left: auto;
+            }
+
+            & .wp-block-separator.is-style-dots::before {
+                padding-left: 0;
+                font-size: 12px;
+            }
+
+            & figure.wp-block-gallery {
+                padding-right: 25px;
+                padding-left: 25px;
+            }
+
+            & .wp-block-embed-youtube {
+                --aspectRatio: 56.25%;
+
+                position: relative;
+                padding: var(--aspectRatio) 0 0;
+
+                & iframe {
+                    position: absolute;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            & .wp-block-embed-instagram {
+                & iframe {
+                    min-width: 0 !important;
+                }
+            }
+
+            & .kt-accordion-header-wrap {
+                overflow: hidden;
+            }
+
+            & .uagb-toc__wrap {
+                width: 100%;
+            }
+
+            & .blocks-gallery-item {
+                --maxHeight: 200px;
+
+                & figure {
+                    max-height: var(--maxHeight) !important;
+
+                    & img {
+                        max-height: var(--maxHeight) !important;
+                    }
+                }
+            }
+
+            & .lightSlider {
+                padding: 0;
+
+                & figure {
+                    & figcaption {
+                        margin: unset;
+                        color: white;
+                    }
+                }
+            }
+
+            & .lSPager.lSpg > li.active a {
+                background-color: var(--primaryColor);
+            }
+
+            & .hype-animation {
+                max-width: 100%;
+            }
+
+            & .full-bleed {
+                padding-right: 0;
+                padding-left: 0;
+            }
+
+            & .ub-star-rating {
+                & svg path {
+                    fill: var(--contentTextColor);
+                }
+            }
+        }
+    }
+
+    & .entry-content::-webkit-scrollbar {
+        display: none; /* Safari and Chrome */
+    }
+
+    & .content-button-navigate {
+        font-size: 18px;
+
+        & span {
+            position: absolute;
+            top: 50vh;
+            z-index: 10;
+            display: block;
+            width: var(--contentNavigateButtonSize);
+            height: var(--contentNavigateButtonSize);
+            background-color: var(--contentNavigateButtonColor);
+            mask-repeat: no-repeat;
+            mask-position: center;
+            mask-size: calc(var(--contentNavigateButtonSize) - var(--contentNavigateButtonGap));
+
+            &#content-button-navigate-back {
+                left: calc(var(--contentPaddingHoriz) / 2 - var(--contentNavigateButtonSize) / 2);
+                mask-image: var(--contentIconNavigateBack);
+            }
+
+            &#content-button-navigate-forward {
+                right: calc(var(--contentPaddingHoriz) / 2 - var(--contentNavigateButtonSize) / 2);
+                mask-image: var(--contentIconNavigateForward);
+            }
+        }
+
+        &.disabled {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        &.hidden {
+            display: none;
+        }
+    }
+}
+
+// TODO (https://purplepublish.atlassian.net/browse/APPWEB-3315): use nightmode of storefront?
+.night-mode {
+    & article {
+        --contentBgColor: var(--contentBgColorNightMode);
+        --contentTextColor: var(--contentTextColorNightMode);
+        --contentNavigateButtonColor: var(--contentNavigateButtonColorNightMode);
+    }
+}
+
+.swiper-actions {
+    & .bundle-button {
+        position: fixed;
+        top: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: transparent;
+
+        &.bundle-button-prev {
+            right: auto;
+            left: 0;
+        }
+
+        &.bundle-button-next {
+            right: 0;
+            left: auto;
+        }
+
+        & .bundle-button-prev,
+        & .bundle-button-next {
+            position: absolute;
+            top: 50%;
+            z-index: 10;
+            width: 27px;
+            height: 44px;
+            margin-top: -22px;
+            cursor: pointer;
+            background: {
+                size: 27px 44px;
+                position: center;
+                repeat: no-repeat;
+            }
+        }
+    }
+}
+
+@media (width >= 200px) {
+    .has-no-alignment .has-grid-lrg .blockgallery--item {
+        width: 50%;
+    }
+}

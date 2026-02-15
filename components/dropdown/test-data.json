@@ -1,0 +1,22 @@
+{
+  "default": {
+    "name": "Sample name",
+    "params": {},
+    "staticEntries": [],
+    "reset": "true",
+    "paramScope": "Sample paramScope",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "name": "Sample name",
+    "params": {},
+    "staticEntries": [],
+    "reset": "true",
+    "paramScope": "Sample paramScope",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "dropdown--variant"
+  }
+}

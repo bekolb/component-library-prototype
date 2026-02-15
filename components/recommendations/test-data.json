@@ -1,0 +1,26 @@
+{
+  "default": {
+    "limit": "5",
+    "weights": "Sample weights",
+    "origin": "https://acm-dev.cloud.sprylabprojects.com/core",
+    "resourceBaseUrl": "https://acm-stage.sprylab.com/static/",
+    "item_id": "Sample item_id",
+    "apiToken": "Sample apiToken",
+    "tapEntry": "Sample tapEntry",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "limit": "5",
+    "weights": "Sample weights",
+    "origin": "https://acm-dev.cloud.sprylabprojects.com/core",
+    "resourceBaseUrl": "https://acm-stage.sprylab.com/static/",
+    "item_id": "Sample item_id",
+    "apiToken": "Sample apiToken",
+    "tapEntry": "Sample tapEntry",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "recommendations--variant"
+  }
+}

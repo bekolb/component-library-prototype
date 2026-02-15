@@ -1,0 +1,9 @@
+{
+  "name": "AdComponent",
+  "skipSSR": true,
+  "lazyLoad": true,
+  "contextRequirements": [],
+  "dependencies": [
+    "image"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "default": {
+    "selector": {},
+    "context": "Sample context",
+    "replaceUrl": "Sample replaceUrl",
+    "action": "Sample action",
+    "target": "Sample target",
+    "url": "Sample url",
+    "id": [],
+    "template": "Sample template",
+    "class": "Sample class"
+  },
+  "variant": {
+    "selector": {},
+    "context": "Sample context",
+    "replaceUrl": "Sample replaceUrl",
+    "action": "Sample action",
+    "target": "Sample target",
+    "url": "Sample url",
+    "id": [],
+    "template": "alternative",
+    "class": "tab-navigation--variant"
+  }
+}

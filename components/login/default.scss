@@ -1,0 +1,83 @@
+storefront-login,
+.pxp-login {
+    display: block;
+    padding: var(--loginPaddingVert) var(--loginPaddingHoriz);
+
+    & h1 {
+        text-align: center;
+    }
+
+    & h1,
+    & p,
+    & h3,
+    & .input {
+        margin: var(--loginElementMarginVert) var(--loginElementMarginHoriz);
+    }
+
+    & p {
+        & a {
+            color: var(--primaryColor);
+        }
+    }
+
+    & form {
+        display: flex;
+        flex-direction: column;
+
+        & .input {
+            --iconWidth: 50px;
+
+            position: relative;
+
+            & .icon {
+                position: absolute;
+                top: 0;
+                right: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: var(--iconWidth);
+                height: 100%;
+                padding: 0 var(--gutter);
+                color: black;
+
+                &.active {
+                    opacity: 0.3;
+                }
+            }
+
+            & input {
+                padding-right: var(--iconWidth);
+            }
+        }
+
+        & input,
+        & .login-actions {
+            display: flex;
+        }
+    }
+
+    & .login-submit {
+        position: relative;
+        width: 100%;
+    }
+
+    & button {
+        flex: 1 0 0;
+        width: 50%;
+        color: white;
+        background-color: var(--primaryColor);
+
+        & + button {
+            margin-left: calc(var(--gutter) / 2);
+        }
+
+        &.login-register {
+            background-color: var(--secondaryColor);
+        }
+
+        &[disabled] {
+            opacity: 0.5;
+        }
+    }
+}

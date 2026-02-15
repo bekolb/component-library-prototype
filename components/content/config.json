@@ -1,0 +1,13 @@
+{
+  "name": "ContentComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "button",
+    "issue",
+    "image",
+    "progress",
+    "spinner"
+  ]
+}

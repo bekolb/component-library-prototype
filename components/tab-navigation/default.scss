@@ -1,0 +1,50 @@
+storefront-tab-navigation,
+.pxp-tab-navigation {
+    z-index: 20;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: var(--navigationHeight);
+    background-color: var(--navigationBgColor);
+    transition:
+        height 200ms ease,
+        transform 200ms ease;
+
+    & > div {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 640px;
+        padding: 0 var(--gutter);
+        margin: 0 auto;
+    }
+
+    & .tab-navigation-entry {
+        display: flex;
+        flex: 1 0 0;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        padding: 0 var(--gutter);
+        color: var(--navigationColor);
+
+        & span {
+            display: block;
+            white-space: nowrap;
+        }
+    }
+
+    body.scrolled-down &.scroll- {
+        &hide {
+            transform: translateY(100%);
+        }
+
+        &shrink {
+            height: var(--appBarShrinkHeight);
+        }
+    }
+
+    & .active {
+        color: var(--navigationActiveColor);
+    }
+}

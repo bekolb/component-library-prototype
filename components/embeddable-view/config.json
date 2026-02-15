@@ -1,0 +1,7 @@
+{
+  "name": "EmbeddableViewComponent",
+  "skipSSR": false,
+  "lazyLoad": true,
+  "contextRequirements": [],
+  "dependencies": []
+}

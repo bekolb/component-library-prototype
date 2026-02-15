@@ -1,0 +1,10 @@
+{
+  "name": "PresenterComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "web-presenter.leandom.component",
+    "web-presenter.component"
+  ]
+}

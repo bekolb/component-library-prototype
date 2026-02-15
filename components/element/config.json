@@ -1,0 +1,10 @@
+{
+  "name": "ElementComponent",
+  "skipSSR": true,
+  "lazyLoad": true,
+  "contextRequirements": [],
+  "dependencies": [
+    "component-loader.service",
+    "spinner"
+  ]
+}

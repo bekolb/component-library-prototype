@@ -4,28 +4,256 @@
   "description": "A modular component library with Handlebars templates and test infrastructure",
   "components": [
     {
-      "id": "label",
-      "name": "Label",
-      "path": "components/label",
-      "description": "A simple text label component"
+      "id": "action-executor",
+      "name": "ActionExecutorComponent",
+      "path": "components/action-executor",
+      "description": "ActionExecutorComponent - Angular component (selector: storefront-action-executor)"
     },
     {
-      "id": "teaser",
-      "name": "Teaser",
-      "path": "components/teaser",
-      "description": "A teaser card with image, label, description and link"
+      "id": "ad",
+      "name": "AdComponent",
+      "path": "components/ad",
+      "description": "AdComponent - Angular component (selector: storefront-ad)"
     },
     {
-      "id": "list-view",
-      "name": "ListView",
-      "path": "components/list-view",
-      "description": "A flexible list view component for rendering collections"
+      "id": "app-bar",
+      "name": "AppBarComponent",
+      "path": "components/app-bar",
+      "description": "AppBarComponent - Angular component (selector: storefront-app-bar)"
     },
     {
-      "id": "container",
-      "name": "Container",
-      "path": "components/container",
-      "description": "A flexible container component that can render as various HTML elements"
+      "id": "app-menu-xml",
+      "name": "AppMenuXmlComponent",
+      "path": "components/app-menu-xml",
+      "description": "AppMenuXmlComponent - Angular component (selector: storefront-app-menu-xml)"
+    },
+    {
+      "id": "bookmark",
+      "name": "BookmarkComponent",
+      "path": "components/bookmark",
+      "description": "BookmarkComponent - Angular component (selector: storefront-bookmark)"
+    },
+    {
+      "id": "button",
+      "name": "ButtonComponent",
+      "path": "components/button",
+      "description": "ButtonComponent - Angular component (selector: storefront-button)"
+    },
+    {
+      "id": "category",
+      "name": "CategoryComponent",
+      "path": "components/category",
+      "description": "CategoryComponent - Angular component (selector: storefront-category)"
+    },
+    {
+      "id": "collection",
+      "name": "CollectionComponent",
+      "path": "components/collection",
+      "description": "CollectionComponent - Angular component (selector: storefront-collection)"
+    },
+    {
+      "id": "content",
+      "name": "ContentComponent",
+      "path": "components/content",
+      "description": "ContentComponent - Angular component (selector: storefront-content)"
+    },
+    {
+      "id": "content-body",
+      "name": "ContentBodyComponent",
+      "path": "components/content-body",
+      "description": "ContentBodyComponent - Angular component (selector: storefront-content-body)"
+    },
+    {
+      "id": "content-featured-image",
+      "name": "ContentFeaturedImageComponent",
+      "path": "components/content-featured-image",
+      "description": "ContentFeaturedImageComponent - Angular component (selector: storefront-content-featured-image)"
+    },
+    {
+      "id": "content-title",
+      "name": "ContentTitleComponent",
+      "path": "components/content-title",
+      "description": "ContentTitleComponent - Angular component (selector: storefront-content-title)"
+    },
+    {
+      "id": "coupon",
+      "name": "CouponComponent",
+      "path": "components/coupon",
+      "description": "CouponComponent - Angular component (selector: storefront-coupon)"
+    },
+    {
+      "id": "dropdown",
+      "name": "DropdownComponent",
+      "path": "components/dropdown",
+      "description": "DropdownComponent - Angular component (selector: storefront-dropdown)"
+    },
+    {
+      "id": "element",
+      "name": "ElementComponent",
+      "path": "components/element",
+      "description": "ElementComponent - Angular component (selector: storefront-element)"
+    },
+    {
+      "id": "embeddable-view",
+      "name": "EmbeddableViewComponent",
+      "path": "components/embeddable-view",
+      "description": "EmbeddableViewComponent - Angular component (selector: storefront-embeddable-view)"
+    },
+    {
+      "id": "html",
+      "name": "HTMLComponent",
+      "path": "components/html",
+      "description": "HTMLComponent - Angular component (selector: storefront-html)"
+    },
+    {
+      "id": "image",
+      "name": "ImageComponent",
+      "path": "components/image",
+      "description": "ImageComponent - Angular component (selector: storefront-image)"
+    },
+    {
+      "id": "issue",
+      "name": "IssueComponent",
+      "path": "components/issue",
+      "description": "IssueComponent - Angular component (selector: storefront-issue)"
+    },
+    {
+      "id": "issue-search-result",
+      "name": "IssueSearchResultComponent",
+      "path": "components/issue-search-result",
+      "description": "IssueSearchResultComponent - Angular component (selector: storefront-issue-search-result)"
+    },
+    {
+      "id": "list",
+      "name": "ListComponent",
+      "path": "components/list",
+      "description": "ListComponent - Angular component (selector: storefront-list)"
+    },
+    {
+      "id": "login",
+      "name": "LoginComponent",
+      "path": "components/login",
+      "description": "LoginComponent - Angular component (selector: storefront-login)"
+    },
+    {
+      "id": "menu",
+      "name": "MenuComponent",
+      "path": "components/menu",
+      "description": "MenuComponent - Angular component (selector: storefront-menu)"
+    },
+    {
+      "id": "oauth-callback",
+      "name": "OauthCallbackComponent",
+      "path": "components/oauth-callback",
+      "description": "OauthCallbackComponent - Angular component (selector: storefront-oauth-callback)"
+    },
+    {
+      "id": "presenter",
+      "name": "PresenterComponent",
+      "path": "components/presenter",
+      "description": "PresenterComponent - Angular component (selector: storefront-presenter)"
+    },
+    {
+      "id": "product",
+      "name": "ProductComponent",
+      "path": "components/product",
+      "description": "ProductComponent - Angular component (selector: storefront-product)"
+    },
+    {
+      "id": "progress",
+      "name": "ProgressComponent",
+      "path": "components/progress",
+      "description": "ProgressComponent - Angular component (selector: storefront-progress)"
+    },
+    {
+      "id": "publication",
+      "name": "PublicationComponent",
+      "path": "components/publication",
+      "description": "PublicationComponent - Angular component (selector: storefront-publication)"
+    },
+    {
+      "id": "publication-completion",
+      "name": "PublicationCompletionComponent",
+      "path": "components/publication-completion",
+      "description": "PublicationCompletionComponent - Angular component (selector: storefront-publication-completion)"
+    },
+    {
+      "id": "recommendations",
+      "name": "RecommendationsComponent",
+      "path": "components/recommendations",
+      "description": "RecommendationsComponent - Angular component (selector: storefront-recommendations)"
+    },
+    {
+      "id": "search-field",
+      "name": "SearchFieldComponent",
+      "path": "components/search-field",
+      "description": "SearchFieldComponent - Angular component (selector: storefront-search-field)"
+    },
+    {
+      "id": "section",
+      "name": "SectionComponent",
+      "path": "components/section",
+      "description": "SectionComponent - Angular component (selector: storefront-section)"
+    },
+    {
+      "id": "spinner",
+      "name": "SpinnerComponent",
+      "path": "components/spinner",
+      "description": "SpinnerComponent - Angular component (selector: storefront-spinner)"
+    },
+    {
+      "id": "subscription",
+      "name": "SubscriptionComponent",
+      "path": "components/subscription",
+      "description": "SubscriptionComponent - Angular component (selector: storefront-subscription)"
+    },
+    {
+      "id": "swiper",
+      "name": "SwiperComponent",
+      "path": "components/swiper",
+      "description": "SwiperComponent - Angular component (selector: storefront-swiper)"
+    },
+    {
+      "id": "switch",
+      "name": "SwitchComponent",
+      "path": "components/switch",
+      "description": "SwitchComponent - Angular component (selector: storefront-switch)"
+    },
+    {
+      "id": "tab-navigation",
+      "name": "TabNavigationComponent",
+      "path": "components/tab-navigation",
+      "description": "TabNavigationComponent - Angular component (selector: storefront-tab-navigation)"
+    },
+    {
+      "id": "toc",
+      "name": "TocComponent",
+      "path": "components/toc",
+      "description": "TocComponent - Angular component (selector: storefront-toc)"
+    },
+    {
+      "id": "toggle",
+      "name": "ToggleComponent",
+      "path": "components/toggle",
+      "description": "ToggleComponent - Angular component (selector: storefront-toggle)"
+    },
+    {
+      "id": "toolbar",
+      "name": "ToolbarComponent",
+      "path": "components/toolbar",
+      "description": "ToolbarComponent - Angular component (selector: storefront-toolbar)"
+    },
+    {
+      "id": "web-presenter",
+      "name": "WebPresenterComponent",
+      "path": "components/web-presenter",
+      "description": "WebPresenterComponent - Angular component (selector: storefront-web-presenter)"
+    },
+    {
+      "id": "widget",
+      "name": "WidgetComponent",
+      "path": "components/widget",
+      "description": "WidgetComponent - Angular component (selector: storefront-widget)"
     }
   ],
   "libraries": []

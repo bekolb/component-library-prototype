@@ -1,0 +1,9 @@
+{
+  "name": "ContentBodyComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "base-content.component"
+  ]
+}

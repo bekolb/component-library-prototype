@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "selector": {
+      "type": "object",
+      "description": "selector configuration property"
+    },
+    "context": {
+      "type": "string",
+      "description": "context configuration property"
+    },
+    "replaceUrl": {
+      "type": "string",
+      "description": "replaceUrl configuration property"
+    },
+    "action": {
+      "type": "string",
+      "description": "action configuration property"
+    },
+    "target": {
+      "type": "string",
+      "description": "target configuration property"
+    },
+    "url": {
+      "type": "string",
+      "description": "url configuration property"
+    },
+    "id": {
+      "type": "array",
+      "description": "id configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

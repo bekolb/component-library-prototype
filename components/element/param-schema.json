@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "selector": {
+      "type": "object",
+      "description": "selector configuration property"
+    },
+    "viewTemplate": {
+      "type": "string",
+      "description": "viewTemplate configuration property"
+    },
+    "component": {
+      "type": "string",
+      "description": "component configuration property"
+    },
+    "rootMargin": {
+      "type": "string",
+      "description": "rootMargin configuration property"
+    },
+    "options": {
+      "type": "object",
+      "description": "options configuration property"
+    },
+    "width": {
+      "type": "string",
+      "description": "width configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

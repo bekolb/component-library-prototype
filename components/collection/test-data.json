@@ -1,0 +1,12 @@
+{
+  "default": {
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "collection--variant"
+  }
+}

@@ -1,0 +1,113 @@
+@use '../../../style/mixins';
+
+storefront-subscription,
+.pxp-subscription {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: var(--subscriptionPaddingVert) var(--subscriptionPaddingHoriz);
+    overflow: hidden;
+    color: white;
+    background-color: var(--primaryColor);
+    border: 2px solid var(--primaryColor);
+    border-radius: var(--borderRadius);
+
+    & .subscription-info {
+        position: relative;
+        display: flex;
+        flex-grow: 1;
+        align-items: center;
+
+        & .subscription-purchased {
+            margin-left: var(--subscriptionPurchasedMarginHoriz);
+            line-height: 1;
+            color: white;
+            background-color: var(--primaryColor);
+            border-radius: var(--subscriptionPurchasedBorderRadius);
+        }
+    }
+
+    & .subscription-price {
+        position: relative;
+    }
+
+    & storefront-spinner,
+    & .pxp-spinner {
+        width: 20px;
+        margin: 0 8px;
+    }
+
+    &.active {
+        color: black;
+        background-color: white;
+    }
+
+    &.ghost {
+        @include mixins.animate-ghost-line;
+
+        border-color: transparent;
+    }
+
+    &[template='issues'],
+    &[data-pxp-template='issues'] {
+        flex-direction: column;
+        color: var(--textColor);
+        background-color: transparent;
+        border: none;
+
+        & h3 {
+            margin: var(--gutter);
+            text-align: center;
+        }
+
+        & .subscription-issues {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+
+            storefront-image,
+            .pxp-image {
+                margin: calc(var(--gutter) / 2);
+
+                & img {
+                    width: 100%;
+                }
+            }
+        }
+
+        & .subscription-issues-promotion {
+            margin: var(--gutter);
+            text-align: center;
+
+            & span {
+                font-weight: 700;
+
+                &.former-price,
+                &.current-price {
+                    color: var(--primaryColor);
+                }
+            }
+        }
+
+        & button {
+            color: white;
+            background-color: var(--primaryColor);
+
+            &[disabled] {
+                opacity: 0.5;
+            }
+
+            @include mixins.phone {
+                width: 100%;
+            }
+        }
+
+        & storefront-spinner.subscription-loading,
+        & .pxp-spinner.subscription-loading {
+            --spinnerColor: var(--secondaryColor);
+
+            width: 100px;
+            height: 100px;
+        }
+    }
+}

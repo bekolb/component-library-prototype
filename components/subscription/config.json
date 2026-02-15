@@ -1,0 +1,10 @@
+{
+  "name": "SubscriptionComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "image",
+    "spinner"
+  ]
+}

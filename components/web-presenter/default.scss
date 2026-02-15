@@ -1,0 +1,12 @@
+storefront-web-presenter,
+.pxp-web-presenter {
+    & .webPresenter {
+        &,
+        .mainPresenterViewContainer & {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+storefront-embeddable-view,
+.pxp-embeddable-view {
+    display: block;
+    height: 100%;
+
+    & .content {
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    .sticky-elements {
+        position: absolute;
+        z-index: 19;
+        width: 100%;
+    }
+}

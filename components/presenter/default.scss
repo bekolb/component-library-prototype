@@ -1,0 +1,32 @@
+@use '../../../../style/mixins';
+
+storefront-presenter,
+.pxp-presenter {
+    position: relative;
+    width: 100%;
+
+    .mainPresenterViewContainer {
+        width: 100%;
+        height: calc(100vh - var(--appBarHeight) - var(--navigationHeight));
+        overflow: hidden;
+
+        @include mixins.aspect-ratio(1528, 884);
+
+        & iframe {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        & > * {
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .webPresenterContainer {
+        margin-bottom: -3px;
+    }
+}

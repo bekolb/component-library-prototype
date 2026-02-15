@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "adId": {
+      "type": "string",
+      "description": "adId configuration property"
+    },
+    "imageHeight": {
+      "type": "string",
+      "description": "imageHeight configuration property"
+    },
+    "condition": {
+      "type": "string",
+      "description": "condition configuration property"
+    },
+    "autoResize": {
+      "type": "boolean",
+      "description": "autoResize configuration property"
+    },
+    "targeting": {
+      "type": "array",
+      "description": "targeting configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

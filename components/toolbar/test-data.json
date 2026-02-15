@@ -1,0 +1,26 @@
+{
+  "default": {
+    "bookmark": [],
+    "deleteConfirm": false,
+    "actions": [],
+    "type": "Sample type",
+    "iconUrl": "Sample iconUrl",
+    "activeIconUrl": "Sample activeIconUrl",
+    "href": "Sample href",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "bookmark": [],
+    "deleteConfirm": false,
+    "actions": [],
+    "type": "Sample type",
+    "iconUrl": "Sample iconUrl",
+    "activeIconUrl": "Sample activeIconUrl",
+    "href": "Sample href",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "toolbar--variant"
+  }
+}

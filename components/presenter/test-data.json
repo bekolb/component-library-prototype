@@ -1,0 +1,16 @@
+{
+  "default": {
+    "type": "Sample type",
+    "uuid": "Sample uuid",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "type": "Sample type",
+    "uuid": "Sample uuid",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "presenter--variant"
+  }
+}

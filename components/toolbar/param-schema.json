@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "bookmark": {
+      "type": "array",
+      "description": "bookmark configuration property"
+    },
+    "deleteConfirm": {
+      "type": "boolean",
+      "description": "deleteConfirm configuration property"
+    },
+    "actions": {
+      "type": "array",
+      "description": "actions configuration property"
+    },
+    "type": {
+      "type": "string",
+      "description": "type configuration property"
+    },
+    "iconUrl": {
+      "type": "string",
+      "description": "iconUrl configuration property"
+    },
+    "activeIconUrl": {
+      "type": "string",
+      "description": "activeIconUrl configuration property"
+    },
+    "href": {
+      "type": "string",
+      "description": "href configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

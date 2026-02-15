@@ -1,0 +1,7 @@
+{
+  "name": "AppMenuXmlComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

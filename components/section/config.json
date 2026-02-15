@@ -1,0 +1,7 @@
+{
+  "name": "SectionComponent",
+  "skipSSR": true,
+  "lazyLoad": true,
+  "contextRequirements": [],
+  "dependencies": []
+}

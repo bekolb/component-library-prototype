@@ -1,0 +1,9 @@
+{
+  "name": "MenuComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "button"
+  ]
+}

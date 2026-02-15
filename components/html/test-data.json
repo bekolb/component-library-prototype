@@ -1,0 +1,18 @@
+{
+  "default": {
+    "tag": {},
+    "variables": [],
+    "tap": "Sample tap",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "tag": {},
+    "variables": [],
+    "tap": "Sample tap",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "html--variant"
+  }
+}

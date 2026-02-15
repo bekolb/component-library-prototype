@@ -1,0 +1,9 @@
+{
+  "name": "ProgressComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "spinner"
+  ]
+}

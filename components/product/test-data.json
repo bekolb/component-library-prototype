@@ -1,0 +1,24 @@
+{
+  "default": {
+    "productId": "Sample productId",
+    "localIssueFilter": "Sample localIssueFilter",
+    "issue": "Sample issue",
+    "subscription": "Sample subscription",
+    "publicationCompletion": "Sample publicationCompletion",
+    "fallback": {},
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "productId": "Sample productId",
+    "localIssueFilter": "Sample localIssueFilter",
+    "issue": "Sample issue",
+    "subscription": "Sample subscription",
+    "publicationCompletion": "Sample publicationCompletion",
+    "fallback": {},
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "product--variant"
+  }
+}

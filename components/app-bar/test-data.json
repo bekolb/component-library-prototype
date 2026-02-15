@@ -1,0 +1,24 @@
+{
+  "default": {
+    "id": "null",
+    "scrollBehavior": "Sample scrollBehavior",
+    "logo": "true",
+    "title": "Sample title",
+    "leftButton": "Sample leftButton",
+    "rightButton": "Sample rightButton",
+    "tap": "Sample tap",
+    "template": "Sample template",
+    "class": "Sample class"
+  },
+  "variant": {
+    "id": "null",
+    "scrollBehavior": "Sample scrollBehavior",
+    "logo": "true",
+    "title": "Sample title",
+    "leftButton": "Sample leftButton",
+    "rightButton": "Sample rightButton",
+    "tap": "Sample tap",
+    "template": "alternative",
+    "class": "app-bar--variant"
+  }
+}

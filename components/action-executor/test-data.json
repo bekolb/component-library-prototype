@@ -1,0 +1,20 @@
+{
+  "default": {
+    "message": "Sample message",
+    "variables": [],
+    "mode": "once",
+    "action": "null",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "message": "Sample message",
+    "variables": [],
+    "mode": "once",
+    "action": "null",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "action-executor--variant"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "default": {
+    "template": {},
+    "currentContent": "Sample currentContent",
+    "currentIssue": "Sample currentIssue",
+    "tapIssue": "Sample tapIssue",
+    "tapContent": "Sample tapContent",
+    "titleMessage": "PUBLICATION_TITLE",
+    "descriptionMessage": "PUBLICATION_DESCRIPTION",
+    "contentsPerYearMessage": "PUBLICATION_CONTENTS_PER_YEAR",
+    "issuesPerYearMessage": "PUBLICATION_ISSUES_PER_YEAR",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "template": "alternative",
+    "currentContent": "Sample currentContent",
+    "currentIssue": "Sample currentIssue",
+    "tapIssue": "Sample tapIssue",
+    "tapContent": "Sample tapContent",
+    "titleMessage": "PUBLICATION_TITLE",
+    "descriptionMessage": "PUBLICATION_DESCRIPTION",
+    "contentsPerYearMessage": "PUBLICATION_CONTENTS_PER_YEAR",
+    "issuesPerYearMessage": "PUBLICATION_ISSUES_PER_YEAR",
+    "id": "Sample id",
+    "class": "publication--variant"
+  }
+}

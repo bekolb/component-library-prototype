@@ -1,0 +1,15 @@
+@use '../../../style/mixins';
+
+storefront-html {
+    position: relative;
+    display: flex;
+
+    &.ghost > * {
+        @include mixins.animate-ghost-line;
+
+        width: 90%;
+        height: 1.2em;
+        background-color: var(--ghostColor);
+        border-radius: var(--borderRadius);
+    }
+}

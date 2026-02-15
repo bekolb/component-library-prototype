@@ -1,0 +1,30 @@
+@use '../../../style/mixins';
+
+storefront-category,
+.pxp-category {
+    display: flex;
+    flex-direction: column;
+
+    & .category-properties {
+        display: none;
+    }
+
+    &[template='cover'],
+    &[data-pxp-template='cover'] {
+        & .category-title {
+            @include mixins.ellipsis;
+        }
+    }
+
+    &[template='latest'],
+    &[data-pxp-template='latest'] {
+        & .category-title {
+            display: block;
+        }
+
+        & .category-issues {
+            display: flex;
+            width: 100%;
+        }
+    }
+}

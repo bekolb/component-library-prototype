@@ -1,0 +1,67 @@
+.storefront-spinner,
+storefront-spinner,
+.pxp-spinner {
+    &.button-spinner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        margin: 0;
+        background-color: rgb(0 0 0 / 20%);
+    }
+
+    &[type='tail'] {
+        & stop {
+            stop-color: var(--spinnerColor);
+        }
+
+        & circle {
+            fill: var(--spinnerColor);
+        }
+    }
+
+    &[type='dots'] {
+        & circle {
+            fill: var(--spinnerColor);
+        }
+    }
+
+    &[type='oval'] {
+        & svg {
+            stroke: var(--spinnerColor);
+        }
+    }
+
+    &[type='puff'] {
+        & svg {
+            stroke: var(--spinnerColor);
+        }
+    }
+
+    &[type='rings'] {
+        & svg {
+            stroke: var(--spinnerColor);
+        }
+    }
+
+    &[type='spinningCircles'] {
+        & g {
+            stroke: var(--spinnerColor);
+
+            & circle {
+                fill: var(--spinnerColor);
+            }
+        }
+    }
+
+    &[type='segments'] {
+        & g {
+            stroke: var(--spinnerColor);
+        }
+    }
+}

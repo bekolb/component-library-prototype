@@ -1,0 +1,44 @@
+storefront-ad,
+.pxp-ad {
+    display: block;
+    overflow: hidden;
+
+    & a {
+        display: block;
+
+        &.ad-sticky {
+            display: none;
+        }
+    }
+
+    & storefront-image img.error,
+    & .pxp-image img.error {
+        position: relative;
+        width: 100vw;
+        height: 25vw;
+        background-image: url('/assets/banner/banner_not_found.jpg');
+        background-size: contain;
+        opacity: 1;
+    }
+
+    &[ad-type='HTML'] > iframe,
+    &[data-pxp-ad-type='HTML'] > iframe {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.sticky-elements storefront-ad,
+.sticky-elements .pxp-ad {
+    & a {
+        display: none;
+
+        &.ad-sticky {
+            display: block;
+        }
+    }
+}
+
+.no-display {
+    display: none;
+}

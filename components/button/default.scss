@@ -1,0 +1,36 @@
+storefront-button,
+.pxp-button {
+    & button {
+        display: flex;
+        align-items: center;
+
+        & a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+
+            & span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+            }
+        }
+    }
+
+    &.has-icon-left button,
+    &.has-icon-right button {
+        gap: var(--menuItemIconGap);
+    }
+
+    & .button-icon {
+        display: flex;
+        align-items: center;
+
+        & > img {
+            height: var(--menuItemIconHeight);
+            object-fit: contain;
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "description": "message configuration property"
+    },
+    "variables": {
+      "type": "array",
+      "description": "variables configuration property"
+    },
+    "mode": {
+      "type": "string",
+      "description": "mode configuration property"
+    },
+    "action": {
+      "type": "string",
+      "description": "action configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

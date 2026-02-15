@@ -1,0 +1,102 @@
+storefront-coupon,
+.pxp-coupon {
+    display: block;
+    padding: var(--couponPaddingVert) var(--couponPaddingHoriz);
+
+    & h1 {
+        text-align: center;
+    }
+
+    & h1,
+    & p,
+    & h3,
+    & .input {
+        margin: var(--couponElementMarginVert) var(--couponElementMarginHoriz);
+    }
+
+    & form {
+        display: flex;
+        flex-direction: column;
+
+        & .input {
+            position: relative;
+
+            input {
+                width: 100%;
+            }
+
+            & .reset-btn {
+                position: absolute;
+                top: 0;
+                right: 0;
+                z-index: 1;
+                display: flex;
+                align-items: center;
+                height: 100%;
+                padding: calc(var(--gutter) / 2);
+                font-size: 10px;
+                cursor: pointer;
+            }
+        }
+
+        & .coupon-submit {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: all 0.3s ease-in-out;
+        }
+
+        & button {
+            color: white;
+            cursor: pointer;
+            background-color: var(--primaryColor);
+
+            &[disabled] {
+                opacity: 0.5;
+            }
+        }
+    }
+
+    & .coupons {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        & .activated-coupon {
+            display: flex;
+            justify-content: space-between;
+
+            & .coupon-delete {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease-in-out;
+            }
+        }
+
+        & storefront-spinner,
+        & .pxp-spinner {
+            &.coupons-spinner {
+                position: relative;
+                height: 80px;
+            }
+        }
+    }
+
+    & storefront-spinner,
+    & .pxp-spinner {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+    }
+}

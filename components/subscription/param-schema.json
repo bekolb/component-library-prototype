@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "fallback": {
+      "type": "string",
+      "description": "fallback configuration property"
+    },
+    "template": {
+      "type": "object",
+      "description": "template configuration property"
+    },
+    "maxDisplayIssues": {
+      "type": "number",
+      "description": "maxDisplayIssues configuration property"
+    },
+    "issueFilter": {
+      "type": "string",
+      "description": "issueFilter configuration property"
+    },
+    "purchase": {
+      "type": "string",
+      "description": "purchase configuration property"
+    },
+    "titleMessage": {
+      "type": "string",
+      "description": "titleMessage configuration property"
+    },
+    "purchaseButtonMessage": {
+      "type": "string",
+      "description": "purchaseButtonMessage configuration property"
+    },
+    "purchaseUnavailableButtonMessage": {
+      "type": "string",
+      "description": "purchaseUnavailableButtonMessage configuration property"
+    },
+    "promotionMessage": {
+      "type": "string",
+      "description": "promotionMessage configuration property"
+    },
+    "promotionAdditionalMessage": {
+      "type": "string",
+      "description": "promotionAdditionalMessage configuration property"
+    },
+    "priceMessage": {
+      "type": "string",
+      "description": "priceMessage configuration property"
+    },
+    "finalPriceMessage": {
+      "type": "string",
+      "description": "finalPriceMessage configuration property"
+    },
+    "introductoryPriceMessage": {
+      "type": "string",
+      "description": "introductoryPriceMessage configuration property"
+    },
+    "trialPriceMessage": {
+      "type": "string",
+      "description": "trialPriceMessage configuration property"
+    },
+    "discountPriceMessage": {
+      "type": "string",
+      "description": "discountPriceMessage configuration property"
+    },
+    "descriptionMessage": {
+      "type": "string",
+      "description": "descriptionMessage configuration property"
+    },
+    "customMessages": {
+      "type": "object",
+      "description": "customMessages configuration property"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

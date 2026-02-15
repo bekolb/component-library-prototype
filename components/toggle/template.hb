@@ -1,0 +1,2 @@
+{{#if entries}} {{#each items}} <div class="toggle-entry" [class.selected]="isSelected(entry)" tabindex="0" (keydown.enter)="$event.preventDefault(); setSelection(entry)" (keydown.space)="$event.preventDefault(); setSelection(entry)"></div> }
+}

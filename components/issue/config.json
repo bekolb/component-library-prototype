@@ -1,0 +1,13 @@
+{
+  "name": "IssueComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "button",
+    "image",
+    "progress",
+    "content",
+    "spinner"
+  ]
+}

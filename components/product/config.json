@@ -1,0 +1,7 @@
+{
+  "name": "ProductComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

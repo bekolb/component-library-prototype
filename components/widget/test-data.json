@@ -1,0 +1,20 @@
+{
+  "default": {
+    "name": "demo",
+    "widgetId": "demo",
+    "params": {},
+    "bidirectionalRouter": false,
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "name": "demo",
+    "widgetId": "demo",
+    "params": {},
+    "bidirectionalRouter": false,
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "widget--variant"
+  }
+}

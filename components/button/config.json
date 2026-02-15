@@ -1,0 +1,9 @@
+{
+  "name": "ButtonComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "spinner"
+  ]
+}

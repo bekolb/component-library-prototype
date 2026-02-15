@@ -1,0 +1,42 @@
+storefront-toolbar,
+.pxp-toolbar {
+    z-index: 22;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background-color: var(--toolbarbackgroundColor);
+    transition:
+        height 200ms ease,
+        transform 200ms ease;
+
+    & > mat-toolbar {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        max-width: 640px;
+        padding: 0 var(--gutter) !important;
+        margin: 0 auto;
+
+        & div {
+            display: flex !important;
+            flex: 1 0 0;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 0 var(--gutter) !important;
+            color: var(--navigationColor);
+
+            & span {
+                padding-right: 10px;
+            }
+
+            & img {
+                width: 25px;
+                height: 25px;
+                color: var(--toolbarIconColor);
+            }
+        }
+    }
+}

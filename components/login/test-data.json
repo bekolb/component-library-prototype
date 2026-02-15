@@ -1,0 +1,26 @@
+{
+  "default": {
+    "registerButton": false,
+    "logoutButton": "true",
+    "onSuccess": "Sample onSuccess",
+    "onLogout": "Sample onLogout",
+    "password": "true",
+    "userInputType": "text",
+    "accountLogin": {},
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "registerButton": false,
+    "logoutButton": "true",
+    "onSuccess": "Sample onSuccess",
+    "onLogout": "Sample onLogout",
+    "password": "true",
+    "userInputType": "text",
+    "accountLogin": {},
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "login--variant"
+  }
+}

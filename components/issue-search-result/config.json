@@ -1,0 +1,9 @@
+{
+  "name": "IssueSearchResultComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "image"
+  ]
+}

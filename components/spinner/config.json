@@ -1,0 +1,7 @@
+{
+  "name": "SpinnerComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "publicationId": {
+      "type": "string",
+      "description": "publicationId configuration property"
+    },
+    "productFilter": {
+      "type": "string",
+      "description": "productFilter configuration property"
+    },
+    "maxUnlockableIssues": {
+      "type": "number",
+      "description": "maxUnlockableIssues configuration property"
+    },
+    "maxUnlockableContents": {
+      "type": "number",
+      "description": "maxUnlockableContents configuration property"
+    },
+    "unlockableIssuesFilter": {
+      "type": "string",
+      "description": "unlockableIssuesFilter configuration property"
+    },
+    "unlockableContentsFilter": {
+      "type": "string",
+      "description": "unlockableContentsFilter configuration property"
+    },
+    "publicationFilter": {
+      "type": "string",
+      "description": "publicationFilter configuration property"
+    },
+    "titleMessage": {
+      "type": "string",
+      "description": "titleMessage configuration property"
+    },
+    "promotionTextMessage": {
+      "type": "string",
+      "description": "promotionTextMessage configuration property"
+    },
+    "purchaseButtonMessage": {
+      "type": "string",
+      "description": "purchaseButtonMessage configuration property"
+    },
+    "fallback": {
+      "type": "string",
+      "description": "fallback configuration property"
+    },
+    "maxDisplayIssues": {
+      "type": "number",
+      "description": "maxDisplayIssues configuration property"
+    },
+    "purchase": {
+      "type": "string",
+      "description": "purchase configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

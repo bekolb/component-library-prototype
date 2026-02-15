@@ -1,0 +1,120 @@
+@use '../../../style/mixins';
+
+storefront-publication,
+.pxp-publication {
+    display: flex;
+    flex-direction: column;
+
+    & .publication-description {
+        width: 100%;
+        white-space: pre-wrap;
+    }
+
+    &[template='cover'],
+    &[data-pxp-template='cover'] {
+        overflow: hidden;
+
+        // cover styles go here
+        border-radius: 100%;
+
+        // fix for overflowing covers on iOS
+        transform: translateZ(1px);
+
+        & .publication-title,
+        & .publication-description,
+        & .publication-properties,
+        & .publication-issues-per-year {
+            display: none;
+        }
+    }
+
+    &[template='latest'],
+    &[data-pxp-template='latest'] {
+        & .publication-title {
+            display: block;
+            order: 2;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 200ms ease;
+        }
+
+        & .publication-description,
+        & .publication-properties {
+            display: none;
+        }
+
+        & .publication-issues {
+            display: flex;
+            width: 100%;
+
+            & storefront-content,
+            & .pxp-content {
+                & .content-image {
+                    & storefront-image,
+                    & .pxp-image {
+                        width: 100%;
+                        max-width: 100%;
+                        height: auto;
+                    }
+                }
+
+                & .content-description,
+                & .content-pub-date,
+                & .content-categories,
+                & .content-properties {
+                    display: none;
+                }
+            }
+
+            & storefront-issue,
+            & .pxp-issue {
+                & .issue-image {
+                    & storefront-image,
+                    & .pxp-image {
+                        width: 100%;
+                        max-width: 100%;
+                        height: auto;
+                    }
+                }
+
+                & .issue-description,
+                & .issue-pub-date,
+                & .issue-categories,
+                & .issue-properties {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    &[template='meta'],
+    &[data-pxp-template='meta'] {
+        & .publication-title,
+        & .publication-description,
+        & .publication-properties,
+        & .publication-issues-per-year {
+            display: none;
+        }
+    }
+
+    &.ghost {
+        & .publication-title {
+            @include mixins.animate-ghost-line;
+
+            width: 40%;
+            color: transparent !important;
+            background-color: var(--ghostColor);
+            border-radius: 4px;
+
+            &::before {
+                display: inline;
+                content: ' ';
+            }
+        }
+
+        & storefront-image,
+        & .pxp-image {
+            @include mixins.animate-ghost-pulse;
+        }
+    }
+}

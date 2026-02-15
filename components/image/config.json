@@ -1,0 +1,7 @@
+{
+  "name": "ImageComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

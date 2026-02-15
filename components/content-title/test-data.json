@@ -1,0 +1,14 @@
+{
+  "default": {
+    "titleMessage": "%s",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "titleMessage": "%s",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "content-title--variant"
+  }
+}

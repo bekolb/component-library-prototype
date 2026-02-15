@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "imageResolutionStrategy": {
+      "type": "string",
+      "description": "imageResolutionStrategy configuration property"
+    },
+    "coverHeight": {
+      "type": "string",
+      "description": "coverHeight configuration property"
+    },
+    "aspectRatio": {
+      "type": "string",
+      "description": "aspectRatio configuration property"
+    },
+    "mode": {
+      "type": "string",
+      "description": "mode configuration property"
+    },
+    "type": {
+      "type": "string",
+      "description": "type configuration property"
+    },
+    "width": {
+      "type": "string",
+      "description": "width configuration property"
+    },
+    "height": {
+      "type": "string",
+      "description": "height configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

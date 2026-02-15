@@ -1,0 +1,18 @@
+{
+  "default": {
+    "selector": [],
+    "name": "Sample name",
+    "data": "Sample data",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "selector": [],
+    "name": "Sample name",
+    "data": "Sample data",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "web-presenter--variant"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "RecommendationsComponent",
+  "skipSSR": true,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": []
+}

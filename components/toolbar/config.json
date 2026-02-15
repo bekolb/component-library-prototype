@@ -1,0 +1,9 @@
+{
+  "name": "ToolbarComponent",
+  "skipSSR": false,
+  "lazyLoad": false,
+  "contextRequirements": [],
+  "dependencies": [
+    "toc"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "default": {
+    "openContent": {},
+    "deleteConfirm": "true",
+    "bookmarkTitleMessage": "BOOKMARK_TITLE",
+    "creationDateMessage": "BOOKMARK_CREATION_DATE_MESSAGE",
+    "pageLabelMessage": "BOOKMARK_PAGE_LABEL_MESSAGE",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "openContent": {},
+    "deleteConfirm": "true",
+    "bookmarkTitleMessage": "BOOKMARK_TITLE",
+    "creationDateMessage": "BOOKMARK_CREATION_DATE_MESSAGE",
+    "pageLabelMessage": "BOOKMARK_PAGE_LABEL_MESSAGE",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "bookmark--variant"
+  }
+}

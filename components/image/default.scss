@@ -1,0 +1,57 @@
+storefront-image,
+.pxp-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--imageLoadingColor);
+    transition: 200ms background-color ease-in;
+
+    &[height-strategy='FIXED'],
+    &[data-pxp-height-strategy='FIXED'],
+    &[height-strategy='AUTO'],
+    &[data-pxp-height-strategy='AUTO'] {
+        & > img {
+            position: absolute;
+            top: 0;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+    }
+
+    // NgOptimizedImage applied some styles to the img tag at runtime, so we need to reset them marking them important.
+    &[height-strategy='DEFAULT'],
+    &[data-pxp-height-strategy='DEFAULT'] {
+        & > img {
+            position: static !important;
+        }
+    }
+
+    &.img-with-hidden-alt {
+        display: none;
+
+        /* Initially hide the data-alt text */
+        content: attr(data-alt);
+    }
+
+    & > img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+        background-color: rgb(255 255 255 / 0%);
+        opacity: 0;
+        transition:
+            opacity 200ms ease-in,
+            background-color 200ms ease-in;
+
+        &.loaded {
+            background-color: var(--imageBackgroundColor);
+            opacity: 1;
+        }
+    }
+
+    &.loaded {
+        background: rgb(255 255 255 / 0%);
+    }
+}

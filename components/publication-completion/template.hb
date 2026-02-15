@@ -1,0 +1,4 @@
+{{#if config}} {{#if !fallback && !publicationCompletionLoading && !error}} {{#if displayedIssues}} <div class="publication-completion-issues stacked top-even-centered"> {{#if domHelper.leanDom}} {{#each items}} <div class="pxp-image"></div> } {{else}} {{#each items}} <!-- child component placeholder --> } } </div> } <h3 class="title"></h3> <p class="promotion-text"></p> <button class="button-purchase action-button"> <span></span> {{#if domHelper.leanDom}} {{#if purchaseLoading}} <div class="pxp-spinner button-spinner"></div> } {{else}} {{#if purchaseLoading}} <!-- child component placeholder --> } } </button> } {{#if fallback}} } {{#if error}} <p class="publication-completion-error" storefrontTranslate="ERROR_PUBLICATION_COMPLETION"></p> }
+}
+{{#if !config || publicationCompletionLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner publication-completion-loading"></div> {{else}} <!-- child component placeholder --> }
+}

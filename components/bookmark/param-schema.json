@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "openContent": {
+      "type": "object",
+      "description": "openContent configuration property"
+    },
+    "deleteConfirm": {
+      "type": "boolean",
+      "description": "deleteConfirm configuration property"
+    },
+    "bookmarkTitleMessage": {
+      "type": "string",
+      "description": "bookmarkTitleMessage configuration property"
+    },
+    "creationDateMessage": {
+      "type": "string",
+      "description": "creationDateMessage configuration property"
+    },
+    "pageLabelMessage": {
+      "type": "string",
+      "description": "pageLabelMessage configuration property"
+    },
+    "template": {
+      "type": "string",
+      "description": "Display template variant"
+    },
+    "id": {
+      "type": "string",
+      "description": "Element ID"
+    },
+    "class": {
+      "type": "string",
+      "description": "CSS class(es) for the element"
+    }
+  }
+}

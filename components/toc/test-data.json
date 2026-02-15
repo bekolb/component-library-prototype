@@ -1,0 +1,16 @@
+{
+  "default": {
+    "selector": {},
+    "activeItem": "Sample activeItem",
+    "template": "Sample template",
+    "id": "Sample id",
+    "class": "Sample class"
+  },
+  "variant": {
+    "selector": {},
+    "activeItem": "Sample activeItem",
+    "template": "alternative",
+    "id": "Sample id",
+    "class": "toc--variant"
+  }
+}
