@@ -1,7 +1,5 @@
 # DropdownComponent Component
 
-Angular selector: `storefront-dropdown`
-
 ## Parameters
 
 - `name` (string): name configuration property
@@ -19,5 +17,4 @@ Angular selector: `storefront-dropdown`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-dropdown`
+Use this component to provide a dropdown selection interface for filtering or choosing options. It renders a dropdown selector populated with a list of entries, and supports an optional reset action to clear the selection. Configure `staticEntries` for a fixed list of choices or bind dynamic data for contextual filtering.

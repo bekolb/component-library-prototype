@@ -1,7 +1,5 @@
 # ContentFeaturedImageComponent Component
 
-Angular selector: `storefront-content-featured-image`
-
 ## Parameters
 
 - `thumbnailReference` (string): thumbnailReference configuration property
@@ -20,5 +18,4 @@ Angular selector: `storefront-content-featured-image`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-content-featured-image`
+Use this component to display the hero or featured image at the top of an article. It renders the image along with an optional caption and credit line. Configure `hideCaption` and `hideCreditline` to control the visibility of the image metadata.

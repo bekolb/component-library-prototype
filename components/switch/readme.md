@@ -1,7 +1,5 @@
 # SwitchComponent Component
 
-Angular selector: `storefront-switch`
-
 ## Parameters
 
 - `param` (string): param configuration property
@@ -18,5 +16,4 @@ Angular selector: `storefront-switch`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-switch`
+Use this component to provide a binary on/off toggle for settings or preferences. It renders a toggle switch control with an associated label, bound to a parameter that tracks the current state. Use it in settings pages or preference panels where users need to enable or disable a feature.

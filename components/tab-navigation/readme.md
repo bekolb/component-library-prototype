@@ -1,7 +1,5 @@
 # TabNavigationComponent Component
 
-Angular selector: `storefront-tab-navigation`
-
 ## Parameters
 
 - `selector` (object): selector configuration property
@@ -20,5 +18,4 @@ Angular selector: `storefront-tab-navigation`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-tab-navigation`
+Use this component to create a horizontal tab bar for switching between different content views. It renders a row of tab buttons that allow users to navigate between sections without leaving the page. Configure the `context` parameter to determine which tabs are displayed and `action` to handle tab selection events.

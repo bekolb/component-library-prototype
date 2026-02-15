@@ -1,7 +1,5 @@
 # SectionComponent Component
 
-Angular selector: `storefront-section`
-
 ## Parameters
 
 - `tag` (string): tag configuration property
@@ -16,5 +14,4 @@ Angular selector: `storefront-section`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-section`
+Use this component to group child components into a logical section within a page layout. It renders a container element using the specified `tag` that wraps its children, with an optional `tap` action for handling clicks on the section. This is useful for organizing page content into distinct, manageable blocks.

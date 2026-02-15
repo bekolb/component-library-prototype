@@ -1,7 +1,5 @@
 # RecommendationsComponent Component
 
-Angular selector: `storefront-recommendations`
-
 ## Parameters
 
 - `limit` (object): limit configuration property
@@ -21,5 +19,4 @@ Angular selector: `storefront-recommendations`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-recommendations`
+Use this component to display personalized content recommendations based on user behavior and preferences. It renders a list of suggested content items tailored to the user's reading history. Configure `limit` to control the number of recommendations shown and `weights` to adjust the recommendation algorithm's priorities.

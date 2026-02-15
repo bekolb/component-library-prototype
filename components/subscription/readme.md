@@ -1,7 +1,5 @@
 # SubscriptionComponent Component
 
-Angular selector: `storefront-subscription`
-
 ## Parameters
 
 - `fallback` (string): fallback configuration property
@@ -32,5 +30,4 @@ Angular selector: `storefront-subscription`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-subscription`
+Use this component to display subscription details with a preview of included issues. It renders a stacked layout of issue cover images along with the subscription title, giving users a visual overview of what the subscription includes. Configure `maxDisplayIssues` to control how many issue covers are shown in the preview stack.

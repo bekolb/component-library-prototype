@@ -1,7 +1,5 @@
 # BookmarkComponent Component
 
-Angular selector: `storefront-bookmark`
-
 ## Parameters
 
 - `openContent` (object): openContent configuration property
@@ -21,5 +19,4 @@ Angular selector: `storefront-bookmark`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-bookmark`
+Use this component to display a saved or bookmarked content item, such as an article or issue. It renders a thumbnail image, the bookmark title, and a delete option for removing the bookmark. This is ideal for building a user's saved items list or reading list view.

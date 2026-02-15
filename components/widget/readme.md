@@ -1,7 +1,5 @@
 # WidgetComponent Component
 
-Angular selector: `storefront-widget`
-
 ## Parameters
 
 - `name` (object): name configuration property
@@ -18,5 +16,4 @@ Angular selector: `storefront-widget`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-widget`
+Use this component to embed third-party or internal widgets within a page. It renders a container that loads the widget identified by `widgetId` and passes configuration through the `params` parameter. Use it to integrate external services, analytics tools, or custom interactive elements into your layout.

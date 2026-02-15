@@ -1,7 +1,4 @@
 # ListComponent Component
-
-Angular selector: `storefront-list`
-
 This is a container component that manages data sources and renders child content.
 
 ## Parameters
@@ -46,5 +43,4 @@ This is a container component that manages data sources and renders child conten
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-list`
+Use this component to render categorized lists of items with group headers, individual entries, and optional badges. It supports selection state and multiple display templates for different list layouts. This is ideal for building table of contents views, settings groups, or any structured list of navigable items.

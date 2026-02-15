@@ -1,7 +1,5 @@
 # IssueComponent Component
 
-Angular selector: `storefront-issue`
-
 ## Parameters
 
 - `template` (array): template configuration property
@@ -52,5 +50,4 @@ Angular selector: `storefront-issue`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-issue`
+Use this component to display a magazine issue with its cover image, purchase and download options, bookmark controls, and download progress indicator. It renders a full issue card with action buttons for buying, downloading, or saving the issue. This is the primary component for presenting individual issues in a catalog or library view.

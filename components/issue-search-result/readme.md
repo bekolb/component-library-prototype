@@ -1,7 +1,5 @@
 # IssueSearchResultComponent Component
 
-Angular selector: `storefront-issue-search-result`
-
 ## Parameters
 
 - `catalogContent` (string): catalogContent configuration property
@@ -38,5 +36,4 @@ Angular selector: `storefront-issue-search-result`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-issue-search-result`
+Use this component to display an individual search result from an issue or content search. It renders a card showing the issue image, title, relevant properties, and highlighted page hits matching the search query. Place it within search results listings to give users a preview of matching content.

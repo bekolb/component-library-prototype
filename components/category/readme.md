@@ -1,7 +1,5 @@
 # CategoryComponent Component
 
-Angular selector: `storefront-category`
-
 ## Parameters
 
 - `template` (object): template configuration property
@@ -18,5 +16,4 @@ Angular selector: `storefront-category`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-category`
+Use this component to display a content category page with its title and a list of associated issues. It renders the category heading along with child issue components for each item in the category. This is useful for building category browsing views where users can explore and select issues within a topic.

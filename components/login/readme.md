@@ -1,7 +1,5 @@
 # LoginComponent Component
 
-Angular selector: `storefront-login`
-
 ## Parameters
 
 - `registerButton` (boolean): registerButton configuration property
@@ -22,5 +20,4 @@ Angular selector: `storefront-login`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-login`
+Use this component to provide user authentication functionality with a login form or logout confirmation. It renders username and password input fields, a submit button, and an optional register button for new users. Configure `logoutButton` to show a logout interface when the user is already authenticated.

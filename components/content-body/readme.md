@@ -1,7 +1,5 @@
 # ContentBodyComponent Component
 
-Angular selector: `storefront-content-body`
-
 ## Parameters
 
 - `enableTTS` (boolean): enableTTS configuration property
@@ -32,5 +30,4 @@ Angular selector: `storefront-content-body`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-content-body`
+Use this component to render the main body text of an article or content piece. It displays the entry content with a ghost loading state while data is being fetched, and supports bundle navigation for multi-part articles. Enable the `enableTTS` parameter to offer text-to-speech functionality for the content.

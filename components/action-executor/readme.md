@@ -1,7 +1,5 @@
 # ActionExecutorComponent Component
 
-Angular selector: `storefront-action-executor`
-
 ## Parameters
 
 - `message` (string): message configuration property
@@ -19,5 +17,4 @@ Angular selector: `storefront-action-executor`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-action-executor`
+Use this component to trigger asynchronous operations while providing visual feedback to the user. It renders a loading spinner during execution and displays a configurable message. Place it wherever you need to run an action (such as a form submission or API call) and want to keep the user informed of the operation's progress.

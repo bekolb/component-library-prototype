@@ -1,7 +1,5 @@
 # TocComponent Component
 
-Angular selector: `storefront-toc`
-
 ## Parameters
 
 - `selector` (object): selector configuration property
@@ -16,5 +14,4 @@ Angular selector: `storefront-toc`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-toc`
+Use this component to provide a navigable table of contents panel for long-form content. It renders a side panel with a header, a scrollable list of section titles, and a close button. Configure `activeItem` to highlight the currently visible section as the user scrolls through the content.

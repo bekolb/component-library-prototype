@@ -1,7 +1,5 @@
 # ElementComponent Component
 
-Angular selector: `storefront-element`
-
 ## Parameters
 
 - `selector` (object): selector configuration property
@@ -22,5 +20,4 @@ Angular selector: `storefront-element`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-element`
+Use this component to dynamically load and render child components with a loading state fallback. It renders a spinner while the target component is being loaded, then displays the resolved component once ready. This is useful for lazy-loading components or rendering components determined at runtime via the `selector` parameter.

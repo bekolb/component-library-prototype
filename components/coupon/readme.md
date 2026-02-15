@@ -1,7 +1,5 @@
 # CouponComponent Component
 
-Angular selector: `storefront-coupon`
-
 ## Parameters
 
 - `couponValidAction` (string): couponValidAction configuration property
@@ -16,5 +14,4 @@ Angular selector: `storefront-coupon`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-coupon`
+Use this component to provide a coupon redemption interface for users. It renders an input field where users can enter a promotional code, along with activate and deactivate buttons. Configure the `couponValidAction` parameter to define what happens when a valid coupon is successfully applied.

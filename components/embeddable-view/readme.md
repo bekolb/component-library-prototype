@@ -1,7 +1,5 @@
 # EmbeddableViewComponent Component
 
-Angular selector: `storefront-embeddable-view`
-
 ## Parameters
 
 - `name` (string): name configuration property
@@ -16,5 +14,4 @@ Angular selector: `storefront-embeddable-view`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-embeddable-view`
+Use this component to embed reusable view sections within a page layout. It renders a container with support for sticky elements and a dedicated content area. Configure the `name` and `embeddedParams` to specify which view to load and pass contextual parameters to the embedded content.

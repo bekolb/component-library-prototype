@@ -1,7 +1,5 @@
 # SearchFieldComponent Component
 
-Angular selector: `storefront-search-field`
-
 ## Parameters
 
 - `param` (string): param configuration property
@@ -21,5 +19,4 @@ Angular selector: `storefront-search-field`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-search-field`
+Use this component to provide a search interface with auto-complete suggestions. It renders a text input field that displays a dropdown of matching suggestions as the user types. Configure the `path` parameter to set the search endpoint and `label` to customize the placeholder text.

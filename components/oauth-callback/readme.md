@@ -1,7 +1,5 @@
 # OauthCallbackComponent Component
 
-Angular selector: `storefront-oauth-callback`
-
 ## Parameters
 
 - `selector` (object): selector configuration property
@@ -15,5 +13,4 @@ Angular selector: `storefront-oauth-callback`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-oauth-callback`
+Use this component to display a loading state during an OAuth authentication redirect flow. It renders an animated loading indicator with dots to inform the user that authentication is in progress. Place it on the OAuth callback route to provide visual feedback while the authentication response is being processed.

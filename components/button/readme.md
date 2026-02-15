@@ -1,7 +1,5 @@
 # ButtonComponent Component
 
-Angular selector: `storefront-button`
-
 ## Parameters
 
 - `url` (string): url configuration property
@@ -20,5 +18,4 @@ Angular selector: `storefront-button`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-button`
+Use this component as the primary interactive element for triggering user actions. It renders a configurable button with optional left and right icons, and displays a loading spinner during async operations. Set the `url` parameter for navigation actions or the `tap` parameter for custom click handlers.

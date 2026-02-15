@@ -1,7 +1,5 @@
 # AdComponent Component
 
-Angular selector: `storefront-ad`
-
 ## Parameters
 
 - `adId` (string): adId configuration property
@@ -20,5 +18,4 @@ Angular selector: `storefront-ad`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-ad`
+Use this component to embed advertisement placements within content pages. It renders an ad image identified by `adId`, with support for optional sticky positioning and auto-resizing. Configure the `imageHeight` and `condition` parameters to control when and how the ad is displayed alongside your content.

@@ -1,7 +1,5 @@
 # ContentTitleComponent Component
 
-Angular selector: `storefront-content-title`
-
 ## Parameters
 
 - `titleMessage` (string): titleMessage configuration property
@@ -16,5 +14,4 @@ Angular selector: `storefront-content-title`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-content-title`
+Use this component to render the title or headline of an article or content piece. It displays the title text using the configured `titleMessage` parameter. Place it at the top of a content view to provide a clear heading for the article being presented.

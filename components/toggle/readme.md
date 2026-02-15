@@ -1,7 +1,5 @@
 # ToggleComponent Component
 
-Angular selector: `storefront-toggle`
-
 ## Parameters
 
 - `template` (string): Display template variant
@@ -14,5 +12,4 @@ Angular selector: `storefront-toggle`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-toggle`
+Use this component to allow users to switch between multiple display options or filters using a button group. It renders a set of toggle buttons where selecting one option deselects the others. This is useful for switching between view modes (such as grid and list) or applying mutually exclusive filters.

@@ -1,7 +1,5 @@
 # PresenterComponent Component
 
-Angular selector: `storefront-presenter`
-
 ## Parameters
 
 - `type` (string): type configuration property
@@ -18,5 +16,4 @@ Angular selector: `storefront-presenter`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-presenter`
+Use this component to wrap and present content items by their type and unique identifier. It acts as a container that resolves the appropriate display for a given content item based on the `type` and `uuid` parameters. This is useful for rendering content dynamically when the presentation format depends on the content type.

@@ -1,7 +1,5 @@
 # ImageComponent Component
 
-Angular selector: `storefront-image`
-
 ## Parameters
 
 - `imageResolutionStrategy` (string): imageResolutionStrategy configuration property
@@ -21,5 +19,4 @@ Angular selector: `storefront-image`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-image`
+Use this component to display images with configurable resolution and aspect ratio settings. It renders a responsive image element that adapts to different screen sizes and supports multiple display modes. Configure `imageResolutionStrategy`, `coverHeight`, and `aspectRatio` to control how the image is sized and cropped.

@@ -1,7 +1,5 @@
 # PublicationCompletionComponent Component
 
-Angular selector: `storefront-publication-completion`
-
 ## Parameters
 
 - `publicationId` (string): publicationId configuration property
@@ -30,5 +28,4 @@ Angular selector: `storefront-publication-completion`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-publication-completion`
+Use this component to prompt users to complete their publication collection by purchasing remaining issues. It renders a visual stack of issue thumbnails alongside a purchase button, highlighting the issues the user has not yet acquired. Configure `maxUnlockableIssues` to limit how many issues are shown in the completion prompt.

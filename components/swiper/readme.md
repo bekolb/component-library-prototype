@@ -1,7 +1,4 @@
 # SwiperComponent Component
-
-Angular selector: `storefront-swiper`
-
 This is a container component that manages data sources and renders child content.
 
 ## Parameters
@@ -31,5 +28,4 @@ This is a container component that manages data sources and renders child conten
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-swiper`
+Use this component to create image or content carousels with swipe navigation support. It renders a slide container with left and right navigation arrows, supporting configurable transition effects and auto-play delays. Configure `loop` for infinite scrolling and `effect` to choose between slide, fade, or other transition styles.

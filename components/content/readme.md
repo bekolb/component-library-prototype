@@ -1,7 +1,5 @@
 # ContentComponent Component
 
-Angular selector: `storefront-content`
-
 ## Parameters
 
 - `template` (array): template configuration property
@@ -52,5 +50,4 @@ Angular selector: `storefront-content`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-content`
+Use this component to display a full article or content piece with all available interaction options. It renders the content's cover image, title, purchase and download options, bookmark controls, and a loading spinner. This is the primary view for presenting individual content items to users.

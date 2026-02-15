@@ -1,7 +1,5 @@
 # AppBarComponent Component
 
-Angular selector: `storefront-app-bar`
-
 ## Parameters
 
 - `id` (string): id configuration property
@@ -21,5 +19,4 @@ Angular selector: `storefront-app-bar`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-app-bar`
+Use this component as the primary navigation header for mobile or app-style layouts. It renders a top bar containing a menu icon, back button, logo, and title. Configure the `scrollBehavior` parameter to control how the bar reacts to page scrolling, such as hiding on scroll-down or remaining fixed at the top.

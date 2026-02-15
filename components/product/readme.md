@@ -1,7 +1,5 @@
 # ProductComponent Component
 
-Angular selector: `storefront-product`
-
 ## Parameters
 
 - `productId` (string): productId configuration property
@@ -20,5 +18,4 @@ Angular selector: `storefront-product`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-product`
+Use this component to display a purchasable product with its available format options. It renders product details including issue and subscription variants, allowing users to choose how they want to access the content. Place it on product detail pages or within a storefront catalog to present buying options.

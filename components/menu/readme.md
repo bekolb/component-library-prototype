@@ -1,7 +1,5 @@
 # MenuComponent Component
 
-Angular selector: `storefront-menu`
-
 ## Parameters
 
 - `template` (string): template configuration property
@@ -18,5 +16,4 @@ Angular selector: `storefront-menu`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-menu`
+Use this component to create an off-canvas slide-out navigation menu for mobile layouts. It renders a side panel with menu items, sub-menu support, and a backdrop overlay that appears when the menu is open. Configure `animationDuration` to control the slide animation speed and `actions` to define menu item behaviors.

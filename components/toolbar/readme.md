@@ -1,7 +1,5 @@
 # ToolbarComponent Component
 
-Angular selector: `storefront-toolbar`
-
 ## Parameters
 
 - `bookmark` (array): bookmark configuration property
@@ -22,5 +20,4 @@ Angular selector: `storefront-toolbar`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-toolbar`
+Use this component to provide contextual action buttons for interacting with content. It renders a toolbar with icons for bookmarking, sharing, opening the table of contents, and custom actions. Place it alongside articles or issues to give users quick access to common content interaction features.

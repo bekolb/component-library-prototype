@@ -1,7 +1,5 @@
 # HTMLComponent Component
 
-Angular selector: `storefront-html`
-
 ## Parameters
 
 - `tag` (object): tag configuration property
@@ -17,5 +15,4 @@ Angular selector: `storefront-html`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-html`
+Use this component to render arbitrary HTML content blocks within a page. It outputs raw HTML wrapped in the specified `tag` element, with support for variable interpolation and tap actions. This is useful for displaying rich text, embedded markup, or dynamically generated HTML content.

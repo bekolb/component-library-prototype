@@ -1,7 +1,5 @@
 # PublicationComponent Component
 
-Angular selector: `storefront-publication`
-
 ## Parameters
 
 - `template` (object): template configuration property
@@ -25,5 +23,4 @@ Angular selector: `storefront-publication`
 
 ## Usage
 
-This component was converted from an Angular @Component definition.
-Original selector: `storefront-publication`
+Use this component to display a full publication with its title, list of issues, and associated content items. It renders the publication overview page where users can browse and select individual issues or content pieces. Configure `tapIssue` to handle navigation when a user selects an issue from the list.
