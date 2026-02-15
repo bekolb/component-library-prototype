@@ -1,8 +1,7 @@
-{{#if imgSrc}}
+{{#if src}}
     <img
-        fill="true"
+        src="{{src}}"
         alt="{{alt}}"
         title="{{title}}"
-        ngSrcset="300w, 600w, 900w, 1200w"
     />
 {{/if}}

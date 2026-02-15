@@ -1,32 +1,16 @@
 {
   "default": {
-    "imageResolutionStrategy": "Sample imageResolutionStrategy",
-    "coverHeight": "Sample coverHeight",
-    "aspectRatio": "Sample aspectRatio",
-    "mode": "Sample mode",
-    "type": "Sample type",
-    "width": "Sample width",
-    "height": "Sample height",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "imgSrc": "https://via.placeholder.com/300x200",
-    "alt": "Sample alt",
-    "title": "Sample title"
+    "id": "image-1",
+    "class": "image-component",
+    "src": "https://via.placeholder.com/300x200",
+    "alt": "Placeholder image",
+    "title": "Sample image"
   },
   "variant": {
-    "imageResolutionStrategy": "Sample imageResolutionStrategy",
-    "coverHeight": "Sample coverHeight",
-    "aspectRatio": "Sample aspectRatio",
-    "mode": "Sample mode",
-    "type": "Sample type",
-    "width": "Sample width",
-    "height": "Sample height",
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "image--variant",
-    "imgSrc": "https://via.placeholder.com/300x200",
-    "alt": "Sample alt",
-    "title": "Sample title"
+    "id": "image-2",
+    "class": "image-component--variant",
+    "src": "https://via.placeholder.com/600x400",
+    "alt": "Large placeholder image",
+    "title": "Large sample image"
   }
 }

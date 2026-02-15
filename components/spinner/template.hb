@@ -1,1 +1,3 @@
-<div class="loader">Loading...</div>
+<div class="pxp-spinner">
+    <div class="loader"></div>
+</div>

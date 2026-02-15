@@ -1,44 +1,24 @@
 {
   "default": {
-    "bookmark": [],
-    "deleteConfirm": false,
-    "actions": [],
-    "type": "Sample type",
-    "iconUrl": "https://via.placeholder.com/300x200",
-    "activeIconUrl": "https://via.placeholder.com/300x200",
-    "href": "https://via.placeholder.com/300x200",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "baseConfig": {
-      "type": "default"
+    "id": "toolbar-1",
+    "class": "toolbar",
+    "config": {
+      "title": "Article Title"
     },
-    "action": "Sample action",
-    "link": "Sample link",
-    "domHelper": {
-      "leanDom": false
-    },
-    "tocOpened": true
+    "actions": [
+      {"type": "share", "content": "Share", "href": "#share"},
+      {"type": "bookmark", "content": "Bookmark", "isActive": false},
+      {"type": "toc", "content": "Contents"}
+    ]
   },
   "variant": {
-    "bookmark": [],
-    "deleteConfirm": false,
-    "actions": [],
-    "type": "Sample type",
-    "iconUrl": "https://via.placeholder.com/300x200",
-    "activeIconUrl": "https://via.placeholder.com/300x200",
-    "href": "https://via.placeholder.com/300x200",
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "toolbar--variant",
-    "baseConfig": {
-      "type": "default"
+    "id": "toolbar-2",
+    "class": "toolbar--minimal",
+    "config": {
+      "title": "Reader"
     },
-    "action": "Sample action",
-    "link": "Sample link",
-    "domHelper": {
-      "leanDom": false
-    },
-    "tocOpened": true
+    "actions": [
+      {"type": "toc", "content": "Table of Contents"}
+    ]
   }
 }

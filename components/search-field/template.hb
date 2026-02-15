@@ -14,14 +14,13 @@
         />
     {{/if}}
 
-    {{#if getSuggestions}}
+    {{#if suggestions}}
         <div class="search-field-suggestions">
-            <!-- for --> (suggestion of getSuggestions(); track suggestion) {
-                <div
-                    class="search-field-suggestion"
-                >
-                    {{suggestion}}
+            {{#each suggestions}}
+                <div class="search-field-suggestion">
+                    {{this}}
                 </div>
+            {{/each}}
         </div>
     {{/if}}
     <div class="search-field-buttons">

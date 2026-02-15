@@ -1,25 +1,18 @@
 {{#if (eq template "latest")}}
-        <h3 class="category-title">{{category.name}}</h3>
-        <div class="category-issues">
-            {{#if config}}
-                <!-- for --> (issue of getIssues(); track trackByElement($index, issue)) {
-                    <div class="pxp-issue"
-                    >
-                    </div>
-            {{/if}}
+    <h3 class="category-title">{{category.name}}</h3>
+    <div class="category-issues">
+        {{#each issues}}
+            <div class="pxp-issue"></div>
+        {{/each}}
+    </div>
+{{else}}
+    <div class="pxp-image" data-src="{{category.thumbnails.default}}"></div>
+    <h3 class="category-title">{{category.name}}</h3>
+    {{#if category.properties}}
+        <div class="category-properties">
+            {{#each category.properties}}
+                <div class="category-property">{{this}}</div>
+            {{/each}}
         </div>
-    {{else}}
-        <div class="pxp-image"
-            src="{{category.thumbnails.default}}"
-        >
-        </div>
-        <h3 class="category-title">{{category.name}}</h3>
-        {{#if category}}
-            <div class="category-properties">
-                <!-- for --> (property of category.properties | keyvalue; track trackByProperty($index, property)) {
-                    <div class="category-property {{property.key}}">
-                        {{property.value}}
-                    </div>
-            </div>
-        {{/if}}
     {{/if}}
+{{/if}}

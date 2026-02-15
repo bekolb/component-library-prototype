@@ -1,28 +1,26 @@
 {
   "default": {
-    "template": {},
-    "currentIssue": "Sample currentIssue",
-    "tapIssue": "Sample tapIssue",
-    "id": "Sample id",
-    "class": "Sample class",
+    "id": "category-1",
+    "class": "category",
+    "template": "latest",
     "category": {
-      "name": "Sample Category",
-      "image": "https://via.placeholder.com/200x200"
+      "name": "Technology",
+      "thumbnails": {"default": "https://via.placeholder.com/300x200"},
+      "properties": {"articleCount": "42", "type": "magazine"}
     },
-    "config": true,
-    "property": "Sample property"
+    "issues": [
+      {"name": "Issue 1"},
+      {"name": "Issue 2"}
+    ]
   },
   "variant": {
-    "template": "alternative",
-    "currentIssue": "Sample currentIssue",
-    "tapIssue": "Sample tapIssue",
-    "id": "Sample id",
-    "class": "category--variant",
+    "id": "category-2",
+    "class": "category--grid",
+    "template": "grid",
     "category": {
-      "name": "Sample Category",
-      "image": "https://via.placeholder.com/200x200"
-    },
-    "config": true,
-    "property": "Sample property"
+      "name": "Science",
+      "thumbnails": {"default": "https://via.placeholder.com/300x200"},
+      "properties": {"articleCount": "28"}
+    }
   }
 }

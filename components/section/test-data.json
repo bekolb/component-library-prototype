@@ -1,18 +1,19 @@
 {
   "default": {
-    "tag": "Sample tag",
-    "tap": "Sample tap",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "children": true
+    "id": "section-1",
+    "class": "section",
+    "children": [
+      {"type": "issue"},
+      {"type": "content"},
+      {"type": "ad"}
+    ]
   },
   "variant": {
-    "tag": "Sample tag",
-    "tap": "Sample tap",
-    "template": "alternative",
-    "id": "Sample id",
+    "id": "section-2",
     "class": "section--variant",
-    "children": true
+    "children": [
+      {"type": "collection"},
+      {"type": "category"}
+    ]
   }
 }

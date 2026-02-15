@@ -1,14 +1,24 @@
 {
   "default": {
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "config": true
+    "id": "collection-1",
+    "class": "collection",
+    "config": {
+      "type": "default"
+    },
+    "collection": [
+      {"name": "Issue 1", "thumbnails": {"default": "https://via.placeholder.com/150x200"}},
+      {"name": "Issue 2", "thumbnails": {"default": "https://via.placeholder.com/150x200"}},
+      {"name": "Issue 3", "thumbnails": {"default": "https://via.placeholder.com/150x200"}}
+    ]
   },
   "variant": {
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "collection--variant",
-    "config": true
+    "id": "collection-2",
+    "class": "collection--compact",
+    "config": {
+      "type": "compact"
+    },
+    "collection": [
+      {"name": "Article 1", "thumbnails": {"default": "https://via.placeholder.com/150x200"}}
+    ]
   }
 }

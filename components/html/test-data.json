@@ -1,18 +1,12 @@
 {
   "default": {
-    "tag": {},
-    "variables": [],
-    "tap": "Sample tap",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class"
+    "id": "html-1",
+    "class": "html-component",
+    "content": "<p>This is <strong>rich HTML</strong> content with a <a href=\"https://example.com\">link</a>.</p>"
   },
   "variant": {
-    "tag": {},
-    "variables": [],
-    "tap": "Sample tap",
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "html--variant"
+    "id": "html-2",
+    "class": "html-component--variant",
+    "content": "<h2>Section Title</h2><p>Another block of HTML content with <em>emphasis</em>.</p>"
   }
 }

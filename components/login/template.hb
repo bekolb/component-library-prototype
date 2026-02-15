@@ -1,83 +1,73 @@
 {{#if config}}
-    <h1 storefrontTranslate="LOGIN_TITLE"></h1>
-    {{#if isRelogin}}
-        <p storefrontTranslate="LOGIN_TEASER"></p>
-    {{else}}
-        <p storefrontTranslate="LOGIN_TEASER_RELOGIN"></p>
-    {{/if}}
-
-    <form>
-        {{#if isOauth}}
-            <div class="input">
-                <input
-                    [(ngModel)]="username"
-                    name="username"
-                    placeholder="{{LOGIN_USERNAME_PLACEHOLDER}}"
-                    type="{{config.userInputType}}"
-                />
-                {{#if username.length}}
-                    <i
-                        class="icon icon-delete"
-                        aria-label="delete"
-                    ></i>
+    {{#if loggedIn}}
+        <h1>Logout</h1>
+        <p>You are currently logged in.</p>
+        <form>
+            <p>Click below to log out.</p>
+            <div class="login-actions">
+                {{#if config.logoutButton}}
+                    <button class="login-logout">
+                        <span>Logout</span>
+                        {{#if loading}}
+                            <div class="pxp-spinner button-spinner"></div>
+                        {{/if}}
+                    </button>
                 {{/if}}
             </div>
-            {{#if config.password}}
+        </form>
+    {{else}}
+        <h1>Login</h1>
+        {{#if isRelogin}}
+            <p>Please log in again.</p>
+        {{else}}
+            <p>Please log in to continue.</p>
+        {{/if}}
+
+        <form>
+            {{#unless isOauth}}
                 <div class="input">
                     <input
-                        type="{{revealPassword}}"
-                        [(ngModel)]="password"
-                        name="password"
-                        placeholder="{{LOGIN_PASSWORD_PLACEHOLDER}}"
+                        name="username"
+                        placeholder="Username"
+                        type="{{config.userInputType}}"
+                        value="{{username}}"
                     />
-                    {{#if password.length}}
+                    {{#if username}}
                         <i
-                            class="icon icon-eye"
+                            class="icon icon-delete"
+                            aria-label="clear"
                         ></i>
                     {{/if}}
                 </div>
-            {{/if}}
-        {{/if}}
+                {{#if config.password}}
+                    <div class="input">
+                        <input
+                            type="{{#if revealPassword}}text{{else}}password{{/if}}"
+                            name="password"
+                            placeholder="Password"
+                            value="{{password}}"
+                        />
+                        {{#if password}}
+                            <i class="icon icon-eye"></i>
+                        {{/if}}
+                    </div>
+                {{/if}}
+            {{/unless}}
 
-        <p storefrontTranslate="LOGIN_HELP"></p>
-        <div class="login-actions">
-            {{#if config.registerButton}}
-                <button
-                    class="login-register"
-                >
-                    <span></span>
-                </button>
-            {{/if}}
-        </div>
-    </form>
-    <button
-        class="login-submit"
-    >
-        <span storefrontTranslate="LOGIN_SUBMIT_BUTTON"></span>
-        {{#if loading}}
-            
+            <p>Need help logging in?</p>
+            <div class="login-actions">
+                {{#if config.registerButton}}
+                    <button class="login-register">
+                        <span>Register</span>
+                    </button>
+                {{/if}}
+            </div>
+        </form>
+        <button class="login-submit">
+            <span>Login</span>
+            {{#if loading}}
                 <div class="pxp-spinner button-spinner"></div>
-            
-        {{/if}}
-    </button>
-{{else if config}}
-    <h1 storefrontTranslate="LOGIN_LOGOUT_TITLE"></h1>
-    <p storefrontTranslate="LOGIN_LOGOUT_TEASER"></p>
-    <form>
-        <p storefrontTranslate="LOGIN_LOGOUT_HELP"></p>
-        <div class="login-actions">
-            {{#if config.logoutButton}}
-                <button
-                    class="login-logout"
-                >
-                    <span></span>
-                    {{#if loading}}
-                        
-                            <div class="pxp-spinner button-spinner"></div>
-                        
-                    {{/if}}
-                </button>
             {{/if}}
-        </div>
-    </form>
+        </button>
+    {{/if}}
 {{/if}}

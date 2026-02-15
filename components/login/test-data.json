@@ -1,48 +1,31 @@
 {
   "default": {
-    "registerButton": false,
-    "logoutButton": "true",
-    "onSuccess": "Sample onSuccess",
-    "onLogout": "Sample onLogout",
-    "password": "true",
-    "userInputType": "text",
-    "accountLogin": {},
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "config": true,
-    "isRelogin": true,
-    "isOauth": true,
-    "LOGIN_USERNAME_PLACEHOLDER": "Sample LOGIN_USERNAME_PLACEHOLDER",
-    "username": "Sample username",
-    "revealPassword": "Sample revealPassword",
-    "LOGIN_PASSWORD_PLACEHOLDER": "Sample LOGIN_PASSWORD_PLACEHOLDER",
-    "loading": true,
-    "domHelper": {
-      "leanDom": false
-    }
+    "id": "login-1",
+    "class": "login",
+    "config": {
+      "password": true,
+      "userInputType": "email",
+      "registerButton": true,
+      "logoutButton": true
+    },
+    "loggedIn": false,
+    "isRelogin": false,
+    "isOauth": false,
+    "username": "",
+    "password": "",
+    "loading": false,
+    "revealPassword": false
   },
   "variant": {
-    "registerButton": false,
-    "logoutButton": "true",
-    "onSuccess": "Sample onSuccess",
-    "onLogout": "Sample onLogout",
-    "password": "true",
-    "userInputType": "text",
-    "accountLogin": {},
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "login--variant",
-    "config": true,
-    "isRelogin": true,
-    "isOauth": true,
-    "LOGIN_USERNAME_PLACEHOLDER": "Sample LOGIN_USERNAME_PLACEHOLDER",
-    "username": "Sample username",
-    "revealPassword": "Sample revealPassword",
-    "LOGIN_PASSWORD_PLACEHOLDER": "Sample LOGIN_PASSWORD_PLACEHOLDER",
-    "loading": true,
-    "domHelper": {
-      "leanDom": false
-    }
+    "id": "login-2",
+    "class": "login--logged-in",
+    "config": {
+      "password": true,
+      "userInputType": "text",
+      "registerButton": false,
+      "logoutButton": true
+    },
+    "loggedIn": true,
+    "loading": false
   }
 }

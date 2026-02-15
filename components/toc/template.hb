@@ -1,33 +1,17 @@
-<div
-    class="toc-container"
->
-    <!-- Backdrop is intentionally mouse-only; keyboard users use Escape key or close button -->
-    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-    <div
-        class="toc-backface"
-    ></div>
-    <div class="toc collapsible">
-        <div class="toc-header">
-            <div class="toc-title">
-                <h2 storefrontTranslate="TOC_TITLE"></h2>
-            </div>
-            <div class="toc-actions">
-                <button
-                    class="icon icon-close"
-                    aria-label="close"
-                ></button>
+<div class="toc-header">
+    <h3 class="toc-title">Table of Contents</h3>
+    <button class="toc-close icon icon-close" aria-label="close" tabindex="0"></button>
+</div>
+<div class="toc-entries">
+    {{#each entries}}
+        <div class="toc-entry{{#if active}} active{{/if}}" tabindex="0">
+            {{#if thumbnails}}
+                <div class="pxp-image toc-entry-image" data-src="{{thumbnails.default}}"></div>
+            {{/if}}
+            <div class="toc-entry-data">
+                {{#if label}}<span class="toc-entry-label">{{label}}</span>{{/if}}
+                {{#if title}}<span class="toc-entry-title">{{title}}</span>{{/if}}
             </div>
         </div>
-        <div
-            class="toc-content"
-        >
-            {{#each dataList}}
-                <div
-                    class="toc-issue"
-                >
-                    <div>{{item.name}}</div>
-                </div>
-            {{/each}}
-        </div>
-    </div>
+    {{/each}}
 </div>

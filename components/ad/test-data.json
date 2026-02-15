@@ -1,22 +1,25 @@
 {
   "default": {
-    "adId": "null",
-    "imageHeight": "Sample imageHeight",
-    "condition": "Sample condition",
-    "autoResize": false,
-    "targeting": [],
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class"
+    "id": "ad-1",
+    "class": "ad",
+    "ad": {
+      "providerConfig": {
+        "type": "IMAGE"
+      }
+    },
+    "href": "https://example.com/promo",
+    "target": "_blank",
+    "imageSrc": "https://via.placeholder.com/728x90",
+    "stickyImageSrc": "https://via.placeholder.com/320x50"
   },
   "variant": {
-    "adId": "null",
-    "imageHeight": "Sample imageHeight",
-    "condition": "Sample condition",
-    "autoResize": false,
-    "targeting": [],
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "ad--variant"
+    "id": "ad-2",
+    "class": "ad--html",
+    "ad": {
+      "providerConfig": {
+        "type": "HTML"
+      }
+    },
+    "iframeUrl": "https://example.com/ad-frame"
   }
 }

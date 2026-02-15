@@ -1,66 +1,25 @@
-{{#if baseConfig}}
-    <div class="mat-toolbar">
-        <!-- for --> (action of actions | impureFilter: notNullfilter; track trackToolbarAction($index, action)) {
-            <div
-            >
-                {{#if true}}
-                    <a
-                    >
-                        <div
-                        >
-                            {{#if action.content}}
-                                <span></span>
-                            {{/if}}
-                            {{#if action.activeIconUrl}}
-                                <img
-                                    src="{{action}}"
-                                    alt="download-icon"
-                                />
+{{#if config}}
+    <div class="toolbar">
+        {{#each actions}}
+            <div class="toolbar-action">
+                {{#if href}}
+                    <a href="{{href}}">
+                        <div class="toolbar-icon icon toolbar-icon-{{type}}{{#if isActive}} is-active{{/if}}">
+                            {{#if content}}<span>{{content}}</span>{{/if}}
+                            {{#if activeIconUrl}}
+                                <img src="{{#if isActive}}{{activeIconUrl}}{{else}}{{iconUrl}}{{/if}}" alt="toolbar-action-icon" />
                             {{/if}}
                         </div>
                     </a>
-                    <div class="mat-menu">
-                        <a
-                            href="{{action.href}}"
-                        >
-                            <div>
-                                {{#if action.content}}
-                                    <span></span>
-                                {{/if}}
-                            </div>
-                        </a>
-                        <!-- for --> (link of downloadService.getSingleDownloadLink(); track $index) {
-                            <a
-                                href="{{link}}"
-                            >
-                                <div>
-                                    <span></span>
-                                </div>
-                            </a>
-                    </div>
                 {{else}}
-                    <a href="{{action.href}}">
-                        <div
-                        >
-                            {{#if action.content}}
-                                <span></span>
-                            {{/if}}
-                            {{#if action.activeIconUrl}}
-                                <img
-                                    src="{{action}}"
-                                    alt="toolbar-action-icon"
-                                />
-                            {{/if}}
-                        </div>
-                    </a>
+                    <div class="toolbar-icon icon toolbar-icon-{{type}}{{#if isActive}} is-active{{/if}}">
+                        {{#if content}}<span>{{content}}</span>{{/if}}
+                    </div>
                 {{/if}}
             </div>
+        {{/each}}
     </div>
-{{/if}}
-
-
     {{#if tocOpened}}
-        <div
-            class="pxp-toc"
-        ></div>
+        <div class="pxp-toc"></div>
     {{/if}}
+{{/if}}

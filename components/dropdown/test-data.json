@@ -1,38 +1,28 @@
 {
   "default": {
-    "name": "Sample name",
-    "params": {},
-    "staticEntries": [],
-    "reset": "true",
-    "paramScope": "Sample paramScope",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
+    "id": "dropdown-1",
+    "class": "dropdown",
     "entries": [
-      "Item 1",
-      "Item 2"
+      {"name": "Option A", "value": "a"},
+      {"name": "Option B", "value": "b"},
+      {"name": "Option C", "value": "c"}
     ],
-    "selection": true,
-    "config": true,
-    "listboxId": "Sample listboxId",
-    "entry": "Sample entry"
+    "selection": {"name": "Option A", "value": "a"},
+    "config": {
+      "reset": false
+    }
   },
   "variant": {
-    "name": "Sample name",
-    "params": {},
-    "staticEntries": [],
-    "reset": "true",
-    "paramScope": "Sample paramScope",
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "dropdown--variant",
+    "id": "dropdown-2",
+    "class": "dropdown--with-reset",
     "entries": [
-      "Item 1",
-      "Item 2"
+      {"name": "Category 1", "value": "1"},
+      {"name": "Category 2", "value": "2"}
     ],
-    "selection": true,
-    "config": true,
-    "listboxId": "Sample listboxId",
-    "entry": "Sample entry"
+    "selection": {"name": "Category 1", "value": "1"},
+    "config": {
+      "reset": true
+    },
+    "resetEntry": {"name": "All Categories"}
   }
 }

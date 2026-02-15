@@ -1,18 +1,35 @@
 {
   "default": {
-    "template": "Sample template",
-    "animationDuration": "300",
-    "actions": {},
-    "openSubMenu": {},
-    "id": "Sample id",
-    "class": "Sample class"
+    "id": "menu-1",
+    "class": "menu",
+    "sideMenuVisible": true,
+    "menus": [
+      {
+        "name": "main",
+        "items": [
+          {"label": "Home", "path": "/home", "icon": "icon-home"},
+          {"label": "Library", "path": "/library", "icon": "icon-book", "children": [
+            {"label": "Recent", "path": "/library/recent"},
+            {"label": "Favorites", "path": "/library/favorites"}
+          ]},
+          {"label": "Settings", "path": "/settings", "icon": "icon-settings"}
+        ]
+      }
+    ]
   },
   "variant": {
-    "template": "alternative",
-    "animationDuration": "300",
-    "actions": {},
-    "openSubMenu": {},
-    "id": "Sample id",
-    "class": "menu--variant"
+    "id": "menu-2",
+    "class": "menu--inline",
+    "sideMenuVisible": true,
+    "menus": [
+      {
+        "name": "nav",
+        "items": [
+          {"label": "News", "path": "/news"},
+          {"label": "Sports", "path": "/sports"},
+          {"label": "Tech", "path": "/tech"}
+        ]
+      }
+    ]
   }
 }

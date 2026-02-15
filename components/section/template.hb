@@ -1,4 +1,5 @@
 {{#if children}}
-    <!-- for --> (child of children; track trackByChildren($index, child)) {
-        
+    {{#each children}}
+        <div class="pxp-section-child" data-type="{{type}}"></div>
+    {{/each}}
 {{/if}}

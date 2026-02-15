@@ -1,22 +1,20 @@
 {
   "default": {
-    "thumbnailReference": "Sample thumbnailReference",
-    "propertyReference": "Sample propertyReference",
-    "fallbackToDefault": false,
-    "hideCaption": false,
-    "coverHeight": "Sample coverHeight",
-    "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class"
+    "id": "featured-img-1",
+    "class": "content-featured-image",
+    "catalogContent": true,
+    "url": "https://via.placeholder.com/800x400",
+    "config": {},
+    "caption": "Photo of a scenic landscape",
+    "credit": "John Doe Photography"
   },
   "variant": {
-    "thumbnailReference": "Sample thumbnailReference",
-    "propertyReference": "Sample propertyReference",
-    "fallbackToDefault": false,
-    "hideCaption": false,
-    "coverHeight": "Sample coverHeight",
-    "template": "alternative",
-    "id": "Sample id",
-    "class": "content-featured-image--variant"
+    "id": "featured-img-2",
+    "class": "content-featured-image--no-caption",
+    "catalogContent": true,
+    "url": "https://via.placeholder.com/800x400",
+    "config": {
+      "hideCaption": true
+    }
   }
 }

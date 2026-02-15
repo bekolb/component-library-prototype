@@ -1,14 +1,20 @@
-<div class="ad{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if adId}}<div class="ad__adId">{{adId}}</div>{{/if}}
-  {{#if imageHeight}}<div class="ad__imageHeight">{{imageHeight}}</div>{{/if}}
-  {{#if condition}}<div class="ad__condition">{{condition}}</div>{{/if}}
-  {{#if autoResize}}<div class="ad__autoResize"></div>{{/if}}
-  {{#if targeting}}
-  <div class="ad__targeting">
-    {{#each targeting}}
-      <div class="ad__targeting-item">{{this}}</div>
-    {{/each}}
-  </div>
-  {{/if}}
-  {{#if template}}<div class="ad__template">{{template}}</div>{{/if}}
-</div>
+{{#if ad}}
+    {{#if ad.providerConfig}}
+        {{#if (eq ad.providerConfig.type "HTML")}}
+            {{#if iframeUrl}}
+                <iframe src="{{iframeUrl}}" title="ad"></iframe>
+            {{/if}}
+        {{else}}
+            <a href="{{href}}" target="{{target}}">
+                {{#if imageSrc}}
+                    <div class="pxp-image" data-src="{{imageSrc}}"></div>
+                {{/if}}
+            </a>
+            {{#if stickyImageSrc}}
+                <a href="{{href}}" target="{{target}}" class="ad-sticky">
+                    <div class="pxp-image" data-src="{{stickyImageSrc}}"></div>
+                </a>
+            {{/if}}
+        {{/if}}
+    {{/if}}
+{{/if}}

@@ -11,12 +11,14 @@
         ></button>
     {{/if}}
 {{/if}}
+
 {{#if navigationAllowed}}
     <button
         style="pointer-events: none"
         aria-hidden="true"
     ></button>
 {{/if}}
+
 <div class="app-bar-content">
     {{#if computedConfig.logo}}
         {{#if anchorFeatureEnabled}}
@@ -26,31 +28,24 @@
                 aria-label="Logo"
             ></a>
         {{else}}
-            <div
-                class="logo"
-            ></div>
+            <div class="logo"></div>
         {{/if}}
     {{/if}}
     {{#if computedConfig.title}}
-        <div
-            class="title"
-        ></div>
+        <div class="title">{{computedConfig.title}}</div>
     {{/if}}
 </div>
 
 {{#if computedContent}}
-    <!-- for --> (item of [contentTrackingKey()]; track item) {
-        
+    <div class="app-bar-computed-content">{{{computedContent}}}</div>
 {{/if}}
 
-{{#if domHelper.leanDom}}
-    <div
-        class="pxp-button"
-    ></div>
-{{/if}}
+<div class="pxp-button"></div>
+
 {{#if rightButton}}
     <button style="pointer-events: none; display: none"></button>
 {{/if}}
+
 {{#if navigationAllowed}}
     <button
         class="icon icon-close"
