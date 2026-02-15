@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('HTMLComponent component destroyed');
+  if (element._htmlHandler) {
+    element.removeEventListener('click', element._htmlHandler);
+    delete element._htmlHandler;
+  }
 }

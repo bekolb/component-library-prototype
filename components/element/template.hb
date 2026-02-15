@@ -1,3 +1,3 @@
 {{#if elementProcessing}}
-    <div class="storefront-spinner"></div>
+    <div class="pxp-spinner"></div>
 {{/if}}

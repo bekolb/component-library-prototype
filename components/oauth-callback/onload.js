@@ -1,3 +1,3 @@
 export function onload(element, params) {
-  console.log('OauthCallbackComponent component loaded');
+  element.dispatchEvent(new CustomEvent('oauth-complete', { bubbles: true, detail: { params } }));
 }

@@ -1,5 +1,5 @@
-@switch (type()) {
-    @case ('RADIAL') {
+<!-- switch --> (type()) {
+    e ('RADIAL') {
         <div class="background-circle"></div>
         <div
             class="loader"
@@ -9,8 +9,7 @@
         {{#if showBorder}}
             <div class="border-circle"></div>
         {{/if}}
-    }
-    @case ('BAR') {
+    e ('BAR') {
         <div class="bar">
             <div
                 class="bar-indicator"
@@ -19,23 +18,15 @@
                 class="bar-message"
             ></div>
         </div>
-    }
-    @case ('NUMERIC') {
-        {{#if domHelper.leanDom}}
+    e ('NUMERIC') {
+        
             <div
                 class="pxp-spinner progress-spinner"
                 type="segments"
             ></div>
-        {{else}}
-            <div class="storefront-spinner"
-                class="progress-spinner"
-                type="segments"
-            ></div>
-        {{/if}}
+        
         {{#if showBorder}}
             <div class="border-circle"></div>
         {{/if}}
         <div class="bar-progress">%</div>
         <i class="icon icon-delete"></i>
-    }
-}

@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('CouponComponent component destroyed');
+  if (element._couponHandler) {
+    element.removeEventListener('click', element._couponHandler);
+    delete element._couponHandler;
+  }
 }

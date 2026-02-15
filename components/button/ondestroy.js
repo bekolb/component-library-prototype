@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('ButtonComponent component destroyed');
+  if (element._buttonHandler) {
+    element.removeEventListener('click', element._buttonHandler);
+    delete element._buttonHandler;
+  }
 }

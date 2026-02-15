@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('CategoryComponent component destroyed');
+  if (element._categoryHandler) {
+    element.removeEventListener('click', element._categoryHandler);
+    delete element._categoryHandler;
+  }
 }

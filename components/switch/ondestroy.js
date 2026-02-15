@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('SwitchComponent component destroyed');
+  if (element._switchHandler) {
+    element.removeEventListener('change', element._switchHandler);
+    delete element._switchHandler;
+  }
 }

@@ -1,6 +1,6 @@
 {{#if baseConfig}}
     <div class="mat-toolbar">
-        <!-- for loop --> (action of actions | impureFilter: notNullfilter; track trackToolbarAction($index, action)) {
+        <!-- for --> (action of actions | impureFilter: notNullfilter; track trackToolbarAction($index, action)) {
             <div
             >
                 {{#if true}}
@@ -29,7 +29,7 @@
                                 {{/if}}
                             </div>
                         </a>
-                        <!-- for loop --> (link of downloadService.getSingleDownloadLink(); track $index) {
+                        <!-- for --> (link of downloadService.getSingleDownloadLink(); track $index) {
                             <a
                                 href="{{link}}"
                             >
@@ -58,14 +58,9 @@
     </div>
 {{/if}}
 
-{{#if domHelper.leanDom}}
+
     {{#if tocOpened}}
         <div
             class="pxp-toc"
         ></div>
     {{/if}}
-{{else}}
-    {{#if tocOpened}}
-        <div class="storefront-toc"></div>
-    {{/if}}
-{{/if}}

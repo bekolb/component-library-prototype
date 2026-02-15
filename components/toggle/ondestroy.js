@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('ToggleComponent component destroyed');
+  if (element._toggleHandler) {
+    element.removeEventListener('click', element._toggleHandler);
+    delete element._toggleHandler;
+  }
 }

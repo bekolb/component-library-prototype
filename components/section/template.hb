@@ -1,4 +1,4 @@
 {{#if children}}
-    <!-- for loop --> (child of children; track trackByChildren($index, child)) {
+    <!-- for --> (child of children; track trackByChildren($index, child)) {
         
 {{/if}}

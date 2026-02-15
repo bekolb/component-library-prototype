@@ -39,12 +39,10 @@
 </div>
 
 {{#if computedContent}}
-    <!-- for loop --> (item of [contentTrackingKey()]; track item) {
+    <!-- for --> (item of [contentTrackingKey()]; track item) {
         
 {{/if}}
-{{#if domHelper.leanDom}}
-    <div class="storefront-button"></div>
-{{/if}}
+
 {{#if domHelper.leanDom}}
     <div
         class="pxp-button"

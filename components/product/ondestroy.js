@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('ProductComponent component destroyed');
+  if (element._productHandler) {
+    element.removeEventListener('input', element._productHandler);
+    delete element._productHandler;
+  }
 }

@@ -2,16 +2,12 @@
     <div
         class="bookmark-image"
     >
-        {{#if domHelper.leanDom}}
+        
             <div
                 class="pxp-image"
                 src="{{bookmark.thumbnailURL}}"
             ></div>
-        {{else}}
-            <div class="storefront-image"
-                src="{{bookmark.thumbnailURL}}"
-            ></div>
-        {{/if}}
+        
     </div>
     <div class="bookmark-data">
         {{#if bookmarkTitle}}

@@ -4,20 +4,14 @@
         {{#if config}}
             {{#if displayedIssues}}
                 <div class="subscription-issues stacked">
-                    {{#if domHelper.leanDom}}
+                    
                         {{#each displayedIssues}}
                             <div
                                 class="pxp-image"
                                 src="{{issue.thumbnails.default}}"
                             ></div>
                         {{/each}}
-                    {{else}}
-                        {{#each displayedIssues}}
-                            <div class="storefront-image"
-                                src="{{issue.thumbnails.default}}"
-                            ></div>
-                        {{/each}}
-                    {{/if}}
+                    
                 </div>
             {{/if}}
             <h3
@@ -29,17 +23,12 @@
             {{/if}}
             <button
                 class="action-button"
-                disabled="{{!subscription.price}}"
             >
-                {{#if domHelper.leanDom}}
+                
                     {{#if purchaseLoading}}
                         <div class="pxp-spinner button-spinner"></div>
                     {{/if}}
-                {{else}}
-                    {{#if purchaseLoading}}
-                        <div class="storefront-spinner" class="button-spinner"></div>
-                    {{/if}}
-                {{/if}}
+                
                 {{#if subscription.price}}
                     <span
                     ></span>
@@ -48,15 +37,11 @@
                 {{/if}}
             </button>
         {{/if}}
-        {{#if domHelper.leanDom}}
+        
             {{#if config}}
                 <div class="pxp-spinner subscription-loading"></div>
             {{/if}}
-        {{else}}
-            {{#if config}}
-                <div class="storefront-spinner" class="subscription-loading"></div>
-            {{/if}}
-        {{/if}}
+        
     {{else}}
         <div class="subscription-info">
             <h3
@@ -111,15 +96,11 @@
             ></div>
         {{/each}}
         <!-- END details template specific -->
-        {{#if domHelper.leanDom}}
+        
             {{#if config}}
                 <div class="pxp-spinner button-spinner"></div>
             {{/if}}
-        {{else}}
-            {{#if config}}
-                <div class="storefront-spinner" class="button-spinner"></div>
-            {{/if}}
-        {{/if}}
+        
         {{#if subscription.price}}
             <span></span>
         {{/if}}

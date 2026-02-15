@@ -1,3 +1,5 @@
-<div class="widget-component{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if template}}<div class="widget__content" data-template="{{template}}"></div>{{/if}}
+<div class="pxp-widget{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}} data-widget="{{name}}">
+    <div class="pxp-widget__container">
+        {{#if name}}<div class="pxp-widget__name">{{name}}</div>{{/if}}
+    </div>
 </div>

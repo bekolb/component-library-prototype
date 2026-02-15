@@ -1,24 +1,27 @@
 {
   "default": {
-    "selector": {},
-    "context": "Sample context",
-    "replaceUrl": "https://via.placeholder.com/300x200",
-    "action": "Sample action",
-    "target": "Sample target",
-    "url": "https://via.placeholder.com/300x200",
-    "id": [],
     "template": "Sample template",
-    "class": "Sample class"
+    "id": "tab-nav-1",
+    "class": "tab-navigation",
+    "config": {
+      "entries": [
+        {"text": "Overview", "path": "/overview", "active": true},
+        {"text": "Details", "path": "/details"},
+        {"text": "Reviews", "path": "/reviews"}
+      ]
+    }
   },
   "variant": {
-    "selector": {},
-    "context": "Sample context",
-    "replaceUrl": "https://via.placeholder.com/300x200",
-    "action": "Sample action",
-    "target": "Sample target",
-    "url": "https://via.placeholder.com/300x200",
-    "id": [],
     "template": "alternative",
-    "class": "tab-navigation--variant"
+    "id": "tab-nav-2",
+    "class": "tab-navigation--variant",
+    "config": {
+      "entries": [
+        {"text": "All", "path": "/all", "active": true},
+        {"text": "Published", "path": "/published"},
+        {"text": "Drafts", "path": "/drafts"},
+        {"text": "Archived", "path": "/archived"}
+      ]
+    }
   }
 }

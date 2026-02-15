@@ -1,5 +1,5 @@
 {{#if config}}
-    <div class="storefront-base-swiper"
+    <div class="pxp-base-swiper"
     >
     </div>
 {{/if}}

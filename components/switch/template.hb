@@ -1,10 +1,8 @@
-<span
-    class="label"
-></span>
+<span class="label">{{config.label}}</span>
 <label class="switch">
     <input
         type="checkbox"
-        checked="{{isChecked}}"
+        {{#if checked}}checked{{/if}}
     />
     <span></span>
 </label>

@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('BookmarkComponent component destroyed');
+  if (element._bookmarkHandler) {
+    element.removeEventListener('click', element._bookmarkHandler);
+    delete element._bookmarkHandler;
+  }
 }

@@ -1,10 +1,70 @@
-<div class="publication{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if currentContent}}<div class="publication__currentContent">{{currentContent}}</div>{{/if}}
-  {{#if currentIssue}}<div class="publication__currentIssue">{{currentIssue}}</div>{{/if}}
-  {{#if tapIssue}}<div class="publication__tapIssue">{{tapIssue}}</div>{{/if}}
-  {{#if tapContent}}<div class="publication__tapContent">{{tapContent}}</div>{{/if}}
-  {{#if titleMessage}}<div class="publication__titleMessage">{{titleMessage}}</div>{{/if}}
-  {{#if descriptionMessage}}<div class="publication__descriptionMessage">{{descriptionMessage}}</div>{{/if}}
-  {{#if contentsPerYearMessage}}<div class="publication__contentsPerYearMessage">{{contentsPerYearMessage}}</div>{{/if}}
-  {{#if issuesPerYearMessage}}<div class="publication__issuesPerYearMessage">{{issuesPerYearMessage}}</div>{{/if}}
-</div>
+{{#if (eq template "latest")}}
+        <h3
+            class="publication-title"
+        ></h3>
+        <div class="publication-issues">
+            {{#if config}}
+                {{#each contents}}
+                    
+                        {{#if isIssue}}
+                            <div
+                                class="pxp-content"
+                            ></div>
+                        {{else}}
+                            <div
+                                class="pxp-issue"
+                            ></div>
+                        {{/if}}
+                    
+                {{/each}}
+            {{/if}}
+        </div>
+    {{else if (eq template "meta")}}
+        <h3
+            class="publication-title"
+        ></h3>
+        <div
+            class="publication-description"
+        ></div>
+        {{#if publication}}
+            <div class="publication-properties">
+                {{#each publication.properties}}
+                    <div class="publication-property {{property.key}}">
+                        {{property.value}}
+                    </div>
+                {{/each}}
+            </div>
+        {{/if}}
+        {{#if contentsPerYear}}
+            <div
+                class="publication-issues-per-year"
+            ></div>
+        {{/if}}
+    {{else}}
+        
+            <div
+                class="pxp-image"
+                src="{{publication.thumbnails.default}}"
+            ></div>
+        
+        <h3
+            class="publication-title"
+        ></h3>
+        <div
+            class="publication-description"
+        ></div>
+        {{#if publication}}
+            <div class="publication-properties">
+                {{#each publication.properties}}
+                    <div class="publication-property {{property.key}}">
+                        {{property.value}}
+                    </div>
+                {{/each}}
+            </div>
+        {{/if}}
+        {{#if contentsPerYear}}
+            <div
+                class="publication-issues-per-year"
+            ></div>
+        {{/if}}
+    {{/if}}

@@ -10,6 +10,7 @@
         {{#if isOauth}}
             <div class="input">
                 <input
+                    [(ngModel)]="username"
                     name="username"
                     placeholder="{{LOGIN_USERNAME_PLACEHOLDER}}"
                     type="{{config.userInputType}}"
@@ -25,6 +26,7 @@
                 <div class="input">
                     <input
                         type="{{revealPassword}}"
+                        [(ngModel)]="password"
                         name="password"
                         placeholder="{{LOGIN_PASSWORD_PLACEHOLDER}}"
                     />
@@ -50,15 +52,12 @@
     </form>
     <button
         class="login-submit"
-        disabled=""
     >
         <span storefrontTranslate="LOGIN_SUBMIT_BUTTON"></span>
         {{#if loading}}
-            {{#if domHelper.leanDom}}
+            
                 <div class="pxp-spinner button-spinner"></div>
-            {{else}}
-                <div class="storefront-spinner" class="button-spinner"></div>
-            {{/if}}
+            
         {{/if}}
     </button>
 {{else if config}}
@@ -73,11 +72,9 @@
                 >
                     <span></span>
                     {{#if loading}}
-                        {{#if domHelper.leanDom}}
+                        
                             <div class="pxp-spinner button-spinner"></div>
-                        {{else}}
-                            <div class="storefront-spinner" class="button-spinner"></div>
-                        {{/if}}
+                        
                     {{/if}}
                 </button>
             {{/if}}

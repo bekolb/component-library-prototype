@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('TabNavigationComponent component destroyed');
+  if (element._tabNavHandler) {
+    element.removeEventListener('click', element._tabNavHandler);
+    delete element._tabNavHandler;
+  }
 }

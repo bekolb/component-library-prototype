@@ -16,7 +16,7 @@
 
     {{#if getSuggestions}}
         <div class="search-field-suggestions">
-            <!-- for loop --> (suggestion of getSuggestions(); track suggestion) {
+            <!-- for --> (suggestion of getSuggestions(); track suggestion) {
                 <div
                     class="search-field-suggestion"
                 >

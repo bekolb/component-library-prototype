@@ -1,20 +1,21 @@
 {
   "default": {
     "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
+    "id": "toggle-1",
+    "class": "toggle",
     "entries": [
-      "Item 1",
-      "Item 2"
+      {"name": "Monthly", "value": "monthly", "selected": true},
+      {"name": "Yearly", "value": "yearly"}
     ]
   },
   "variant": {
     "template": "alternative",
-    "id": "Sample id",
+    "id": "toggle-2",
     "class": "toggle--variant",
     "entries": [
-      "Item 1",
-      "Item 2"
+      {"name": "Grid", "value": "grid", "selected": true},
+      {"name": "List", "value": "list"},
+      {"name": "Compact", "value": "compact"}
     ]
   }
 }

@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('CollectionComponent component destroyed');
+  if (element._collectionHandler) {
+    element.removeEventListener('input', element._collectionHandler);
+    delete element._collectionHandler;
+  }
 }

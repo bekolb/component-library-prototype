@@ -1,22 +1,22 @@
 {
   "default": {
-    "param": "Sample param",
-    "paramScope": "Sample paramScope",
-    "initialValue": false,
-    "label": "Sample label",
     "template": "Sample template",
-    "id": "Sample id",
-    "class": "Sample class",
-    "isChecked": "Sample isChecked"
+    "id": "switch-1",
+    "class": "switch-component",
+    "config": {
+      "label": "Enable notifications",
+      "param": "notifications"
+    },
+    "checked": true
   },
   "variant": {
-    "param": "Sample param",
-    "paramScope": "Sample paramScope",
-    "initialValue": false,
-    "label": "Sample label",
     "template": "alternative",
-    "id": "Sample id",
-    "class": "switch--variant",
-    "isChecked": "Sample isChecked"
+    "id": "switch-2",
+    "class": "switch-component--variant",
+    "config": {
+      "label": "Dark mode",
+      "param": "darkMode"
+    },
+    "checked": false
   }
 }

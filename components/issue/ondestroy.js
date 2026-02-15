@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('IssueComponent component destroyed');
+  if (element._issueHandler) {
+    element.removeEventListener('click', element._issueHandler);
+    delete element._issueHandler;
+  }
 }

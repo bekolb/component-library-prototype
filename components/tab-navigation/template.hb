@@ -1,8 +1,10 @@
 <div>
-    <!-- for loop --> (entry of mutableConfig().entries; track entry) {
+    {{#each config.entries}}
         <div
-            class="tab-navigation-entry"
+            tabindex="0"
+            class="tab-navigation-entry{{#if active}} active{{/if}}"
         >
-            <span></span>
+            <span>{{text}}</span>
         </div>
+    {{/each}}
 </div>

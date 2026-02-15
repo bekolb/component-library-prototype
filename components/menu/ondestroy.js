@@ -1,3 +1,6 @@
 export function ondestroy(element, params) {
-  console.log('MenuComponent component destroyed');
+  if (element._menuHandler) {
+    element.removeEventListener('click', element._menuHandler);
+    delete element._menuHandler;
+  }
 }
