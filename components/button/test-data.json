@@ -1,22 +1,36 @@
 {
   "default": {
-    "url": "Sample url",
+    "url": "https://via.placeholder.com/300x200",
     "cssClasses": [],
     "iconLeft": "Sample iconLeft",
     "iconRight": "Sample iconRight",
     "tap": "null",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "shouldDisplayAnchorTag": true,
+    "anchorPath": "https://example.com/sample",
+    "processingAction": true,
+    "domHelper": {
+      "leanDom": false
+    },
+    "anchorFeatureEnabled": true
   },
   "variant": {
-    "url": "Sample url",
+    "url": "https://via.placeholder.com/300x200",
     "cssClasses": [],
     "iconLeft": "Sample iconLeft",
     "iconRight": "Sample iconRight",
     "tap": "null",
     "template": "alternative",
     "id": "Sample id",
-    "class": "button--variant"
+    "class": "button--variant",
+    "shouldDisplayAnchorTag": true,
+    "anchorPath": "https://example.com/sample",
+    "processingAction": true,
+    "domHelper": {
+      "leanDom": false
+    },
+    "anchorFeatureEnabled": true
   }
 }

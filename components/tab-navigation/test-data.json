@@ -2,10 +2,10 @@
   "default": {
     "selector": {},
     "context": "Sample context",
-    "replaceUrl": "Sample replaceUrl",
+    "replaceUrl": "https://via.placeholder.com/300x200",
     "action": "Sample action",
     "target": "Sample target",
-    "url": "Sample url",
+    "url": "https://via.placeholder.com/300x200",
     "id": [],
     "template": "Sample template",
     "class": "Sample class"
@@ -13,10 +13,10 @@
   "variant": {
     "selector": {},
     "context": "Sample context",
-    "replaceUrl": "Sample replaceUrl",
+    "replaceUrl": "https://via.placeholder.com/300x200",
     "action": "Sample action",
     "target": "Sample target",
-    "url": "Sample url",
+    "url": "https://via.placeholder.com/300x200",
     "id": [],
     "template": "alternative",
     "class": "tab-navigation--variant"

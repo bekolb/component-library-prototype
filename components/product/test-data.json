@@ -3,22 +3,28 @@
     "productId": "Sample productId",
     "localIssueFilter": "Sample localIssueFilter",
     "issue": "Sample issue",
-    "subscription": "Sample subscription",
+    "subscription": true,
     "publicationCompletion": "Sample publicationCompletion",
     "fallback": {},
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "childConfig": {
+      "type": "default"
+    }
   },
   "variant": {
     "productId": "Sample productId",
     "localIssueFilter": "Sample localIssueFilter",
     "issue": "Sample issue",
-    "subscription": "Sample subscription",
+    "subscription": true,
     "publicationCompletion": "Sample publicationCompletion",
     "fallback": {},
     "template": "alternative",
     "id": "Sample id",
-    "class": "product--variant"
+    "class": "product--variant",
+    "childConfig": {
+      "type": "default"
+    }
   }
 }

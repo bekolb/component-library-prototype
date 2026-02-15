@@ -6,7 +6,8 @@
     "label": "Sample label",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "isChecked": "Sample isChecked"
   },
   "variant": {
     "param": "Sample param",
@@ -15,6 +16,7 @@
     "label": "Sample label",
     "template": "alternative",
     "id": "Sample id",
-    "class": "switch--variant"
+    "class": "switch--variant",
+    "isChecked": "Sample isChecked"
   }
 }

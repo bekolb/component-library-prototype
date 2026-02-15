@@ -1,1 +1,3 @@
-@if (elementProcessing()) { <!-- child component placeholder -->
+{{#if elementProcessing}}
+    <div class="storefront-spinner"></div>
+{{/if}}

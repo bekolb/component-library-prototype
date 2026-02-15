@@ -9,7 +9,10 @@
     "height": "Sample height",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "imgSrc": "https://via.placeholder.com/300x200",
+    "alt": "Sample alt",
+    "title": "Sample title"
   },
   "variant": {
     "imageResolutionStrategy": "Sample imageResolutionStrategy",
@@ -21,6 +24,9 @@
     "height": "Sample height",
     "template": "alternative",
     "id": "Sample id",
-    "class": "image--variant"
+    "class": "image--variant",
+    "imgSrc": "https://via.placeholder.com/300x200",
+    "alt": "Sample alt",
+    "title": "Sample title"
   }
 }

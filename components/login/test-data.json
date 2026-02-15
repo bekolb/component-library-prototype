@@ -9,7 +9,18 @@
     "accountLogin": {},
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "config": true,
+    "isRelogin": true,
+    "isOauth": true,
+    "LOGIN_USERNAME_PLACEHOLDER": "Sample LOGIN_USERNAME_PLACEHOLDER",
+    "username": "Sample username",
+    "revealPassword": "Sample revealPassword",
+    "LOGIN_PASSWORD_PLACEHOLDER": "Sample LOGIN_PASSWORD_PLACEHOLDER",
+    "loading": true,
+    "domHelper": {
+      "leanDom": false
+    }
   },
   "variant": {
     "registerButton": false,
@@ -21,6 +32,17 @@
     "accountLogin": {},
     "template": "alternative",
     "id": "Sample id",
-    "class": "login--variant"
+    "class": "login--variant",
+    "config": true,
+    "isRelogin": true,
+    "isOauth": true,
+    "LOGIN_USERNAME_PLACEHOLDER": "Sample LOGIN_USERNAME_PLACEHOLDER",
+    "username": "Sample username",
+    "revealPassword": "Sample revealPassword",
+    "LOGIN_PASSWORD_PLACEHOLDER": "Sample LOGIN_PASSWORD_PLACEHOLDER",
+    "loading": true,
+    "domHelper": {
+      "leanDom": false
+    }
   }
 }

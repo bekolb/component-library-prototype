@@ -4,7 +4,7 @@
     "widgetId": "demo",
     "params": {},
     "bidirectionalRouter": false,
-    "template": "Sample template",
+    "template": "default",
     "id": "Sample id",
     "class": "Sample class"
   },

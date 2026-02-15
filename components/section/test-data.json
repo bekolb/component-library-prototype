@@ -4,13 +4,15 @@
     "tap": "Sample tap",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "children": true
   },
   "variant": {
     "tag": "Sample tag",
     "tap": "Sample tap",
     "template": "alternative",
     "id": "Sample id",
-    "class": "section--variant"
+    "class": "section--variant",
+    "children": true
   }
 }

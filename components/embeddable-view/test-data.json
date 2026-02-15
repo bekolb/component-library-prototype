@@ -4,13 +4,29 @@
     "embeddedParams": false,
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "visibleStickyChildren": [
+      "Item 1",
+      "Item 2"
+    ],
+    "enabledChildIndices": [
+      "Item 1",
+      "Item 2"
+    ]
   },
   "variant": {
     "name": "Sample name",
     "embeddedParams": false,
     "template": "alternative",
     "id": "Sample id",
-    "class": "embeddable-view--variant"
+    "class": "embeddable-view--variant",
+    "visibleStickyChildren": [
+      "Item 1",
+      "Item 2"
+    ],
+    "enabledChildIndices": [
+      "Item 1",
+      "Item 2"
+    ]
   }
 }

@@ -7,7 +7,17 @@
     "pageLabelMessage": "BOOKMARK_PAGE_LABEL_MESSAGE",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "bookmark": {
+      "thumbnailURL": "https://via.placeholder.com/150x100",
+      "title": "Sample Bookmark",
+      "pageLabel": "1"
+    },
+    "domHelper": {
+      "leanDom": false
+    },
+    "bookmarkTitle": true,
+    "pageLabel": true
   },
   "variant": {
     "openContent": {},
@@ -17,6 +27,16 @@
     "pageLabelMessage": "BOOKMARK_PAGE_LABEL_MESSAGE",
     "template": "alternative",
     "id": "Sample id",
-    "class": "bookmark--variant"
+    "class": "bookmark--variant",
+    "bookmark": {
+      "thumbnailURL": "https://via.placeholder.com/150x100",
+      "title": "Sample Bookmark",
+      "pageLabel": "1"
+    },
+    "domHelper": {
+      "leanDom": false
+    },
+    "bookmarkTitle": true,
+    "pageLabel": true
   }
 }

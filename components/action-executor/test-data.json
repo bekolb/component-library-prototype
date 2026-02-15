@@ -6,7 +6,11 @@
     "action": "null",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "state": "Sample state",
+    "domHelper": {
+      "leanDom": false
+    }
   },
   "variant": {
     "message": "Sample message",
@@ -15,6 +19,10 @@
     "action": "null",
     "template": "alternative",
     "id": "Sample id",
-    "class": "action-executor--variant"
+    "class": "action-executor--variant",
+    "state": "Sample state",
+    "domHelper": {
+      "leanDom": false
+    }
   }
 }

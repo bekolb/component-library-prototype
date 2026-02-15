@@ -7,7 +7,15 @@
     "paramScope": "Sample paramScope",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "entries": [
+      "Item 1",
+      "Item 2"
+    ],
+    "selection": true,
+    "config": true,
+    "listboxId": "Sample listboxId",
+    "entry": "Sample entry"
   },
   "variant": {
     "name": "Sample name",
@@ -17,6 +25,14 @@
     "paramScope": "Sample paramScope",
     "template": "alternative",
     "id": "Sample id",
-    "class": "dropdown--variant"
+    "class": "dropdown--variant",
+    "entries": [
+      "Item 1",
+      "Item 2"
+    ],
+    "selection": true,
+    "config": true,
+    "listboxId": "Sample listboxId",
+    "entry": "Sample entry"
   }
 }

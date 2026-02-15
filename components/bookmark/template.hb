@@ -1,9 +1,36 @@
-<div class="bookmark{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if deleteConfirm}}
-    <div class="bookmark__deleteConfirm">deleteConfirm</div>
-  {{/if}}
-  {{#if bookmarkTitleMessage}}<div class="bookmark__bookmarkTitleMessage">{{bookmarkTitleMessage}}</div>{{/if}}
-  {{#if creationDateMessage}}<div class="bookmark__creationDateMessage">{{creationDateMessage}}</div>{{/if}}
-  {{#if pageLabelMessage}}<div class="bookmark__pageLabelMessage">{{pageLabelMessage}}</div>{{/if}}
-  {{#if template}}<div class="bookmark__template" data-template="{{template}}"></div>{{/if}}
-</div>
+{{#if bookmark}}
+    <div
+        class="bookmark-image"
+    >
+        {{#if domHelper.leanDom}}
+            <div
+                class="pxp-image"
+                src="{{bookmark.thumbnailURL}}"
+            ></div>
+        {{else}}
+            <div class="storefront-image"
+                src="{{bookmark.thumbnailURL}}"
+            ></div>
+        {{/if}}
+    </div>
+    <div class="bookmark-data">
+        {{#if bookmarkTitle}}
+            <h3
+                class="bookmark-title"
+            ></h3>
+        {{/if}}
+        <div
+            class="bookmark-creation-date"
+        ></div>
+        {{#if pageLabel}}
+            <div
+                class="bookmark-page-label"
+            ></div>
+        {{/if}}
+        <div class="bookmark-actions">
+            <i
+                class="icon icon-bookmark-active"
+            ></i>
+        </div>
+    </div>
+{{/if}}

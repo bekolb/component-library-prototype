@@ -4,13 +4,25 @@
     "currentIssue": "Sample currentIssue",
     "tapIssue": "Sample tapIssue",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "category": {
+      "name": "Sample Category",
+      "image": "https://via.placeholder.com/200x200"
+    },
+    "config": true,
+    "property": "Sample property"
   },
   "variant": {
     "template": "alternative",
     "currentIssue": "Sample currentIssue",
     "tapIssue": "Sample tapIssue",
     "id": "Sample id",
-    "class": "category--variant"
+    "class": "category--variant",
+    "category": {
+      "name": "Sample Category",
+      "image": "https://via.placeholder.com/200x200"
+    },
+    "config": true,
+    "property": "Sample property"
   }
 }

@@ -15,7 +15,22 @@
     "purchase": "Sample purchase",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "config": true,
+    "displayedIssues": [
+      "Item 1",
+      "Item 2"
+    ],
+    "domHelper": {
+      "leanDom": false
+    },
+    "issue": {
+      "title": "Sample Issue",
+      "description": "Sample description",
+      "coverUrl": "https://via.placeholder.com/300x400"
+    },
+    "purchaseLoading": "Sample purchaseLoading",
+    "error": true
   },
   "variant": {
     "publicationId": "null",
@@ -33,6 +48,21 @@
     "purchase": "Sample purchase",
     "template": "alternative",
     "id": "Sample id",
-    "class": "publication-completion--variant"
+    "class": "publication-completion--variant",
+    "config": true,
+    "displayedIssues": [
+      "Item 1",
+      "Item 2"
+    ],
+    "domHelper": {
+      "leanDom": false
+    },
+    "issue": {
+      "title": "Sample Issue",
+      "description": "Sample description",
+      "coverUrl": "https://via.placeholder.com/300x400"
+    },
+    "purchaseLoading": "Sample purchaseLoading",
+    "error": true
   }
 }

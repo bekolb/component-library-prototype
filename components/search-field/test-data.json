@@ -1,7 +1,7 @@
 {
   "default": {
     "param": "phrase",
-    "path": "Sample path",
+    "path": "https://via.placeholder.com/300x200",
     "label": "Sample label",
     "params": "Sample params",
     "publicationType": "Sample publicationType",
@@ -9,11 +9,20 @@
     "placeholder": "Sample placeholder",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "config": {
+      "type": "default",
+      "template": "default",
+      "buttonClass": "",
+      "groupTemplate": "default"
+    },
+    "getPlaceholder": "Sample getPlaceholder",
+    "getSuggestions": true,
+    "suggestion": "Sample suggestion"
   },
   "variant": {
     "param": "phrase",
-    "path": "Sample path",
+    "path": "https://via.placeholder.com/300x200",
     "label": "Sample label",
     "params": "Sample params",
     "publicationType": "Sample publicationType",
@@ -21,6 +30,15 @@
     "placeholder": "Sample placeholder",
     "template": "alternative",
     "id": "Sample id",
-    "class": "search-field--variant"
+    "class": "search-field--variant",
+    "config": {
+      "type": "default",
+      "template": "default",
+      "buttonClass": "",
+      "groupTemplate": "default"
+    },
+    "getPlaceholder": "Sample getPlaceholder",
+    "getSuggestions": true,
+    "suggestion": "Sample suggestion"
   }
 }

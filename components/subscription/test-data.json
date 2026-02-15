@@ -18,7 +18,20 @@
     "descriptionMessage": "SUBSCRIPTION_DESCRIPTION",
     "customMessages": {},
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "subscription": true,
+    "config": {
+      "type": "issues"
+    },
+    "displayedIssues": [
+      {
+        "title": "Issue 1",
+        "description": "Sample issue"
+      }
+    ],
+    "domHelper": {
+      "leanDom": false
+    }
   },
   "variant": {
     "fallback": "Sample fallback",
@@ -39,6 +52,18 @@
     "descriptionMessage": "SUBSCRIPTION_DESCRIPTION",
     "customMessages": {},
     "id": "Sample id",
-    "class": "subscription--variant"
+    "class": "subscription--variant",
+    "subscription": true,
+    "config": {
+      "type": "issues"
+    },
+    "displayedIssues": [
+      {
+        "title": "Issue 1"
+      }
+    ],
+    "domHelper": {
+      "leanDom": true
+    }
   }
 }

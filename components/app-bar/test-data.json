@@ -8,7 +8,18 @@
     "rightButton": "Sample rightButton",
     "tap": "Sample tap",
     "template": "Sample template",
-    "class": "Sample class"
+    "class": "Sample class",
+    "computedConfig": {
+      "type": "default"
+    },
+    "showBackButton": true,
+    "navigationAllowed": true,
+    "anchorFeatureEnabled": true,
+    "anchorPath": "https://example.com/sample",
+    "computedContent": true,
+    "domHelper": {
+      "leanDom": false
+    }
   },
   "variant": {
     "id": "null",
@@ -19,6 +30,17 @@
     "rightButton": "Sample rightButton",
     "tap": "Sample tap",
     "template": "alternative",
-    "class": "app-bar--variant"
+    "class": "app-bar--variant",
+    "computedConfig": {
+      "type": "default"
+    },
+    "showBackButton": true,
+    "navigationAllowed": true,
+    "anchorFeatureEnabled": true,
+    "anchorPath": "https://example.com/sample",
+    "computedContent": true,
+    "domHelper": {
+      "leanDom": false
+    }
   }
 }

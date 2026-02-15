@@ -2,11 +2,13 @@
   "default": {
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "config": true
   },
   "variant": {
     "template": "alternative",
     "id": "Sample id",
-    "class": "collection--variant"
+    "class": "collection--variant",
+    "config": true
   }
 }

@@ -1,20 +1,71 @@
-<div class="toolbar{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if bookmark}}
-    {{#each bookmark}}
-      <div class="toolbar__item">{{{this}}}</div>
-    {{/each}}
-  {{/if}}
-  {{#if deleteConfirm}}
-    <div class="toolbar__deleteConfirm">deleteConfirm</div>
-  {{/if}}
-  {{#if actions}}
-    {{#each actions}}
-      <div class="toolbar__item">{{{this}}}</div>
-    {{/each}}
-  {{/if}}
-  {{#if type}}<div class="toolbar__type">{{type}}</div>{{/if}}
-  {{#if iconUrl}}<div class="toolbar__iconUrl">{{iconUrl}}</div>{{/if}}
-  {{#if activeIconUrl}}<div class="toolbar__activeIconUrl">{{activeIconUrl}}</div>{{/if}}
-  {{#if href}}<div class="toolbar__href">{{href}}</div>{{/if}}
-  {{#if template}}<div class="toolbar__template" data-template="{{template}}"></div>{{/if}}
-</div>
+{{#if baseConfig}}
+    <div class="mat-toolbar">
+        <!-- for loop --> (action of actions | impureFilter: notNullfilter; track trackToolbarAction($index, action)) {
+            <div
+            >
+                {{#if true}}
+                    <a
+                    >
+                        <div
+                        >
+                            {{#if action.content}}
+                                <span></span>
+                            {{/if}}
+                            {{#if action.activeIconUrl}}
+                                <img
+                                    src="{{action}}"
+                                    alt="download-icon"
+                                />
+                            {{/if}}
+                        </div>
+                    </a>
+                    <div class="mat-menu">
+                        <a
+                            href="{{action.href}}"
+                        >
+                            <div>
+                                {{#if action.content}}
+                                    <span></span>
+                                {{/if}}
+                            </div>
+                        </a>
+                        <!-- for loop --> (link of downloadService.getSingleDownloadLink(); track $index) {
+                            <a
+                                href="{{link}}"
+                            >
+                                <div>
+                                    <span></span>
+                                </div>
+                            </a>
+                    </div>
+                {{else}}
+                    <a href="{{action.href}}">
+                        <div
+                        >
+                            {{#if action.content}}
+                                <span></span>
+                            {{/if}}
+                            {{#if action.activeIconUrl}}
+                                <img
+                                    src="{{action}}"
+                                    alt="toolbar-action-icon"
+                                />
+                            {{/if}}
+                        </div>
+                    </a>
+                {{/if}}
+            </div>
+    </div>
+{{/if}}
+
+{{#if domHelper.leanDom}}
+    {{#if tocOpened}}
+        <div
+            class="pxp-toc"
+        ></div>
+    {{/if}}
+{{else}}
+    {{#if tocOpened}}
+        <div class="storefront-toc"></div>
+    {{/if}}
+{{/if}}

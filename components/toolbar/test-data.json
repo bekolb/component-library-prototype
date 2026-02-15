@@ -4,23 +4,41 @@
     "deleteConfirm": false,
     "actions": [],
     "type": "Sample type",
-    "iconUrl": "Sample iconUrl",
-    "activeIconUrl": "Sample activeIconUrl",
-    "href": "Sample href",
+    "iconUrl": "https://via.placeholder.com/300x200",
+    "activeIconUrl": "https://via.placeholder.com/300x200",
+    "href": "https://via.placeholder.com/300x200",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "baseConfig": {
+      "type": "default"
+    },
+    "action": "Sample action",
+    "link": "Sample link",
+    "domHelper": {
+      "leanDom": false
+    },
+    "tocOpened": true
   },
   "variant": {
     "bookmark": [],
     "deleteConfirm": false,
     "actions": [],
     "type": "Sample type",
-    "iconUrl": "Sample iconUrl",
-    "activeIconUrl": "Sample activeIconUrl",
-    "href": "Sample href",
+    "iconUrl": "https://via.placeholder.com/300x200",
+    "activeIconUrl": "https://via.placeholder.com/300x200",
+    "href": "https://via.placeholder.com/300x200",
     "template": "alternative",
     "id": "Sample id",
-    "class": "toolbar--variant"
+    "class": "toolbar--variant",
+    "baseConfig": {
+      "type": "default"
+    },
+    "action": "Sample action",
+    "link": "Sample link",
+    "domHelper": {
+      "leanDom": false
+    },
+    "tocOpened": true
   }
 }

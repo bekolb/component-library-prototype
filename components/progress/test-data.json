@@ -3,12 +3,20 @@
     "selector": {},
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "showBorder": true,
+    "domHelper": {
+      "leanDom": false
+    }
   },
   "variant": {
     "selector": {},
     "template": "alternative",
     "id": "Sample id",
-    "class": "progress--variant"
+    "class": "progress--variant",
+    "showBorder": true,
+    "domHelper": {
+      "leanDom": false
+    }
   }
 }

@@ -1,13 +1,86 @@
-<div class="login{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
-  {{#if registerButton}}
-    <div class="login__registerButton">registerButton</div>
-  {{/if}}
-  {{#if logoutButton}}<div class="login__logoutButton">{{logoutButton}}</div>{{/if}}
-  {{#if onSuccess}}<div class="login__onSuccess">{{onSuccess}}</div>{{/if}}
-  {{#if onLogout}}<div class="login__onLogout">{{onLogout}}</div>{{/if}}
-  {{#if password}}
-    <div class="login__password">password</div>
-  {{/if}}
-  {{#if userInputType}}<div class="login__userInputType">{{userInputType}}</div>{{/if}}
-  {{#if template}}<div class="login__template" data-template="{{template}}"></div>{{/if}}
-</div>
+{{#if config}}
+    <h1 storefrontTranslate="LOGIN_TITLE"></h1>
+    {{#if isRelogin}}
+        <p storefrontTranslate="LOGIN_TEASER"></p>
+    {{else}}
+        <p storefrontTranslate="LOGIN_TEASER_RELOGIN"></p>
+    {{/if}}
+
+    <form>
+        {{#if isOauth}}
+            <div class="input">
+                <input
+                    name="username"
+                    placeholder="{{LOGIN_USERNAME_PLACEHOLDER}}"
+                    type="{{config.userInputType}}"
+                />
+                {{#if username.length}}
+                    <i
+                        class="icon icon-delete"
+                        aria-label="delete"
+                    ></i>
+                {{/if}}
+            </div>
+            {{#if config.password}}
+                <div class="input">
+                    <input
+                        type="{{revealPassword}}"
+                        name="password"
+                        placeholder="{{LOGIN_PASSWORD_PLACEHOLDER}}"
+                    />
+                    {{#if password.length}}
+                        <i
+                            class="icon icon-eye"
+                        ></i>
+                    {{/if}}
+                </div>
+            {{/if}}
+        {{/if}}
+
+        <p storefrontTranslate="LOGIN_HELP"></p>
+        <div class="login-actions">
+            {{#if config.registerButton}}
+                <button
+                    class="login-register"
+                >
+                    <span></span>
+                </button>
+            {{/if}}
+        </div>
+    </form>
+    <button
+        class="login-submit"
+        disabled=""
+    >
+        <span storefrontTranslate="LOGIN_SUBMIT_BUTTON"></span>
+        {{#if loading}}
+            {{#if domHelper.leanDom}}
+                <div class="pxp-spinner button-spinner"></div>
+            {{else}}
+                <div class="storefront-spinner" class="button-spinner"></div>
+            {{/if}}
+        {{/if}}
+    </button>
+{{else if config}}
+    <h1 storefrontTranslate="LOGIN_LOGOUT_TITLE"></h1>
+    <p storefrontTranslate="LOGIN_LOGOUT_TEASER"></p>
+    <form>
+        <p storefrontTranslate="LOGIN_LOGOUT_HELP"></p>
+        <div class="login-actions">
+            {{#if config.logoutButton}}
+                <button
+                    class="login-logout"
+                >
+                    <span></span>
+                    {{#if loading}}
+                        {{#if domHelper.leanDom}}
+                            <div class="pxp-spinner button-spinner"></div>
+                        {{else}}
+                            <div class="storefront-spinner" class="button-spinner"></div>
+                        {{/if}}
+                    {{/if}}
+                </button>
+            {{/if}}
+        </div>
+    </form>
+{{/if}}

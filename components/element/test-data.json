@@ -8,7 +8,8 @@
     "width": "Sample width",
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "elementProcessing": true
   },
   "variant": {
     "selector": {},
@@ -19,6 +20,7 @@
     "width": "Sample width",
     "template": "alternative",
     "id": "Sample id",
-    "class": "element--variant"
+    "class": "element--variant",
+    "elementProcessing": true
   }
 }

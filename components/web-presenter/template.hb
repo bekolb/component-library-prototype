@@ -1,1 +1,3 @@
-<div class="webPresenter" #webPresenter></div>
+<div
+    class="webPresenter"
+></div>

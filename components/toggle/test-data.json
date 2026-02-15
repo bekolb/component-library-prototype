@@ -2,11 +2,19 @@
   "default": {
     "template": "Sample template",
     "id": "Sample id",
-    "class": "Sample class"
+    "class": "Sample class",
+    "entries": [
+      "Item 1",
+      "Item 2"
+    ]
   },
   "variant": {
     "template": "alternative",
     "id": "Sample id",
-    "class": "toggle--variant"
+    "class": "toggle--variant",
+    "entries": [
+      "Item 1",
+      "Item 2"
+    ]
   }
 }
