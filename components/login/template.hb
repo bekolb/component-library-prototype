@@ -1,3 +1,13 @@
-{{#if config && !loggedIn}} <h1 storefrontTranslate="LOGIN_TITLE"></h1> {{#if !isRelogin}} <p storefrontTranslate="LOGIN_TEASER"></p> {{else}} <p storefrontTranslate="LOGIN_TEASER_RELOGIN"></p> } <form> {{#if !isOauth}} <div class="input"> <input name="username" /> {{#if username?.length}} <i class="icon icon-delete" aria-label="delete" tabindex="0" (keydown.enter)="$event.preventDefault(); username = ''" (keydown.space)="$event.preventDefault(); username = ''"></i> } </div> {{#if config?.password}} <div class="input"> <input name="password" /> {{#if password?.length}} <i class="icon icon-eye" [class.active]="revealPassword" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickReveal($event)" (keydown.space)="$event.preventDefault(); onClickReveal($event)"></i> } </div> } } <p storefrontTranslate="LOGIN_HELP"></p> <div class="login-actions"> {{#if config?.registerButton}} <button class="login-register"> <span></span> </button> } </div> </form> <button class="login-submit"> <span storefrontTranslate="LOGIN_SUBMIT_BUTTON"></span> {{#if loading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button>
-{{else if config && loggedIn}} <h1 storefrontTranslate="LOGIN_LOGOUT_TITLE"></h1> <p storefrontTranslate="LOGIN_LOGOUT_TEASER"></p> <form> <p storefrontTranslate="LOGIN_LOGOUT_HELP"></p> <div class="login-actions"> {{#if config?.logoutButton}} <button class="login-logout"> <span></span> {{#if loading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } </div> </form>
-}
+<div class="login{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if registerButton}}
+    <div class="login__registerButton">registerButton</div>
+  {{/if}}
+  {{#if logoutButton}}<div class="login__logoutButton">{{logoutButton}}</div>{{/if}}
+  {{#if onSuccess}}<div class="login__onSuccess">{{onSuccess}}</div>{{/if}}
+  {{#if onLogout}}<div class="login__onLogout">{{onLogout}}</div>{{/if}}
+  {{#if password}}
+    <div class="login__password">password</div>
+  {{/if}}
+  {{#if userInputType}}<div class="login__userInputType">{{userInputType}}</div>{{/if}}
+  {{#if template}}<div class="login__template" data-template="{{template}}"></div>{{/if}}
+</div>

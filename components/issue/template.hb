@@ -1,3 +1,75 @@
-{{#if issue && config && !dataSourceError}} @if (issuePath()) { {{#if !config.hideComponents || !config.hideComponents.cover}} <a class="issue-image" [attr.aria-label]="issue?.name"> </a> } {{#if !config.hideComponents || !config.hideComponents.allData}} <a class="issue-data" [class.expanded]="descriptionExpanded"> </a> } {{else}} {{#if !config.hideComponents || !config.hideComponents.cover}} <div class="issue-image" (keydown.enter)="hasTapCoverAction() ? onClickCover($event) : null" (keydown.space)="hasTapCoverAction() ? onClickCover($event) : null"> </div> } {{#if !config.hideComponents || !config.hideComponents.allData}} <div class="issue-data" [class.expanded]="descriptionExpanded" (keydown.enter)="hasTapIssueAction() ? onClickIssue($event) : null" (keydown.space)="hasTapIssueAction() ? onClickIssue($event) : null"> </div> } }
-{{else}} <div class="issue-image"> <!-- child component placeholder --> </div> <div class="issue-data"> <!-- eslint-disable-next-line @angular-eslint/template/elements-content --> <h3 class="issue-title"></h3> <div class="issue-description"></div> </div> {{#if dataSourceError}} <div class="issue-error"> <span storefrontTranslate="ISSUE_ERROR"></span> <button class="action-button" storefrontTranslate="ISSUE_ERROR_BUTTON" mat-ripple></button> </div> }
-} {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } {{#if coverLoading}} <!-- child component placeholder --> } @if (showUpdateBehavior()) { <div class="issue-update-badge"> <span storefrontTranslate="ISSUE_UPDATE_BADGE_MESSAGE"></span> </div> } @if (showProgress()) { <!-- child component placeholder --> } {{#if !config.hideComponents || !config.hideComponents.publication}} <h3 class="issue-publication-title"> <span></span> </h3> } {{#if !config.hideComponents || !config.hideComponents.title}} <h3 class="issue-title" [attr.aria-label]="issue?.name"> <span></span> </h3> } @if (showCheck()) { <i class="icon icon-check-bg"></i> } @if (issue.publicationDate && (!config.hideComponents || !config.hideComponents.publicationDate)) { <div class="issue-pub-date"> {{ issue.publicationDate | storefrontDate }} </div> } @if (issue.description && (!config.hideComponents || !config.hideComponents.description)) { <div class="issue-description" storefrontCheckOverflowTarget="self"></div> <span class="issue-description-expand-toggle" tabindex="0" (keydown.enter)="descriptionExpanded = !descriptionExpanded" (keydown.space)="descriptionExpanded = !descriptionExpanded"> <span></span> <i class="icon icon-arrow-down"></i> </span> } {{#if !config.hideComponents || !config.hideComponents.properties}} <div class="issue-properties"> @for (property of visibleProperties; track trackByProperty($index, property)) { <div class="issue-property issue-property-{{ property.key }} issue-property-{{ property.key }}-{{ property.value }}"> <span>{{ property.value }}</span> <i class="icon icon-{{ property.key }} icon-{{ property.value }} icon-{{ property.key }}-{{ property.value }}"></i> </div> } </div> } @if ( (!config.displayCategories || config.displayCategories.mode !== 'NOTHING') && (!config.hideComponents || !config.hideComponents.categories) ) { <div class="issue-categories"> @for (category of displayedCategories || []; track trackByCategory($index, category)) { <div class="issue-category issue-category-{{ category.id }}" purpleColorize="accent" purpleColorizeProps="background-color"> <span>{{ category['name'] || category.id }}</span> <i class="icon icon-{{ category.id }}"></i> </div> } </div> } {{#if !config.hideComponents || !config.hideComponents.tags}} <div class="issue-tags"> @for (tag of tags; track trackByTag($index, tag)) { <div class="issue-tag issue-tag-{{ tag }}"> <span>{{ tag }}</span> <i class="icon icon-{{ tag }}"></i> </div> } </div> } @for (message of customMessages; track trackByMessage($index, message)) { <div class="issue-custom-message {{ message.class || '' }}"></div> } <div class="issue-actions"> </div> {{#if installState}} <div class="issue-state"> @if (showProgress(true)) { <!-- child component placeholder --> } {{#if !locked && installState.installState !== 'COMPLETE' && !installState.downloading && !downloadLoading}} <button class="icon icon-download-circle" aria-label="download" mat-ripple></button> } @if (showDelete() || showCancel()) { <button class="icon icon-delete" aria-label="delete" mat-ripple></button> } {{#if downloadLoading}} <!-- child component placeholder --> } </div> } {{#if config.sharing}} <button class="icon icon-share" mat-ripple aria-label="share"></button> } {{#if config.bookmark}} <button class="icon {{ bookmark ? 'icon-bookmark-active' : 'icon-bookmark' }}" mat-ripple [attr.aria-label]="'Bookmark: ' + issue.name"></button> } {{#if installState}} {{#if !locked}} <button class="button-read action-button" mat-ripple> <span storefrontTranslate="ISSUE_ACTION_READ"></span> {{#if openLoading}} <!-- child component placeholder --> } </button> } @if (locked && hasPreview()) { <button class="button-preview action-button" mat-ripple> <span storefrontTranslate="ISSUE_ACTION_PREVIEW"></span> {{#if previewLoading}} <!-- child component placeholder --> } </button> } {{#if downloadOptions && !locked}} {{#if downloadOptions.buttonType === 'MULTI'}} {{#if installState.downloading}} @if (showCancel()) { <button class="button-cancel action-button" mat-ripple> <span storefrontTranslate="ISSUE_ACTION_CANCEL"></span> {{#if deleteLoading}} <!-- child component placeholder --> } </button> } } {{#if !installState.downloading && installState.installState !== 'COMPLETE' && !deleteLoading}} <button class="button-download action-button" mat-ripple> <span storefrontTranslate="ISSUE_ACTION_DOWNLOAD"></span> {{#if downloadLoading}} <!-- child component placeholder --> } </button> } @if (showDelete()) { <button class="button-delete action-button" mat-ripple> <span storefrontTranslate="ISSUE_ACTION_DELETE"></span> {{#if deleteLoading}} <!-- child component placeholder --> } </button> } {{else if downloadOptions.buttonType === 'SINGLE'}} {{#if installState}} <button class="button-state action-button {{ installState.downloading ? 'button-state-downloading' : '' }} {{ 'button-state-' + installState.installState }} {{ deleteLoading || downloadLoading ? 'button-state-loading' : '' }}" mat-ripple> <span></span> {{#if deleteLoading || downloadLoading}} <!-- child component placeholder --> } @if (showProgress(true)) { <!-- child component placeholder --> <p class="progress-percentage">{{ installState.progress }}%</p> } </button> } } } } {{#if purchaseOptions && locked}} {{#if purchaseOptions.purchase}} <button class="button-purchase action-button" mat-ripple> {{#if !visible || priceLoading}} <span storefrontTranslate="ISSUE_ACTION_PURCHASE_LOADING"></span> {{else if visible && !priceLoading && !price}} <span storefrontTranslate="ISSUE_ACTION_PURCHASE_UNAVAILABLE"></span> {{else if price}} <span storefrontTranslate="ISSUE_ACTION_PURCHASE"></span> } {{#if purchaseLoading}} <!-- child component placeholder --> } </button> } {{#if purchaseOptions.subscribe}} <button class="button-subscribe action-button" mat-ripple storefrontTranslate="ISSUE_ACTION_SUBSCRIBE"></button> } {{#if !loggedIn && purchaseOptions.login}} <button class="button-login action-button" mat-ripple storefrontTranslate="ISSUE_ACTION_LOGIN"></button> } {{#if purchaseOptions.coupon}} <button class="button-coupon action-button" mat-ripple storefrontTranslate="ISSUE_ACTION_COUPON"></button> } } @for (button of customButtons; track trackByButton($index, button)) { {{#if domHelper.leanDom}} <div class="pxp-button button-custom"></div> {{else}} <!-- child component placeholder --> } }
+<div class="issue{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if template}}
+    {{#each template}}
+      <div class="issue__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if purchaseOptions}}<div class="issue__purchaseOptions">{{purchaseOptions}}</div>{{/if}}
+  {{#if downloadOptions}}<div class="issue__downloadOptions">{{downloadOptions}}</div>{{/if}}
+  {{#if bookmark}}
+    <div class="issue__bookmark">bookmark</div>
+  {{/if}}
+  {{#if deleteConfirm}}
+    <div class="issue__deleteConfirm">deleteConfirm</div>
+  {{/if}}
+  {{#if lcpPrioritized}}
+    <div class="issue__lcpPrioritized">lcpPrioritized</div>
+  {{/if}}
+  {{#if hideComponents}}
+    <div class="issue__hideComponents">hideComponents</div>
+  {{/if}}
+  {{#if allData}}
+    <div class="issue__allData">allData</div>
+  {{/if}}
+  {{#if publication}}
+    <div class="issue__publication">publication</div>
+  {{/if}}
+  {{#if title}}
+    <div class="issue__title">title</div>
+  {{/if}}
+  {{#if publicationDate}}
+    <div class="issue__publicationDate">publicationDate</div>
+  {{/if}}
+  {{#if description}}
+    <div class="issue__description">description</div>
+  {{/if}}
+  {{#if categories}}
+    <div class="issue__categories">categories</div>
+  {{/if}}
+  {{#if tags}}
+    <div class="issue__tags">tags</div>
+  {{/if}}
+  {{#if properties}}
+    <div class="issue__properties">properties</div>
+  {{/if}}
+  {{#if sharing}}
+    <div class="issue__sharing">sharing</div>
+  {{/if}}
+  {{#if issueContextKey}}<div class="issue__issueContextKey">{{issueContextKey}}</div>{{/if}}
+  {{#if tapCover}}<div class="issue__tapCover">{{tapCover}}</div>{{/if}}
+  {{#if tapIssue}}<div class="issue__tapIssue">{{tapIssue}}</div>{{/if}}
+  {{#if coverHeight}}<div class="issue__coverHeight">{{coverHeight}}</div>{{/if}}
+  {{#if titleMessage}}<div class="issue__titleMessage">{{titleMessage}}</div>{{/if}}
+  {{#if descriptionMessage}}<div class="issue__descriptionMessage">{{descriptionMessage}}</div>{{/if}}
+  {{#if publicationTitleMessage}}<div class="issue__publicationTitleMessage">{{publicationTitleMessage}}</div>{{/if}}
+  {{#if customButtons}}
+    {{#each customButtons}}
+      <div class="issue__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if renderProperties}}
+    {{#each renderProperties}}
+      <div class="issue__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if trackVisible}}
+    <div class="issue__trackVisible">trackVisible</div>
+  {{/if}}
+  {{#if trackDelay}}<div class="issue__trackDelay">{{trackDelay}}</div>{{/if}}
+  {{#if showErrorDialog}}<div class="issue__showErrorDialog">{{showErrorDialog}}</div>{{/if}}
+  {{#if buttonType}}<div class="issue__buttonType">{{buttonType}}</div>{{/if}}
+  {{#if progressType}}<div class="issue__progressType">{{progressType}}</div>{{/if}}
+  {{#if statusIndicator}}
+    <div class="issue__statusIndicator">statusIndicator</div>
+  {{/if}}
+</div>

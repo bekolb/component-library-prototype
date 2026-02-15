@@ -1,2 +1,3 @@
-@switch (type()) { @case ('RADIAL') { <div class="background-circle"></div> <div class="loader" [style.-webkit-clip-path]="getClipPath()" [style.clipPath]="getClipPath()"> <div class="circle"></div> </div> @if (showBorder()) { <div class="border-circle"></div> } } @case ('BAR') { <div class="bar"> <div class="bar-indicator" [style.width.%]="progress()"></div> <div class="bar-message"></div> </div> } @case ('NUMERIC') { {{#if domHelper.leanDom}} <div class="pxp-spinner progress-spinner" type="segments"></div> {{else}} <!-- child component placeholder --> } @if (showBorder()) { <div class="border-circle"></div> } <div class="bar-progress">{{ progress() }}%</div> <i class="icon icon-delete"></i> }
-}
+<div class="progress{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if template}}<div class="progress__template" data-template="{{template}}"></div>{{/if}}
+</div>

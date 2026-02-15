@@ -1,4 +1,20 @@
-{{#if baseConfig && actions}} <mat-toolbar> @for (action of actions | impureFilter: notNullfilter; track trackToolbarAction($index, action)) { <div #toolbarButton tabindex="0" (keydown.enter)="$event.preventDefault(); onClick(action)" (keydown.space)="$event.preventDefault(); onClick(action)"> {{#if action.type === 'pdf_dropdown'}} <a mat-button> <div> {{#if action?.content}} <span></span> } {{#if action?.activeIconUrl}} <img alt="download-icon" /> } </div> </a> <mat-menu #menu="matMenu"> <a mat-menu-item> <div> {{#if action?.content}} <span></span> } </div> </a> @for (link of downloadService.getSingleDownloadLink(); track $index) { <a mat-menu-item> <div> <span></span> </div> </a> } </mat-menu> {{else}} <a> <div> {{#if action?.content}} <span></span> } {{#if action?.activeIconUrl}} <img alt="toolbar-action-icon" /> } </div> </a> } </div> } </mat-toolbar>
-} {{#if domHelper.leanDom}} {{#if tocOpened}} <div class="pxp-toc"></div> }
-{{else}} {{#if tocOpened}} <!-- child component placeholder --> }
-}
+<div class="toolbar{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if bookmark}}
+    {{#each bookmark}}
+      <div class="toolbar__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if deleteConfirm}}
+    <div class="toolbar__deleteConfirm">deleteConfirm</div>
+  {{/if}}
+  {{#if actions}}
+    {{#each actions}}
+      <div class="toolbar__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if type}}<div class="toolbar__type">{{type}}</div>{{/if}}
+  {{#if iconUrl}}<div class="toolbar__iconUrl">{{iconUrl}}</div>{{/if}}
+  {{#if activeIconUrl}}<div class="toolbar__activeIconUrl">{{activeIconUrl}}</div>{{/if}}
+  {{#if href}}<div class="toolbar__href">{{href}}</div>{{/if}}
+  {{#if template}}<div class="toolbar__template" data-template="{{template}}"></div>{{/if}}
+</div>

@@ -1,3 +1,14 @@
-@let adConfig = ad?.providerConfig;
-{{#if adConfig?.type}} @if (isAdServiceType(adConfig.type)) { {{#if adConfig.type === 'GPT'}} <div></div> } <!-- do nothing for isAdServiceType, we use #adContainer to render audienzz & adspirit ads and no other elements even ngSwitchDefault shouldn't be rendered --> {{else}} @switch (adConfig.type) { @case ('HTML') { {{#if safeIframeUrl}} <iframe title="ad"></iframe> } } @case ('TRAFFECTIVE') { {{#if !isDynamicAd}} <div storefrontVisibleOnScroll class="no-display"></div> } } @case ('DIV') { <div></div> } @default { <!-- Handle default case in a single branch to prevent duplicate node claims --> {{#if ad}} <a> @if (getImageSrc(); as regularImage) { {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } } </a> } <a class="ad-sticky" #stickyLink> @if (getImageSrc(true); as stickyImage) { {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } } </a> } } }
-}
+<div class="ad{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if adId}}<div class="ad__adId">{{adId}}</div>{{/if}}
+  {{#if imageHeight}}<div class="ad__imageHeight">{{imageHeight}}</div>{{/if}}
+  {{#if condition}}<div class="ad__condition">{{condition}}</div>{{/if}}
+  {{#if autoResize}}
+    <div class="ad__autoResize">autoResize</div>
+  {{/if}}
+  {{#if targeting}}
+    {{#each targeting}}
+      <div class="ad__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if template}}<div class="ad__template" data-template="{{template}}"></div>{{/if}}
+</div>

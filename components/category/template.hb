@@ -1,2 +1,4 @@
-@switch (template) { @case ('latest') { <h3 class="category-title">{{ category?.name }}</h3> <div class="category-issues"> {{#if config}} @for (issue of getIssues(); track trackByElement($index, issue)) { <!-- child component placeholder --> } } </div> } @default { <!-- child component placeholder --> <h3 class="category-title">{{ category?.name }}</h3> {{#if category}} <div class="category-properties"> @for (property of category.properties | keyvalue; track trackByProperty($index, property)) { <div class="category-property {{ property.key }}"> {{ property.value }} </div> } </div> } }
-}
+<div class="category{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if currentIssue}}<div class="category__currentIssue">{{currentIssue}}</div>{{/if}}
+  {{#if tapIssue}}<div class="category__tapIssue">{{tapIssue}}</div>{{/if}}
+</div>

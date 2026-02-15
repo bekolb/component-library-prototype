@@ -1,3 +1,81 @@
-{{#if content && config && !dataSourceError}} @if (contentPath()) { {{#if !config.hideComponents?.cover}} <a class="content-image" [attr.aria-label]="content?.name"> </a> } {{#if !config.hideComponents?.allData}} {{#if domHelper.leanDom}} {{else}} <a class="content-data" [class.expanded]="descriptionExpanded"> </a> } } {{else}} {{#if !config.hideComponents?.cover}} <div class="content-image" (keydown.enter)="hasTapCoverAction() ? onClickCover($event) : null" (keydown.space)="hasTapCoverAction() ? onClickCover($event) : null" [attr.aria-label]="content?.name"> </div> } {{#if !config.hideComponents?.allData}} {{#if domHelper.leanDom}} {{else}} <div class="content-data" [class.expanded]="descriptionExpanded" [attr.aria-label]="content?.name" (keydown.enter)="hasTapContentAction() ? onClickContent($event) : null" (keydown.space)="hasTapContentAction() ? onClickContent($event) : null"> <!-- we should not need the path for the no anchor template, but angular complains if it is undefined --> </div> } } }
-{{else}} <div class="content-image"> {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } </div> {{#if domHelper.leanDom}} <!-- eslint-disable-next-line @angular-eslint/template/elements-content --> <h3 class="content-title"></h3> <div class="content-description"></div> {{else}} <div class="content-data"> <!-- eslint-disable-next-line @angular-eslint/template/elements-content --> <h3 class="content-title"></h3> <div class="content-description"></div> </div> } {{#if dataSourceError}} <div class="content-error"> <span storefrontTranslate="CONTENT_ERROR"></span> <button class="action-button" storefrontTranslate="CONTENT_ERROR_BUTTON"></button> </div> }
-} {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } {{#if coverLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner"></div> {{else}} <!-- child component placeholder --> } } @if (showUpdateBehavior()) { <div class="content-update-badge"> <span storefrontTranslate="CONTENT_UPDATE_BADGE_MESSAGE"></span> </div> } @if (isDownloadInProgress()) { {{#if domHelper.leanDom}} <div class="pxp-progress"></div> {{else}} <!-- child component placeholder --> } } {{#if !config.hideComponents || !config.hideComponents.publication}} <h3 class="content-publication-title" (keydown.enter)="hasTapCoverAction() ? onClickCover($event) : null" (keydown.space)="hasTapCoverAction() ? onClickCover($event) : null"> <span> </span> </h3> } {{#if !config.hideComponents?.title}} {{#if domHelper.leanDom}} @if (contentPath()) { <a> <h3 class="content-title" [attr.aria-label]="content?.name"></h3> </a> {{else}} <h3 class="content-title" [attr.aria-label]="content?.name" (keydown.enter)="hasTapContentAction() ? onClickContent($event) : null" (keydown.space)="hasTapContentAction() ? onClickContent($event) : null"> <span></span> </h3> } {{else}} <h3 class="content-title" [attr.aria-label]="content?.name" (keydown.enter)="hasTapCoverAction() ? onClickCover($event) : null" (keydown.space)="hasTapCoverAction() ? onClickCover($event) : null"> <span></span> </h3> } } @if (isDownloadFinished()) { <i class="icon icon-check-bg"></i> } @if (content.publicationDate && (!config.hideComponents || !config.hideComponents.publicationDate)) { <div class="content-pub-date"> {{ content.publicationDate | storefrontDate }} </div> } {{#if content.description && !config.hideComponents?.description}} {{#if domHelper.leanDom}} @if (contentPath()) { <a class="content-description" storefrontCheckOverflowTarget="self" [attr.aria-label]="content.name"></a> {{else}} <div [class.expanded]="descriptionExpanded" (keydown.enter)="hasTapContentAction() ? onClickContent($event) : null" (keydown.space)="hasTapContentAction() ? onClickContent($event) : null" class="content-description" storefrontCheckOverflowTarget="self" [attr.aria-label]="content.name"></div> } {{else}} <div class="content-description" storefrontCheckOverflowTarget="self"></div> } <span class="content-description-expand-toggle" [class.expanded]="domHelper.leanDom && descriptionExpanded" tabindex="0" (keydown.enter)="descriptionExpanded = !descriptionExpanded" (keydown.space)="descriptionExpanded = !descriptionExpanded"> <span></span> <i class="icon icon-arrow-down"></i> </span> } {{#if !config.hideComponents || !config.hideComponents.properties}} <div class="content-properties"> @for (property of visibleProperties; track trackByProperty($index, property)) { <div class="content-property content-property-{{ property.key }} content-property-{{ property.key }}-{{ property.value }}"> <span>{{ property.value }}</span> <i class="icon icon-{{ property.key }} icon-{{ property.value }} icon-{{ property.key }}-{{ property.value }}"></i> </div> } </div> } @if ( (!config.displayCategories || config.displayCategories.mode !== 'NOTHING') && (!config.hideComponents || !config.hideComponents.categories) ) { <div class="content-categories"> {{#each items}} <div class="content-category content-category-{{ category.id }}" purpleColorize="accent" purpleColorizeProps="background-color"> <span>{{ getCategoryName(category) }}</span> <i class="icon icon-{{ category.id }}"></i> </div> } </div> } {{#if !config.hideComponents || !config.hideComponents.tags}} <div class="content-tags"> @for (tag of tags; track trackByTag($index, tag)) { <div class="content-tag content-tag-{{ tag }}"> <span>{{ tag }}</span> <i class="icon icon-{{ tag }}"></i> </div> } </div> } @for (message of customMessages; track trackByMessage($index, message)) { <div class="content-custom-message {{ message.class || '' }}"></div> } {{#if domHelper.leanDom}} {{#if installState}} } {{else}} <div class="content-actions"> </div> {{#if installState}} <div class="content-state"> </div> } } {{#if config.sharing}} <button class="icon icon-share" [class.action-button]="domHelper.leanDom" aria-label="share"></button> } {{#if config.bookmark}} <button [attr.aria-label]="'Bookmark: ' + content.name"></button> } {{#if !locked}} <button class="button-read action-button"> <span storefrontTranslate="CONTENT_ACTION_READ"></span> {{#if openLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } @else if (hasPreview()) { <button class="button-preview action-button"> <span storefrontTranslate="CONTENT_ACTION_PREVIEW"></span> {{#if previewLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } {{#if downloadOptions && !locked}} {{#if downloadOptions.buttonType === 'MULTI'}} {{#if installState?.downloading}} @if (isDownloadCancelable()) { <button class="button-cancel action-button"> <span storefrontTranslate="CONTENT_ACTION_CANCEL"></span> {{#if deleteLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } } {{#if !installState?.downloading && installState?.installState !== 'COMPLETE' && !deleteLoading}} <button class="button-download action-button"> <span storefrontTranslate="ISSUE_ACTION_DOWNLOAD"></span> {{#if downloadLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } @if (isDownloadDeletable()) { <button class="button-delete action-button"> <span storefrontTranslate="ISSUE_ACTION_DELETE"></span> {{#if deleteLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } } {{#if downloadOptions.buttonType === 'SINGLE'}} @if (isDownloadable()) { <button class="button-state action-button {{ installState.downloading ? 'button-state-downloading' : '' }} {{ 'button-state-' + installState.installState }} {{ deleteLoading || downloadLoading ? 'button-state-loading' : '' }}"> <span></span> {{#if deleteLoading || downloadLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } @if (isDownloadInProgress(true)) { {{#if domHelper.leanDom}} <div class="pxp-progress"></div> {{else}} <!-- child component placeholder --> } } @if (isDownloadInProgress(true)) { <p class="progress-percentage">{{ installState.progress }}%</p> } </button> } } } {{#if purchaseOptions && locked}} {{#if purchaseOptions.purchase}} <button class="button-purchase action-button"> {{#if !visible || priceLoading}} <span storefrontTranslate="CONTENT_ACTION_PURCHASE_LOADING"></span> } {{#if visible && !priceLoading && !price}} <span storefrontTranslate="CONTENT_ACTION_PURCHASE_UNAVAILABLE"></span> } {{#if price}} <span storefrontTranslate="CONTENT_ACTION_PURCHASE"></span> } {{#if purchaseLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } </button> } {{#if purchaseOptions.subscribe}} <button class="button-subscribe action-button" storefrontTranslate="CONTENT_ACTION_SUBSCRIBE"></button> } {{#if !loggedIn && purchaseOptions.login}} <button class="button-login action-button" storefrontTranslate="CONTENT_ACTION_LOGIN"></button> } {{#if purchaseOptions.coupon}} <button class="button-coupon action-button" storefrontTranslate="CONTENT_ACTION_COUPON"></button> } } @for (button of customButtons; track trackByButton($index, button)) { {{#if domHelper.leanDom}} <div class="pxp-button button-custom"></div> {{else}} <!-- child component placeholder --> } } @if (isDownloadInProgress(true)) { {{#if domHelper.leanDom}} <div class="pxp-progress content-state"></div> {{else}} <!-- child component placeholder --> } } {{#if !locked && installState.installState !== 'COMPLETE' && !installState.downloading && !downloadLoading}} <button [class.content-state]="domHelper.leanDom" class="icon icon-download-circle" aria-label="download"></button> } @if (isDownloadDeletable() || isDownloadCancelable()) { <button class="icon icon-delete" [class.content-state]="domHelper.leanDom" aria-label="delete"></button> } {{#if downloadLoading}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner content-state"></div> {{else}} <!-- child component placeholder --> } }
+<div class="content{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if template}}
+    {{#each template}}
+      <div class="content__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if purchaseOptions}}<div class="content__purchaseOptions">{{purchaseOptions}}</div>{{/if}}
+  {{#if downloadOptions}}<div class="content__downloadOptions">{{downloadOptions}}</div>{{/if}}
+  {{#if bookmark}}
+    <div class="content__bookmark">bookmark</div>
+  {{/if}}
+  {{#if deleteConfirm}}
+    <div class="content__deleteConfirm">deleteConfirm</div>
+  {{/if}}
+  {{#if lcpPrioritized}}
+    <div class="content__lcpPrioritized">lcpPrioritized</div>
+  {{/if}}
+  {{#if hideComponents}}
+    <div class="content__hideComponents">hideComponents</div>
+  {{/if}}
+  {{#if allData}}
+    <div class="content__allData">allData</div>
+  {{/if}}
+  {{#if publication}}
+    <div class="content__publication">publication</div>
+  {{/if}}
+  {{#if title}}
+    <div class="content__title">title</div>
+  {{/if}}
+  {{#if publicationDate}}
+    <div class="content__publicationDate">publicationDate</div>
+  {{/if}}
+  {{#if description}}
+    <div class="content__description">description</div>
+  {{/if}}
+  {{#if categories}}
+    <div class="content__categories">categories</div>
+  {{/if}}
+  {{#if tags}}
+    <div class="content__tags">tags</div>
+  {{/if}}
+  {{#if properties}}
+    <div class="content__properties">properties</div>
+  {{/if}}
+  {{#if sharing}}
+    <div class="content__sharing">sharing</div>
+  {{/if}}
+  {{#if contentContextKey}}<div class="content__contentContextKey">{{contentContextKey}}</div>{{/if}}
+  {{#if tapCover}}<div class="content__tapCover">{{tapCover}}</div>{{/if}}
+  {{#if tapContent}}<div class="content__tapContent">{{tapContent}}</div>{{/if}}
+  {{#if coverHeight}}<div class="content__coverHeight">{{coverHeight}}</div>{{/if}}
+  {{#if titleMessage}}<div class="content__titleMessage">{{titleMessage}}</div>{{/if}}
+  {{#if descriptionMessage}}<div class="content__descriptionMessage">{{descriptionMessage}}</div>{{/if}}
+  {{#if publicationTitleMessage}}<div class="content__publicationTitleMessage">{{publicationTitleMessage}}</div>{{/if}}
+  {{#if customButtons}}
+    {{#each customButtons}}
+      <div class="content__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if renderProperties}}
+    {{#each renderProperties}}
+      <div class="content__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if trackVisible}}
+    <div class="content__trackVisible">trackVisible</div>
+  {{/if}}
+  {{#if trackDelay}}<div class="content__trackDelay">{{trackDelay}}</div>{{/if}}
+  {{#if purchase}}
+    <div class="content__purchase">purchase</div>
+  {{/if}}
+  {{#if login}}
+    <div class="content__login">login</div>
+  {{/if}}
+  {{#if coupon}}
+    <div class="content__coupon">coupon</div>
+  {{/if}}
+  {{#if subscribe}}
+    <div class="content__subscribe">subscribe</div>
+  {{/if}}
+</div>

@@ -1,15 +1,11 @@
-@if (computedConfig()?.leftButton && navigationAllowed) { @if (!showBackButton()) { <button class="icon icon-menu" aria-label="menu"></button> {{else}} <button class="icon icon-arrow-left" aria-label="back"></button> }
-}
-{{#if !navigationAllowed}} <button style="pointer-events: none" aria-hidden="true"></button>
-}
-<div class="app-bar-content"> @if (computedConfig().logo) { {{#if anchorFeatureEnabled}} <a class="logo" aria-label="Logo"></a> {{else}} <div class="logo" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickLogo($event)" (keydown.space)="$event.preventDefault(); onClickLogo($event)"></div> } } @if (computedConfig()?.title) { <div class="title"></div> }
-</div> @if (computedContent()) { @for (item of [contentTrackingKey()]; track item) { }
-}
-{{#if !domHelper.leanDom && rightButton && navigationAllowed}} <!-- child component placeholder -->
-}
-{{#if domHelper.leanDom && rightButton && navigationAllowed}} <div class="pxp-button"></div>
-}
-{{#if !rightButton && navigationAllowed}} <button style="pointer-events: none; display: none"></button>
-}
-{{#if !navigationAllowed}} <button class="icon icon-close" aria-label="close"></button>
-}
+<div class="app-bar{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if scrollBehavior}}<div class="app-bar__scrollBehavior">{{scrollBehavior}}</div>{{/if}}
+  {{#if logo}}
+    <div class="app-bar__logo">logo</div>
+  {{/if}}
+  {{#if title}}<div class="app-bar__title">{{title}}</div>{{/if}}
+  {{#if leftButton}}<div class="app-bar__leftButton">{{leftButton}}</div>{{/if}}
+  {{#if rightButton}}<div class="app-bar__rightButton">{{rightButton}}</div>{{/if}}
+  {{#if tap}}<div class="app-bar__tap">{{tap}}</div>{{/if}}
+  {{#if template}}<div class="app-bar__template" data-template="{{template}}"></div>{{/if}}
+</div>

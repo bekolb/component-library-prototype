@@ -1,2 +1,9 @@
-{{#if bookmark && issue}} <div class="bookmark-image" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickBookmark($event)" (keydown.space)="$event.preventDefault(); onClickBookmark($event)"> {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } </div> <div class="bookmark-data"> {{#if bookmarkTitle}} <h3 class="bookmark-title"></h3> } <div class="bookmark-creation-date"></div> {{#if pageLabel}} <div class="bookmark-page-label"></div> } <div class="bookmark-actions"> <i class="icon icon-bookmark-active" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickDelete($event)" (keydown.space)="$event.preventDefault(); onClickDelete($event)"></i> </div> </div>
-}
+<div class="bookmark{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if deleteConfirm}}
+    <div class="bookmark__deleteConfirm">deleteConfirm</div>
+  {{/if}}
+  {{#if bookmarkTitleMessage}}<div class="bookmark__bookmarkTitleMessage">{{bookmarkTitleMessage}}</div>{{/if}}
+  {{#if creationDateMessage}}<div class="bookmark__creationDateMessage">{{creationDateMessage}}</div>{{/if}}
+  {{#if pageLabelMessage}}<div class="bookmark__pageLabelMessage">{{pageLabelMessage}}</div>{{/if}}
+  {{#if template}}<div class="bookmark__template" data-template="{{template}}"></div>{{/if}}
+</div>

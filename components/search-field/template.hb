@@ -1,2 +1,9 @@
-<div class="search-field-container"> {{#if config?.label}} <label> {{ config.label }} <input #input type="search" /> </label> {{else}} <input #input type="search" /> } @if (getSuggestions()) { <div class="search-field-suggestions"> @for (suggestion of getSuggestions(); track suggestion) { <div class="search-field-suggestion" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickSuggestion(suggestion)" (keydown.space)="$event.preventDefault(); onClickSuggestion(suggestion)"> {{ suggestion }} </div> } </div> } <div class="search-field-buttons"> <button class="icon icon-search search-btn" aria-label="search"></button> <button class="icon icon-delete reset-btn" aria-label="reset"></button> </div>
+<div class="search-field{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if param}}<div class="search-field__param">{{param}}</div>{{/if}}
+  {{#if path}}<div class="search-field__path">{{path}}</div>{{/if}}
+  {{#if label}}<div class="search-field__label">{{label}}</div>{{/if}}
+  {{#if params}}<div class="search-field__params">{{params}}</div>{{/if}}
+  {{#if publicationType}}<div class="search-field__publicationType">{{publicationType}}</div>{{/if}}
+  {{#if placeholder}}<div class="search-field__placeholder">{{placeholder}}</div>{{/if}}
+  {{#if template}}<div class="search-field__template" data-template="{{template}}"></div>{{/if}}
 </div>

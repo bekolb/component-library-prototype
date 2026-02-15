@@ -1,3 +1,11 @@
-{{#if shouldDisplayAnchorTag}} <a #button> </a>
-{{else}} <button #button> </button>
-} {{#if processingAction}} {{#if domHelper.leanDom}} <div class="pxp-spinner button-spinner"></div> {{else}} <!-- child component placeholder --> } } {{#if iconLeft}} {{#if anchorFeatureEnabled && !domHelper.leanDom}} <a class="button-icon button-icon-left"> <img alt="" /> </a> {{else}} <div class="button-icon button-icon-left"> <img alt="" /> </div> } } <span></span> {{#if iconRight}} {{#if anchorFeatureEnabled && !domHelper.leanDom}} <a class="button-icon button-icon-right"> <img alt="" /> </a> {{else}} <div class="button-icon button-icon-right"> <img alt="" /> </div> } }
+<div class="button{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if url}}<div class="button__url">{{url}}</div>{{/if}}
+  {{#if cssClasses}}
+    {{#each cssClasses}}
+      <div class="button__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if iconLeft}}<div class="button__iconLeft">{{iconLeft}}</div>{{/if}}
+  {{#if iconRight}}<div class="button__iconRight">{{iconRight}}</div>{{/if}}
+  {{#if template}}<div class="button__template" data-template="{{template}}"></div>{{/if}}
+</div>

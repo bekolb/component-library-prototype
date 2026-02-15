@@ -1,4 +1,29 @@
-<div class="swiper-container" #container> <!-- Additional required wrapper --> <div class="swiper-wrapper" #wrapper> <!-- Slides --> </div> <!-- If we need pagination --> @if ((config || baseConfig())?.pagination) { <div class="swiper-pagination-wrapper"> {{#if paginationType === 'tabs'}} <div class="pagination-position-indicator" #indicator></div> } <div class="swiper-pagination" #pagination></div> </div> } <!-- If we need navigation buttons -->
-</div> <div class="swiper-container swiper-container-ghost"> <!-- Additional required wrapper --> <div class="swiper-wrapper"> <!-- Slides --> </div> <!-- If we need pagination --> @if ((config || baseConfig())?.pagination) { <div class="swiper-pagination-wrapper"> <div class="swiper-pagination"></div> </div> } <!-- If we need navigation buttons -->
-</div> {{#if config?.navButtons}} {{#if !reachStart}} <div class="swiper-button swiper-button-prev icon icon-arrow-left" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickPrev()" (keydown.space)="$event.preventDefault(); onClickPrev()"></div> } {{#if !reachEnd}} <div class="swiper-button swiper-button-next icon icon-arrow-right" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickNext()" (keydown.space)="$event.preventDefault(); onClickNext()"></div> }
-}
+<div class="swiper{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if type}}<div class="swiper__type">{{type}}</div>{{/if}}
+  {{#if delay}}<div class="swiper__delay">{{delay}}</div>{{/if}}
+  {{#if effect}}<div class="swiper__effect">{{effect}}</div>{{/if}}
+  {{#if loop}}
+    <div class="swiper__loop">loop</div>
+  {{/if}}
+  {{#if pagination}}
+    <div class="swiper__pagination">pagination</div>
+  {{/if}}
+  {{#if navButtons}}
+    <div class="swiper__navButtons">navButtons</div>
+  {{/if}}
+  {{#if tapEntry}}<div class="swiper__tapEntry">{{tapEntry}}</div>{{/if}}
+  {{#if param}}<div class="swiper__param">{{param}}</div>{{/if}}
+  {{#if paramScope}}<div class="swiper__paramScope">{{paramScope}}</div>{{/if}}
+  {{#if height}}<div class="swiper__height">{{height}}</div>{{/if}}
+  {{#if autoplay}}
+    <div class="swiper__autoplay">autoplay</div>
+  {{/if}}
+  {{#if lazyloadDelay}}<div class="swiper__lazyloadDelay">{{lazyloadDelay}}</div>{{/if}}
+  {{#if lazyload}}
+    <div class="swiper__lazyload">lazyload</div>
+  {{/if}}
+  {{#if centeredSlides}}
+    <div class="swiper__centeredSlides">centeredSlides</div>
+  {{/if}}
+  {{#if template}}<div class="swiper__template" data-template="{{template}}"></div>{{/if}}
+</div>

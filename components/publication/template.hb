@@ -1,2 +1,10 @@
-@switch (template) { @case ('latest') { <h3 class="publication-title"></h3> <div class="publication-issues"> {{#if config}} {{#each items}} {{#if domHelper.leanDom}} @if (!isIssue(content)) { <div class="pxp-content" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickContent(content, contentComponent)" (keydown.space)="$event.preventDefault(); onClickContent(content, contentComponent)" #contentComponent></div> {{else}} <div class="pxp-issue" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickContent(content, issueComponent)" (keydown.space)="$event.preventDefault(); onClickContent(content, issueComponent)" #issueComponent></div> } {{else}} @if (!isIssue(content)) { <!-- child component placeholder --> {{else}} <!-- child component placeholder --> } } } } </div> } @case ('meta') { <h3 class="publication-title"></h3> <div class="publication-description"></div> {{#if publication}} <div class="publication-properties"> {{#each items}} <div class="publication-property {{ property.key }}"> {{ property.value }} </div> } </div> } {{#if contentsPerYear !== undefined}} <div class="publication-issues-per-year"></div> } } @default { {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } <h3 class="publication-title"></h3> <div class="publication-description"></div> {{#if publication}} <div class="publication-properties"> {{#each items}} <div class="publication-property {{ property.key }}"> {{ property.value }} </div> } </div> } {{#if contentsPerYear !== undefined}} <div class="publication-issues-per-year"></div> } }
-}
+<div class="publication{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if currentContent}}<div class="publication__currentContent">{{currentContent}}</div>{{/if}}
+  {{#if currentIssue}}<div class="publication__currentIssue">{{currentIssue}}</div>{{/if}}
+  {{#if tapIssue}}<div class="publication__tapIssue">{{tapIssue}}</div>{{/if}}
+  {{#if tapContent}}<div class="publication__tapContent">{{tapContent}}</div>{{/if}}
+  {{#if titleMessage}}<div class="publication__titleMessage">{{titleMessage}}</div>{{/if}}
+  {{#if descriptionMessage}}<div class="publication__descriptionMessage">{{descriptionMessage}}</div>{{/if}}
+  {{#if contentsPerYearMessage}}<div class="publication__contentsPerYearMessage">{{contentsPerYearMessage}}</div>{{/if}}
+  {{#if issuesPerYearMessage}}<div class="publication__issuesPerYearMessage">{{issuesPerYearMessage}}</div>{{/if}}
+</div>

@@ -1,1 +1,27 @@
- {{#if ghost}} <div class="issue-image"> {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } </div> <div class="issue-data"> <!-- eslint-disable-next-line @angular-eslint/template/elements-content --> <h3 class="issue-title"></h3> <div class="issue-page-hits"></div> </div> } {{#if !ghost && searchResultContent}} {{#if contentPath$ | async; as anchorPath}} <a class="issue-image"> {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } </a> {{else}} <div class="issue-image" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickCover($event)" (keydown.space)="$event.preventDefault(); onClickCover($event)"> {{#if domHelper.leanDom}} <div class="pxp-image"></div> {{else}} <!-- child component placeholder --> } </div> } <div class="issue-properties"> {{#each items}} <div class="issue-property issue-property-{{ property.key }} issue-property-{{ property.key }}-{{ property.value }}"> <span>{{ property.value }}</span> <i class="icon icon-{{ property.key }} icon-{{ property.value }} icon-{{ property.key }}-{{ property.value }}"></i> </div> } </div> <div class="issue-categories"> {{#each items}} <div class="issue-category issue-category-{{ category }}"> <span>{{ category }}</span> <i class="icon icon-{{ category }}"></i> </div> } </div> <div class="issue-tags"> {{#each items}} <div class="issue-tag issue-tag-{{ tag }}"> <span>{{ tag }}</span> <i class="icon icon-{{ tag }}"></i> </div> } </div> <div class="issue-data"> {{#if contentPath$ | async; as anchorPath}} <a> <h3 class="issue-title"></h3> </a> {{else}} <h3 class="issue-title"></h3> } <div class="issue-pub-date"> {{ searchResultContent.publicationDate | storefrontDate }} </div> {{#if currentPageHits?.length> 0}} <div class="issue-page-hits" [class.expanded]="pageHitExpanded"> {{#if anchorFeatureEnabled}} @for (pageHit of currentPageHits.slice(0, pageHitLimit); track pageHit) { <a class="issue-page-hit issue-{{ searchResultContent.id }}"> {{#if showExcerpts}} <div class="issue-page-hit-excerpt"></div> } {{#if pageHit.pageLabel}} <div class="issue-page-hit-page-label"></div> } </a> } {{else}} @for (pageHit of currentPageHits.slice(0, pageHitLimit); track pageHit) { <div class="issue-page-hit issue-{{ searchResultContent.id }}" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickPageHit($event, pageHit)" (keydown.space)="$event.preventDefault(); onClickPageHit($event, pageHit)"> {{#if showExcerpts}} <div class="issue-page-hit-excerpt"></div> } {{#if pageHit.pageLabel}} <div class="issue-page-hit-page-label"></div> } </div> } } {{#if currentPageHits.length> this.config.pageHitLimit}} <div class="issue-page-hit-expand-toggle" tabindex="0" (keydown.enter)="$event.preventDefault(); onClickToggleExpanded()" (keydown.space)="$event.preventDefault(); onClickToggleExpanded()"> {{#if !pageHitExpanded}} <span class="issue-page-hit-number">{{ currentPageHits.length - pageHitLimit }}</span> } <span class="issue-page-hit-text"></span> <i class="icon icon-arrow-down"></i> </div> } </div> } </div> }
+<div class="issue-search-result{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if catalogContent}}<div class="issue-search-result__catalogContent">{{catalogContent}}</div>{{/if}}
+  {{#if pageTitle}}<div class="issue-search-result__pageTitle">{{pageTitle}}</div>{{/if}}
+  {{#if pageLabel}}<div class="issue-search-result__pageLabel">{{pageLabel}}</div>{{/if}}
+  {{#if pageNumber}}<div class="issue-search-result__pageNumber">{{pageNumber}}</div>{{/if}}
+  {{#if pageIndex}}<div class="issue-search-result__pageIndex">{{pageIndex}}</div>{{/if}}
+  {{#if pageElementAlias}}<div class="issue-search-result__pageElementAlias">{{pageElementAlias}}</div>{{/if}}
+  {{#if excerpt}}<div class="issue-search-result__excerpt">{{excerpt}}</div>{{/if}}
+  {{#if replacedExcerpt}}<div class="issue-search-result__replacedExcerpt">{{replacedExcerpt}}</div>{{/if}}
+  {{#if searchResult}}<div class="issue-search-result__searchResult">{{searchResult}}</div>{{/if}}
+  {{#if publication}}<div class="issue-search-result__publication">{{publication}}</div>{{/if}}
+  {{#if loaded}}
+    <div class="issue-search-result__loaded">loaded</div>
+  {{/if}}
+  {{#if showExcerpts}}
+    <div class="issue-search-result__showExcerpts">showExcerpts</div>
+  {{/if}}
+  {{#if locked}}
+    <div class="issue-search-result__locked">locked</div>
+  {{/if}}
+  {{#if installState}}<div class="issue-search-result__installState">{{installState}}</div>{{/if}}
+  {{#if pageHitLimit}}<div class="issue-search-result__pageHitLimit">{{pageHitLimit}}</div>{{/if}}
+  {{#if bundleId}}<div class="issue-search-result__bundleId">{{bundleId}}</div>{{/if}}
+  {{#if default}}<div class="issue-search-result__default">{{default}}</div>{{/if}}
+  {{#if key}}<div class="issue-search-result__key">{{key}}</div>{{/if}}
+  {{#if template}}<div class="issue-search-result__template" data-template="{{template}}"></div>{{/if}}
+</div>

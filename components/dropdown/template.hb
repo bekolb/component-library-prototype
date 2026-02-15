@@ -1,2 +1,13 @@
-{{#if entries}} {{#if selection}} <button class="selected-entry" aria-haspopup="listbox" [attr.aria-expanded]="isOpen" [attr.aria-controls]="listboxId" #toggleButton> <span></span> <i class="icon icon-arrow-down"></i> </button> } {{#if config}} <!-- Listbox delegates focus to option elements, keydown handler processes events from focused options --> <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus --> <div class="dropdown-entries" role="listbox" #entriesElement> {{#if config.reset}} <div class="dropdown-entry dropdown-entry-reset" role="option" [class.selected-entry]="isSelected(resetEntry)" [attr.aria-selected]="isSelected(resetEntry)"></div> } {{#each items}} <div class="dropdown-entry dropdown-entry-static" role="option" [class.selected-entry]="isSelected(entry)" [attr.aria-selected]="isSelected(entry)"></div> } {{#each items}} <div class="dropdown-entry" role="option" [class.selected-entry]="isSelected(entry)" [attr.aria-selected]="isSelected(entry)"> {{ entry.name }} </div> } </div> } <!-- Backdrop is intentionally mouse-only; keyboard users use Escape key --> <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus --> <div class="dropdown-backface"></div>
-}
+<div class="dropdown{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if name}}<div class="dropdown__name">{{name}}</div>{{/if}}
+  {{#if staticEntries}}
+    {{#each staticEntries}}
+      <div class="dropdown__item">{{{this}}}</div>
+    {{/each}}
+  {{/if}}
+  {{#if reset}}
+    <div class="dropdown__reset">reset</div>
+  {{/if}}
+  {{#if paramScope}}<div class="dropdown__paramScope">{{paramScope}}</div>{{/if}}
+  {{#if template}}<div class="dropdown__template" data-template="{{template}}"></div>{{/if}}
+</div>

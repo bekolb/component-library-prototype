@@ -1,2 +1,3 @@
-{{#if entries}} {{#each items}} <div class="toggle-entry" [class.selected]="isSelected(entry)" tabindex="0" (keydown.enter)="$event.preventDefault(); setSelection(entry)" (keydown.space)="$event.preventDefault(); setSelection(entry)"></div> }
-}
+<div class="toggle{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if template}}<div class="toggle__template" data-template="{{template}}"></div>{{/if}}
+</div>

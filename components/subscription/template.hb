@@ -1,2 +1,17 @@
-{{#if subscription}} <!-- ISSUES template --> {{#if template === 'issues'}} {{#if config && !priceLoading}} {{#if displayedIssues}} <div class="subscription-issues stacked"> {{#if domHelper.leanDom}} {{#each items}} <div class="pxp-image"></div> } {{else}} {{#each items}} <!-- child component placeholder --> } } </div> } <h3></h3> {{#if issuesPromotionMessage}} <p class="subscription-issues-promotion"></p> } <button class="action-button"> {{#if domHelper.leanDom}} {{#if purchaseLoading}} <div class="pxp-spinner button-spinner"></div> } {{else}} {{#if purchaseLoading}} <!-- child component placeholder --> } } {{#if subscription.price}} <span></span> {{else}} <span></span> } </button> } {{#if domHelper.leanDom}} {{#if !config || priceLoading}} <div class="pxp-spinner subscription-loading"></div> } {{else}} {{#if !config || priceLoading}} <!-- child component placeholder --> } } {{else}} <div class="subscription-info"> <h3 class="subscription-title"></h3> {{#if active}} <div class="subscription-purchased" storefrontTranslate="SUBSCRIPTION_PURCHASED"></div> } </div> {{#if subscription.price}} <div class="subscription-price"> {{#if subscription.trial}} <div class="subscription-price-trial"></div> <div class="subscription-price-final"></div> {{else if subscription.introductoryPrice}} <div class="subscription-price-introductory"></div> <div class="subscription-price-final"></div> {{else if subscription.discount}} <div class="subscription-price-discount"></div> <div class="subscription-price-final"></div> {{else}} <div class="subscription-price-regular"></div> } </div> } <!-- details template specific --> {{#if template === 'details' && !!subscription.description}} <div class="subscription-description"></div> } {{#each items}} <div class="issue-custom-message {{ message.class || '' }}"></div> } <!-- END details template specific --> {{#if domHelper.leanDom}} {{#if !config || priceLoading}} <div class="pxp-spinner button-spinner"></div> } {{else}} {{#if !config || priceLoading}} <!-- child component placeholder --> } } {{#if !subscription.price && !priceLoading}} <span></span> } }
-{{else if fallback}} }
+<div class="subscription{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if fallback}}<div class="subscription__fallback">{{fallback}}</div>{{/if}}
+  {{#if maxDisplayIssues}}<div class="subscription__maxDisplayIssues">{{maxDisplayIssues}}</div>{{/if}}
+  {{#if issueFilter}}<div class="subscription__issueFilter">{{issueFilter}}</div>{{/if}}
+  {{#if purchase}}<div class="subscription__purchase">{{purchase}}</div>{{/if}}
+  {{#if titleMessage}}<div class="subscription__titleMessage">{{titleMessage}}</div>{{/if}}
+  {{#if purchaseButtonMessage}}<div class="subscription__purchaseButtonMessage">{{purchaseButtonMessage}}</div>{{/if}}
+  {{#if purchaseUnavailableButtonMessage}}<div class="subscription__purchaseUnavailableButtonMessage">{{purchaseUnavailableButtonMessage}}</div>{{/if}}
+  {{#if promotionMessage}}<div class="subscription__promotionMessage">{{promotionMessage}}</div>{{/if}}
+  {{#if promotionAdditionalMessage}}<div class="subscription__promotionAdditionalMessage">{{promotionAdditionalMessage}}</div>{{/if}}
+  {{#if priceMessage}}<div class="subscription__priceMessage">{{priceMessage}}</div>{{/if}}
+  {{#if finalPriceMessage}}<div class="subscription__finalPriceMessage">{{finalPriceMessage}}</div>{{/if}}
+  {{#if introductoryPriceMessage}}<div class="subscription__introductoryPriceMessage">{{introductoryPriceMessage}}</div>{{/if}}
+  {{#if trialPriceMessage}}<div class="subscription__trialPriceMessage">{{trialPriceMessage}}</div>{{/if}}
+  {{#if discountPriceMessage}}<div class="subscription__discountPriceMessage">{{discountPriceMessage}}</div>{{/if}}
+  {{#if descriptionMessage}}<div class="subscription__descriptionMessage">{{descriptionMessage}}</div>{{/if}}
+</div>

@@ -1,6 +1,37 @@
-@let tag = domHelper.leanDom ? baseConfig().tag : 'div';
-@switch (tag) { @case ('a') { <a class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()"> </a> } @case ('button') { <button class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </button> } @case ('dialog') { <dialog class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </dialog> } @case ('h1') { <h1 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h1> } @case ('h2') { <h2 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h2> } @case ('h3') { <h3 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h3> } @case ('h4') { <h4 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h4> } @case ('h5') { <h5 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h5> } @case ('h6') { <h6 class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </h6> } @case ('label') { <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control --> <label class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </label> } @case ('li') { <li class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </li> } @case ('ol') { <ol class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </ol> } @case ('p') { <p class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </p> } @case ('span') { <span class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </span> } @case ('ul') { <ul class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </ul> } @case ('article') { <article class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </article> } @case ('aside') { <aside class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </aside> } @case ('details') { <details class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </details> } @case ('figcaption') { <figcaption class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </figcaption> } @case ('figure') { <figure class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </figure> } @case ('footer') { <footer class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </footer> } @case ('header') { <header class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </header> } @case ('main') { <main class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </main> } @case ('mark') { <mark class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </mark> } @case ('nav') { <nav class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </nav> } @case ('section') { <section class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </section> } @case ('summary') { <summary class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </summary> } @case ('time') { <time class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </time> } @default { <div class="list-content" #listContent [class.processing]="isAnyChildComponentProcessing()" [attr.data-href]="tapListUrl()"> </div> }
-} @switch (this.template) { @case ('group') { @for (group of slicedGroups; track trackBySlicedData($index, group); let groupIndex = $index) { <div class="list-group"> {{#if config && groupHeaderConfig?.[group]}} } {{#if slicedGroupData}} <div class="list-group-entries" [attr.data-group-index]="groupIndex"> <div class="list-content"> @for ( entry of slicedGroupData[group]; track trackBySlicedData($index, entry); let entryIndex = $index ) { } </div> </div> } <div class="list-group-actions"> @if (showGroupedEntriesExpandToggle(group)) { <div class="action-button list-grouped-entries-expand-toggle" [class.expanded]="groupedEntriesLength[group]>= groupData[group].length" tabindex="0" (keydown.enter)="$event.preventDefault(); toggleGroupedEntriesLength(group)" (keydown.space)="$event.preventDefault(); toggleGroupedEntriesLength(group)"> <span></span> <i class="icon icon-arrow-down"></i> </div> } </div> </div> } } @default { } } {{#if template === 'tabs'}} <div class="list-position-indicator" #indicator></div> } @if (!this.error && !getData()?.length) { <div class="list-no-results"></div> } {{#if this.error && config}} <div class="list-error"> <span></span> <button class="action-button"></button> </div> } <div class="list-actions"> @if (showEntriesExpandToggle()) { <div class="action-button list-entries-expand-toggle" tabindex="0" (keydown.enter)="$event.preventDefault(); toggleEntriesLength()" (keydown.space)="$event.preventDefault(); toggleEntriesLength()" [class.expanded]="entriesLimit>= (groups || data).length"> <span> </span> <i class="icon icon-arrow-down"></i> </div> } @let configSelection = config?.selection; {{#if configSelection?.confirm}} <button class="action-button list-selection-confirm"></button> } {{#if configSelection?.reset}} <button class="action-button list-selection-reset"></button> } {{#if configSelection?.selectAll}} <button class="action-button list-selection-select-all"></button> } {{#if configSelection?.unSelectAll}} <button class="action-button list-selection-unselect-all"></button> }
+<div class="list{{#if class}} {{class}}{{/if}}"{{#if id}} id="{{id}}"{{/if}}>
+  {{#if tag}}<div class="list__tag">{{tag}}</div>{{/if}}
+  {{#if template}}<div class="list__template" data-template="{{template}}"></div>{{/if}}
+  {{#if paramScope}}<div class="list__paramScope">{{paramScope}}</div>{{/if}}
+  {{#if init}}
+    <div class="list__init">init</div>
+  {{/if}}
+  {{#if multi}}
+    <div class="list__multi">multi</div>
+  {{/if}}
+  {{#if action}}<div class="list__action">{{action}}</div>{{/if}}
+  {{#if reset}}
+    <div class="list__reset">reset</div>
+  {{/if}}
+  {{#if selectAll}}
+    <div class="list__selectAll">selectAll</div>
+  {{/if}}
+  {{#if unSelectAll}}
+    <div class="list__unSelectAll">unSelectAll</div>
+  {{/if}}
+  {{#if ripple}}
+    <div class="list__ripple">ripple</div>
+  {{/if}}
+  {{#if tapEntry}}<div class="list__tapEntry">{{tapEntry}}</div>{{/if}}
+  {{#if tap}}<div class="list__tap">{{tap}}</div>{{/if}}
+  {{#if errorMessage}}<div class="list__errorMessage">{{errorMessage}}</div>{{/if}}
+  {{#if errorButtonLabel}}<div class="list__errorButtonLabel">{{errorButtonLabel}}</div>{{/if}}
+  {{#if centered}}
+    <div class="list__centered">centered</div>
+  {{/if}}
+  {{#if groupHeader}}<div class="list__groupHeader">{{groupHeader}}</div>{{/if}}
+  {{#if groupTemplate}}<div class="list__groupTemplate">{{groupTemplate}}</div>{{/if}}
+  {{#if lengthLimit}}<div class="list__lengthLimit">{{lengthLimit}}</div>{{/if}}
+  {{#if groupedEntries}}<div class="list__groupedEntries">{{groupedEntries}}</div>{{/if}}
+  {{#if plural}}<div class="list__plural">{{plural}}</div>{{/if}}
+  {{#if maxLoadMoreRetries}}<div class="list__maxLoadMoreRetries">{{maxLoadMoreRetries}}</div>{{/if}}
 </div>
-{{#if showPaginationButton}} <div class="list-pagination-btns"> <a type="button" rel="next" aria-label="mehr"> mehr </a> </div>
-}
